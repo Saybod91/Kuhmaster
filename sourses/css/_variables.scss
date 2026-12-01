@@ -1,4 +1,4 @@
-// Токены сняты с макета (Hero, Квиз, Проекты)
+// Токены сняты с макета (Hero, Квиз, Проекты, Услуги)
 $font-main: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
 $color-bg: #1b1e1f;
@@ -22,6 +22,10 @@ $color-option: #303536;
 $color-option-border: #414746;
 $color-option-active: #b4bab5;
 $color-progress: #abada9;
+
+// Услуги
+$color-service: #232728;
+$color-service-border: #343839;
 
 // высота будущей шапки — под неё оставлен отступ в Hero
 $header-height: 88px;

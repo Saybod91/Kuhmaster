@@ -24,6 +24,9 @@ components/
   option-card/    карточка-вариант (radio)
   projects/       projects.html, projects.scss, projects.js (табы + Swiper)
   project-card/   карточка проекта
+  services/       services.html, services.scss
+  service-card/   карточка услуги (фото + номер + текст + стрелка)
+  realization/    сравнение 3D-проекта и готовой кухни
 roadmap.md    план
 tech-debt.md  тех. долг
 ```

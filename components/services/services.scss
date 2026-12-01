@@ -1,0 +1,64 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.services {
+  padding: 72px 0 80px;
+  background: $color-bg;
+
+  &__title {
+    margin-bottom: 16px;
+    color: $color-title;
+    font-size: clamp(32px, 3.2vw, 42px);
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  &__subtitle {
+    margin-bottom: 36px;
+    color: $color-muted;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px 20px;
+    padding-top: 28px;
+    margin-bottom: 36px;
+    border-top: 1px solid $color-line;
+  }
+
+  &__cta.btn {
+    min-width: 196px;
+    height: 44px;
+    padding: 0 6px 0 20px;
+    background: $color-cream;
+    @include caps(11px, 0.02em);
+  }
+
+  @include tablet {
+    &__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @include mobile {
+    padding: 48px 0 64px;
+
+    &__subtitle {
+      margin-bottom: 24px;
+    }
+
+    &__grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding-top: 20px;
+      margin-bottom: 28px;
+    }
+
+    &__cta.btn {
+      width: 100%;
+    }
+  }
+}
