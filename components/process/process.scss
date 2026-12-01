@@ -71,38 +71,36 @@ $process-gap: 56px;
       background: $color-title;
       box-shadow: 0 0 0 4px $color-bg;
     }
+  }
 
-    // шеврон на линии у точки, как в макете (не залитый треугольник)
-    &::after {
-      content: '';
-      position: absolute;
-      top: 5px;
-      width: 8px;
-      height: 8px;
-      border: solid $color-border;
-      border-width: 1.2px 1.2px 0 0;
-      transform: translateY(-50%) rotate(45deg);
-    }
+  &__arrow {
+    position: absolute;
+    top: 1px;
+    z-index: 2;
+    width: 10px;
+    height: 10px;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%238c8f8d' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M2 2l6 3-6 3'/></svg>") no-repeat center;
+    background-size: contain;
+  }
 
-    &:nth-child(1)::after {
-      content: none;
-    }
+  &__step:nth-child(1) &__arrow {
+    display: none;
+  }
 
-    // верхний ряд: стрелка слева от точки, вправо
-    &:nth-child(2)::after,
-    &:nth-child(3)::after,
-    &:nth-child(4)::after {
-      left: -16px;
-    }
+  // верх: входящая слева, остриё вправо
+  &__step:nth-child(2) &__arrow,
+  &__step:nth-child(3) &__arrow,
+  &__step:nth-child(4) &__arrow {
+    left: -22px;
+  }
 
-    // нижний ряд: стрелка справа от точки, влево
-    &:nth-child(5)::after,
-    &:nth-child(6)::after,
-    &:nth-child(7)::after,
-    &:nth-child(8)::after {
-      left: 20px;
-      transform: translateY(-50%) rotate(-135deg);
-    }
+  // низ: входящая справа, остриё влево
+  &__step:nth-child(5) &__arrow,
+  &__step:nth-child(6) &__arrow,
+  &__step:nth-child(7) &__arrow,
+  &__step:nth-child(8) &__arrow {
+    left: 22px;
+    transform: scaleX(-1);
   }
 
   &__num {
@@ -148,8 +146,8 @@ $process-gap: 56px;
       grid-row: auto;
     }
 
-    &__step::after {
-      content: none;
+    &__arrow {
+      display: none;
     }
   }
 
