@@ -1,7 +1,7 @@
 @use 'variables' as *;
 @use 'mixins' as *;
-@use 'buttons';
-@use 'hero';
+@use '../../components/button/button';
+@use '../../components/hero/hero';
 
 *,
 *::before,
