@@ -1,1 +1,3 @@
-// Точка входа JS: здесь импортируются скрипты компонентов (квиз, форма и т.д.)
+import { initProjects } from '../../components/projects/projects.js';
+
+initProjects();

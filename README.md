@@ -7,6 +7,7 @@
 - Vite — dev-сервер и сборка
 - `vite-plugin-html-inject` — HTML-компоненты: `<load src="components/hero/hero.html" />`
 - `vite-plugin-singlefile` — сборка в один `index.html`
+- `swiper` — слайдер проектов
 
 ## Структура
 ```
@@ -16,8 +17,13 @@ sourses/
   img/
   js/    main.js
 components/
-  button/  button.html, button.scss
-  hero/    hero.html, hero.scss
+  button/         button.html (<a>), button-action.html (<button>), button.scss
+  hero/           hero.html, hero.scss
+  quiz/           quiz.html, quiz.scss, icons/*.svg
+  quiz-manager/   менеджер + подсказка шага
+  option-card/    карточка-вариант (radio)
+  projects/       projects.html, projects.scss, projects.js (табы + Swiper)
+  project-card/   карточка проекта
 roadmap.md    план
 tech-debt.md  тех. долг
 ```
