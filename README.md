@@ -27,6 +27,10 @@ components/
   services/       services.html, services.scss
   service-card/   карточка услуги (фото + номер + текст + стрелка)
   realization/    сравнение 3D-проекта и готовой кухни
+  contact/        форма «Обсудите проект»
+  process/        порядок работ (8 шагов)
+  reviews/        мнения клиентов
+  works/          избранные работы
 roadmap.md    план
 tech-debt.md  тех. долг
 ```

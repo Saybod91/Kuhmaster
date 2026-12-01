@@ -1,0 +1,128 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.process {
+  padding: 80px 0;
+  background: $color-bg;
+
+  &__title {
+    margin-bottom: 72px;
+    color: $color-title;
+    font-size: clamp(28px, 2.8vw, 40px);
+    font-weight: 400;
+    text-align: center;
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 56px 24px;
+    margin: 0 0 56px;
+    padding: 0;
+    list-style: none;
+  }
+
+  // змейка: 01–04 вверху, 08–05 внизу справа налево
+  &__step:nth-child(5) { grid-column: 4; grid-row: 2; }
+  &__step:nth-child(6) { grid-column: 3; grid-row: 2; }
+  &__step:nth-child(7) { grid-column: 2; grid-row: 2; }
+  &__step:nth-child(8) { grid-column: 1; grid-row: 2; }
+
+  &__step {
+    position: relative;
+    padding-top: 28px;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 10px;
+      height: 10px;
+      border: 2px solid $color-text;
+      border-radius: 50%;
+      background: $color-bg;
+    }
+
+    // линия вправо у 01–03
+    &:nth-child(-n+3)::after {
+      content: '';
+      position: absolute;
+      top: 4px;
+      left: 14px;
+      right: -24px;
+      height: 1px;
+      background: $color-line;
+    }
+
+    // линия влево у 05–07 (визуально нижний ряд)
+    &:nth-child(n+5):nth-child(-n+7)::after {
+      content: '';
+      position: absolute;
+      top: 4px;
+      right: 14px;
+      left: -24px;
+      height: 1px;
+      background: $color-line;
+    }
+  }
+
+  &__num {
+    display: block;
+    margin-bottom: 10px;
+    color: $color-muted;
+    @include caps(11px, 0.06em);
+  }
+
+  &__name {
+    margin-bottom: 10px;
+    color: $color-title;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  &__text {
+    color: $color-muted;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  &__cta.btn {
+    min-width: 196px;
+    height: 48px;
+    padding: 0 8px 0 22px;
+    background: $color-cream;
+    @include caps(11px, 0.02em);
+  }
+
+  @include tablet {
+    &__list {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    &__step:nth-child(n) {
+      grid-column: auto;
+      grid-row: auto;
+    }
+
+    &__step::after {
+      display: none;
+    }
+  }
+
+  @include mobile {
+    &__title {
+      margin-bottom: 40px;
+    }
+
+    &__list {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    &__cta.btn {
+      width: 100%;
+    }
+  }
+}
