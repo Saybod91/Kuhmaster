@@ -1,4 +1,7 @@
 @use 'variables' as *;
+@use 'mixins' as *;
+@use 'buttons';
+@use 'hero';
 
 *,
 *::before,
@@ -42,4 +45,12 @@ button {
   max-width: $container;
   margin: 0 auto;
   padding: 0 $gutter;
+
+  @include tablet {
+    padding: 0 40px;
+  }
+
+  @include mobile {
+    padding: 0 $gutter-mobile;
+  }
 }

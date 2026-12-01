@@ -1,8 +1,22 @@
-// Значения-заглушки: заменить на токены из макета Figma при вёрстке Hero
-$font-main: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+// Токены сняты с макета Hero
+$font-main: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
-$color-text: #1a1a1a;
-$color-bg: #ffffff;
+$color-bg: #1b1e1f;
+$color-surface: #282b2c;
+$color-title: #f4f2ec;
+$color-text: #cacccA;
+$color-muted: #8c8f8d;
+$color-accent: #a0a8a2;
+$color-line: #3e4041;
+$color-border: #5c5e5f;
+$color-white: #ffffff;
+$color-dark: #222526;
 
 $container: 1440px;
-$gutter: 20px;
+$gutter: 104px;
+$gutter-mobile: 20px;
+
+$bp-tablet: 1024px;
+$bp-mobile: 768px;
+
+$transition: 0.25s ease;

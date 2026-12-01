@@ -1,0 +1,171 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: min(100vh, 760px);
+  background: $color-bg;
+
+  &__inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: inherit;
+    padding-top: 120px;
+    padding-bottom: 48px;
+  }
+
+  &__label {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 52px;
+    color: $color-accent;
+    @include caps(11px);
+
+    &::before {
+      content: '';
+      width: 60px;
+      height: 2px;
+      background: currentColor;
+    }
+  }
+
+  &__title {
+    max-width: 480px;
+    margin-bottom: 40px;
+    color: $color-title;
+    font-size: clamp(34px, 3.6vw, 52px);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  &__text {
+    max-width: 340px;
+    margin-bottom: 40px;
+    color: $color-text;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  &__note {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 44px;
+    color: $color-text;
+    font-size: 11px;
+
+    &::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: $color-white;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 76px;
+
+    .btn {
+      min-width: 218px;
+    }
+
+    .btn--outline {
+      min-width: 234px;
+    }
+  }
+
+  &__footer {
+    max-width: 400px;
+    padding-top: 20px;
+    border-top: 1px solid $color-line;
+    color: $color-muted;
+    @include caps(10px, 0.04em);
+    font-weight: 500;
+  }
+
+  &__media {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 57%;
+    margin: 0;
+
+    // плавный переход фото в фон слева
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, $color-bg 0%, rgba($color-bg, 0) 30%);
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+  }
+
+  @include tablet {
+    &__media {
+      width: 60%;
+      opacity: 0.55;
+    }
+  }
+
+  @include mobile {
+    min-height: auto;
+
+    &__inner {
+      padding-top: 0;
+      padding-bottom: 40px;
+    }
+
+    &__media {
+      position: relative;
+      width: auto;
+      height: 380px;
+      margin-bottom: -60px;
+      opacity: 1;
+
+      &::after {
+        background: linear-gradient(0deg, $color-bg 0%, rgba($color-bg, 0) 45%);
+      }
+    }
+
+    &__label {
+      margin-bottom: 28px;
+    }
+
+    &__title,
+    &__text {
+      margin-bottom: 24px;
+    }
+
+    &__note {
+      margin-bottom: 32px;
+    }
+
+    &__actions {
+      flex-direction: column;
+      margin-bottom: 48px;
+
+      .btn,
+      .btn--outline {
+        width: 100%;
+        min-width: 0;
+      }
+    }
+  }
+}
