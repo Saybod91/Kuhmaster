@@ -2,6 +2,9 @@
 @use 'mixins' as *;
 @use '../../components/button/button';
 @use '../../components/hero/hero';
+@use '../../components/quiz/quiz';
+@use '../../components/quiz-manager/quiz-manager';
+@use '../../components/option-card/option-card';
 
 *,
 *::before,

@@ -26,7 +26,7 @@ export default defineConfig({
     cssCodeSplit: false,
     rollupOptions: {
       output: {
-        inlineDynamicImports: true,
+        codeSplitting: false,
         assetFileNames: 'img/[name][extname]',
       },
     },

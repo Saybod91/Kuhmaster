@@ -1,0 +1,42 @@
+<section class="quiz" id="quiz">
+  <div class="container">
+    <h2 class="quiz__title">Подберём кухню для вашего дома</h2>
+    <p class="quiz__subtitle">Ответьте на несколько вопросов — это займёт около минуты</p>
+
+    <form class="quiz__card" novalidate>
+      <div class="quiz__progress">
+        <div class="quiz__progress-info">
+          <span>Шаг 1 из 5</span>
+          <span>20%</span>
+        </div>
+        <div class="quiz__progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20">
+          <span class="quiz__progress-bar" style="width: 20%"></span>
+        </div>
+      </div>
+
+      <load src="components/quiz-manager/quiz-manager.html"
+        initials="ИВ"
+        name="Иван Белкин"
+        role="Руководитель проекта"
+        hint="Начнём с формы кухни. Если пока не определились,<br>выберите «Нужен совет» — и мы поможем принять решение." />
+
+      <fieldset class="quiz__step">
+        <legend class="quiz__question">Какая форма кухни вам нужна?</legend>
+        <p class="quiz__hint">Выберите один вариант</p>
+
+        <div class="quiz__options">
+          <load src="components/option-card/option-card.html" name="shape" value="straight" label="Прямая" icon="components/quiz/icons/straight.svg" />
+          <load src="components/option-card/option-card.html" name="shape" value="corner" label="Угловая" icon="components/quiz/icons/corner.svg" />
+          <load src="components/option-card/option-card.html" name="shape" value="u-shape" label="П-образная" icon="components/quiz/icons/u-shape.svg" />
+          <load src="components/option-card/option-card.html" name="shape" value="island" label="С островом" icon="components/quiz/icons/island.svg" />
+          <load src="components/option-card/option-card.html" name="shape" value="advice" label="Нужен совет" icon="components/quiz/icons/advice.svg" />
+        </div>
+      </fieldset>
+
+      <div class="quiz__footer">
+        <p class="quiz__later">Можно выбрать позже и вернуться к этому вопросу</p>
+        <load src="components/button/button-action.html" label="Далее" variant="light" class="quiz__next" type="button" />
+      </div>
+    </form>
+  </div>
+</section>

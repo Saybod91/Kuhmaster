@@ -1,0 +1,150 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.quiz {
+  padding: 64px 0 120px;
+  background: $color-bg;
+
+  &__title {
+    margin-bottom: 14px;
+    color: $color-title;
+    font-size: clamp(28px, 2.8vw, 40px);
+    font-weight: 400;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  &__subtitle {
+    margin-bottom: 44px;
+    color: $color-muted;
+    font-size: 13px;
+    text-align: center;
+  }
+
+  &__card {
+    max-width: 948px;
+    margin: 0 auto;
+    padding: 30px 46px 26px;
+    background: $color-card;
+    border: 1px solid $color-card-border;
+    border-radius: 2px;
+  }
+
+  &__progress {
+    margin-bottom: 22px;
+  }
+
+  &__progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    color: $color-text;
+    @include caps(11px, 0.02em);
+
+    span:last-child {
+      color: $color-muted;
+      font-weight: 400;
+      text-transform: none;
+    }
+  }
+
+  &__progress-track {
+    height: 2px;
+    background: $color-raised;
+  }
+
+  &__progress-bar {
+    display: block;
+    height: 100%;
+    background: $color-progress;
+    transition: width 0.4s ease;
+  }
+
+  &__step {
+    min-width: 0;
+    margin-top: 32px;
+    border: none;
+  }
+
+  &__question {
+    margin-bottom: 14px;
+    color: $color-title;
+    font-size: clamp(22px, 2vw, 28px);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  &__hint {
+    margin-bottom: 22px;
+    color: $color-muted;
+    font-size: 11px;
+  }
+
+  &__options {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 50px;
+  }
+
+  &__later {
+    color: $color-muted;
+    font-size: 11px;
+  }
+
+  &__next.btn {
+    min-width: 130px;
+    height: 42px;
+    padding: 0 6px 0 28px;
+    background: $color-cream;
+    @include caps(11px, 0.02em);
+  }
+
+  @include tablet {
+    &__card {
+      padding: 28px 28px 24px;
+    }
+
+    &__options {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @include mobile {
+    padding: 48px 0 80px;
+
+    &__subtitle {
+      margin-bottom: 28px;
+    }
+
+    &__card {
+      padding: 22px 16px 20px;
+    }
+
+    &__options {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .option-card {
+      min-height: 180px;
+    }
+
+    &__footer {
+      flex-direction: column-reverse;
+      align-items: stretch;
+      margin-top: 32px;
+      text-align: center;
+    }
+
+    &__next.btn {
+      width: 100%;
+    }
+  }
+}
