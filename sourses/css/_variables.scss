@@ -12,6 +12,10 @@ $color-border: #5c5e5f;
 $color-white: #ffffff;
 $color-dark: #222526;
 
+// высота будущей шапки — под неё оставлен отступ в Hero
+$header-height: 88px;
+$header-height-mobile: 64px;
+
 $container: 1440px;
 $gutter: 104px;
 $gutter-mobile: 20px;
