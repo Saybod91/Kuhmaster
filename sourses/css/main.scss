@@ -1,6 +1,7 @@
 @use 'variables' as *;
 @use 'mixins' as *;
 @use '../../components/button/button';
+@use '../../components/header/header';
 @use '../../components/hero/hero';
 @use '../../components/quiz/quiz';
 @use '../../components/quiz-manager/quiz-manager';
@@ -14,6 +15,7 @@
 @use '../../components/process/process';
 @use '../../components/reviews/reviews';
 @use '../../components/works/works';
+@use '../../components/footer/footer';
 
 *,
 *::before,

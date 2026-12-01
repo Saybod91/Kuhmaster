@@ -17,6 +17,8 @@ sourses/
   img/
   js/    main.js
 components/
+  header/         шапка
+  footer/         подвал
   button/         button.html (<a>), button-action.html (<button>), button.scss
   hero/           hero.html, hero.scss
   quiz/           quiz.html, quiz.scss, icons/*.svg

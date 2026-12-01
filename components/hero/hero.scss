@@ -14,7 +14,7 @@
     flex-direction: column;
     justify-content: center;
     min-height: inherit;
-    padding-top: $header-height + 40px;
+    padding-top: 48px;
     padding-bottom: 48px;
   }
 
@@ -139,7 +139,7 @@
       inset: auto;
       width: auto;
       height: 340px;
-      margin: $header-height-mobile 0 -32px;
+      margin: 0 0 -32px;
       opacity: 1;
     }
 
