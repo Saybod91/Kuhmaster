@@ -38,17 +38,6 @@ $process-gap: 56px;
       height: 100%;
       overflow: visible;
     }
-
-    // стрелка вправо на верхней линии, как в макете
-    &::after {
-      content: '';
-      position: absolute;
-      top: 2px;
-      left: 22%;
-      border: 4px solid transparent;
-      border-left-color: currentColor;
-      transform: translateY(-50%);
-    }
   }
 
   &__list {
@@ -81,6 +70,38 @@ $process-gap: 56px;
       border-radius: 50%;
       background: $color-title;
       box-shadow: 0 0 0 4px $color-bg;
+    }
+
+    // шеврон на линии у точки, как в макете (не залитый треугольник)
+    &::after {
+      content: '';
+      position: absolute;
+      top: 5px;
+      width: 8px;
+      height: 8px;
+      border: solid $color-border;
+      border-width: 1.2px 1.2px 0 0;
+      transform: translateY(-50%) rotate(45deg);
+    }
+
+    &:nth-child(1)::after {
+      content: none;
+    }
+
+    // верхний ряд: стрелка слева от точки, вправо
+    &:nth-child(2)::after,
+    &:nth-child(3)::after,
+    &:nth-child(4)::after {
+      left: -16px;
+    }
+
+    // нижний ряд: стрелка справа от точки, влево
+    &:nth-child(5)::after,
+    &:nth-child(6)::after,
+    &:nth-child(7)::after,
+    &:nth-child(8)::after {
+      left: 20px;
+      transform: translateY(-50%) rotate(-135deg);
     }
   }
 
@@ -125,6 +146,10 @@ $process-gap: 56px;
     &__step:nth-child(n) {
       grid-column: auto;
       grid-row: auto;
+    }
+
+    &__step::after {
+      content: none;
     }
   }
 
