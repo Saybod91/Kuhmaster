@@ -23,7 +23,7 @@
   &__grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 18px 20px;
+    gap: 16px;
     padding-top: 28px;
     margin-bottom: 36px;
     border-top: 1px solid $color-line;

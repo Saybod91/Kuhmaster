@@ -64,7 +64,7 @@ function collectItems(root) {
 function tagItem(el, index) {
   el.classList.add('reveal-item');
   el.style.setProperty('--reveal-i', String(index));
-  if (el.matches('.works__item, .works__project, .realization__compare, .reviews__widget, .project-card, .swiper-slide')) {
+  if (el.matches('.works__item, .works__project, .service-card, .realization__compare, .reviews__widget, .project-card, .swiper-slide')) {
     el.classList.add('reveal-item--media');
   }
 }
