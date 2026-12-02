@@ -193,6 +193,12 @@
     }
   }
 
+  @include laptop {
+    &__caption {
+      font-size: clamp(16px, 2vw, 22px);
+    }
+  }
+
   @include mobile {
     padding: 32px 0 56px;
 

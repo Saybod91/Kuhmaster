@@ -1,5 +1,17 @@
 @use 'variables' as *;
 
+@mixin wide {
+  @media (min-width: $bp-wide) {
+    @content;
+  }
+}
+
+@mixin laptop {
+  @media (max-width: $bp-laptop) {
+    @content;
+  }
+}
+
 @mixin tablet {
   @media (max-width: $bp-tablet) {
     @content;
@@ -8,6 +20,12 @@
 
 @mixin mobile {
   @media (max-width: $bp-mobile) {
+    @content;
+  }
+}
+
+@mixin small {
+  @media (max-width: $bp-small) {
     @content;
   }
 }

@@ -30,9 +30,12 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
+  min-width: 0;
+  overflow-x: clip;
   font-family: $font-main;
   color: $color-text;
   background: $color-bg;
@@ -73,13 +76,5 @@ button {
   width: 100%;
   max-width: $container;
   margin: 0 auto;
-  padding: 0 $gutter;
-
-  @include tablet {
-    padding: 0 40px;
-  }
-
-  @include mobile {
-    padding: 0 $gutter-mobile;
-  }
+  padding: 0 clamp(#{$gutter-mobile}, 7.22vw, #{$gutter});
 }

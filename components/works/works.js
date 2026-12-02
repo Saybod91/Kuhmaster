@@ -62,6 +62,9 @@ const EMPTY = {
   cabinets: 'В этом разделе пока нет проектов.',
 };
 
+/** Диалог галереи после `initWorks`. Нужен, чтобы блок «Проекты» открывал те же кадры. */
+let galleryDialog = null;
+
 /** Позиция скролла страницы на момент открытия галереи. */
 let lockedScrollY = 0;
 
@@ -210,6 +213,11 @@ function showFrame(dialog, index) {
   dialog.querySelectorAll('[data-thumb]').forEach((thumb) => {
     thumb.classList.toggle('is-active', Number(thumb.dataset.thumb) === safe);
   });
+
+  const activeThumb = dialog.querySelector('.gallery__thumb.is-active');
+  if (activeThumb instanceof HTMLElement) {
+    activeThumb.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+  }
 
   preloadAround(project.images.map((item) => item.src), safe);
 }
@@ -399,6 +407,21 @@ export function initWorks(scope = document) {
   const dialog = scope.querySelector('[data-gallery]');
   if (!root || !(dialog instanceof HTMLDialogElement)) return;
 
+  galleryDialog = dialog;
   renderGrid(root, 'all');
   bindWorks(root, dialog);
+}
+
+/**
+ * Открывает галерею проекта из другого блока (слайдер «Проекты»).
+ * Вызывать после `initWorks`.
+ * @param {string} projectId - Id из `PROJECTS` (`supsekh`, `kids-wall`, `wardrobe-walnut`).
+ * @param {number} [index=0] - Стартовый кадр.
+ * @returns {boolean} `true`, если проект найден и диалог открыт.
+ */
+export function openProjectGallery(projectId, index = 0) {
+  if (!(galleryDialog instanceof HTMLDialogElement)) return false;
+  if (!findProject(projectId)) return false;
+  openGallery(galleryDialog, projectId, index);
+  return true;
 }

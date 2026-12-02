@@ -1,0 +1,12 @@
+---
+description: Источник правды — GitHub. Origin не пушить.
+alwaysApply: true
+---
+
+# Git remotes
+
+Работаем только с GitHub: https://github.com/Saybod91/Kuhmaster
+
+- **Origin не пушить.** Ни `git push origin`, ни `origin repo mirror sync`.
+- **GitHub** пушит сабагент на репозитории `Saybod91/Kuhmaster` (GitHub-ВМ). Этот агент на Origin-ВМ сам `git push github` / `github.com` не делает.
+- Файлы, демо (`kuhmaster.html`, `kuhmaster-demo.zip`), код — с GitHub, не через чат и не через Origin Files.

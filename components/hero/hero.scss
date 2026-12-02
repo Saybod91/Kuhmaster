@@ -131,11 +131,36 @@
     }
   }
 
+  @include laptop {
+    &__title {
+      max-width: min(400px, 48%);
+      font-size: clamp(30px, 3.4vw, 44px);
+      margin-bottom: 28px;
+    }
+
+    &__text {
+      max-width: min(320px, 42%);
+    }
+
+    &__media {
+      width: min(38%, 440px);
+    }
+
+    &__actions {
+      margin-bottom: 48px;
+    }
+  }
+
   @include tablet {
     &__media {
       right: 0;
       width: 50%;
       opacity: 0.55;
+    }
+
+    &__title,
+    &__text {
+      max-width: none;
     }
   }
 
@@ -151,7 +176,7 @@
       position: relative;
       inset: auto;
       width: auto;
-      height: 340px;
+      height: clamp(240px, 70vw, 340px);
       margin: 0 0 -32px;
     }
 

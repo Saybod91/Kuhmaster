@@ -37,7 +37,7 @@
     @include caps(11px, 0.02em);
   }
 
-  @include tablet {
+  @include laptop {
     &__grid {
       grid-template-columns: repeat(2, 1fr);
     }

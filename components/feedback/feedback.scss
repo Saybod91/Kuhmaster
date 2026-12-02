@@ -285,4 +285,15 @@ html:has(.feedback[open]) body {
       }
     }
   }
+
+  @include small {
+    width: 100vw;
+    max-height: 100dvh;
+    margin: 0;
+    border-radius: 0;
+
+    &__msgs {
+      grid-template-columns: 1fr;
+    }
+  }
 }

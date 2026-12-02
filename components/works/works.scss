@@ -34,10 +34,12 @@ html:has(.gallery[open]) body {
   &__filters {
     display: flex;
     flex-wrap: wrap;
-    gap: 18px;
+    gap: 12px 18px;
     align-items: center;
     margin-bottom: 28px;
     padding-bottom: 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
     border-bottom: 1px solid $color-line;
     color: $color-muted;
     font-size: 13px;
@@ -178,13 +180,17 @@ html:has(.gallery[open]) body {
     @include caps(11px, 0.02em);
   }
 
-  @include tablet {
+  @include laptop {
     &__grid {
       grid-template-columns: 1fr 1fr;
     }
 
     &__item--wide {
       grid-column: span 2;
+    }
+
+    &__title {
+      font-size: clamp(28px, 6vw, 44px);
     }
   }
 
@@ -204,9 +210,12 @@ html:has(.gallery[open]) body {
 }
 
 .gallery {
-  width: min(1120px, calc(100vw - 32px));
-  max-height: calc(100dvh - 32px);
-  margin: auto;
+  // сбрасываем UA max-width/height у <dialog>, иначе на мобилке щели по бокам
+  width: min(1320px, calc(100vw - 48px));
+  height: min(860px, calc(100dvh - 40px));
+  max-width: none;
+  max-height: none;
+  margin: 0;
   padding: 20px 24px 18px;
   overflow: hidden;
   color: $color-title;
@@ -216,29 +225,60 @@ html:has(.gallery[open]) body {
   border-radius: 16px;
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
 
+  &[open] {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    @include mobile {
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      transform: none;
+    }
+  }
+
   &::backdrop {
     background: rgba(10, 12, 12, 0.86);
   }
 
   &__close {
     position: absolute;
-    top: 14px;
-    right: 14px;
-    z-index: 2;
-    width: 36px;
-    height: 36px;
+    top: 12px;
+    right: 12px;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
     color: $color-muted;
     font-size: 28px;
     line-height: 1;
     cursor: pointer;
+    border-radius: 50%;
 
     &:hover {
       color: $color-title;
+      background: $color-card;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-cream;
+      outline-offset: 2px;
+    }
+
+    &:focus:not(:focus-visible) {
+      outline: none;
     }
   }
 
   &__head {
-    padding-right: 40px;
+    flex-shrink: 0;
+    padding-right: 48px;
     margin-bottom: 12px;
   }
 
@@ -250,7 +290,7 @@ html:has(.gallery[open]) body {
 
   &__title {
     color: $color-title;
-    font-size: 22px;
+    font-size: clamp(18px, 2vw, 22px);
     font-weight: 600;
   }
 
@@ -263,9 +303,10 @@ html:has(.gallery[open]) body {
   &__stage {
     position: relative;
     display: grid;
-    grid-template-columns: 44px 1fr 44px;
+    grid-template-columns: 48px minmax(0, 1fr) 48px;
     gap: 8px;
-    align-items: center;
+    align-items: stretch;
+    flex: 1 1 auto;
     min-height: 0;
   }
 
@@ -274,20 +315,25 @@ html:has(.gallery[open]) body {
     display: grid;
     place-items: center;
     margin: 0;
-    min-height: 42vh;
-    max-height: calc(100dvh - 240px);
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
     background: #0e1010;
     border-radius: 10px;
     overflow: hidden;
 
     img {
       display: block;
-      max-width: 100%;
-      max-height: calc(100dvh - 240px);
-      width: auto;
-      height: auto;
+      box-sizing: border-box;
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      min-height: 0;
       object-fit: contain;
       user-select: none;
+      -webkit-user-drag: none;
+      justify-self: stretch;
+      align-self: stretch;
     }
   }
 
@@ -295,6 +341,7 @@ html:has(.gallery[open]) body {
     position: absolute;
     left: 12px;
     bottom: 12px;
+    z-index: 1;
     padding: 4px 10px;
     border-radius: 999px;
     background: rgba(#000, 0.5);
@@ -306,6 +353,7 @@ html:has(.gallery[open]) body {
   &__nav {
     display: grid;
     place-items: center;
+    align-self: center;
     width: 44px;
     height: 44px;
     border-radius: 50%;
@@ -322,13 +370,20 @@ html:has(.gallery[open]) body {
     &:hover {
       border-color: $color-title;
     }
+
+    &:focus-visible {
+      outline: 2px solid $color-cream;
+      outline-offset: 2px;
+    }
   }
 
   &__foot {
     display: grid;
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto minmax(0, 1fr);
     gap: 16px;
     align-items: center;
+    flex-shrink: 0;
+    min-width: 0;
     margin-top: 14px;
   }
 
@@ -342,9 +397,13 @@ html:has(.gallery[open]) body {
   &__thumbs {
     display: flex;
     gap: 8px;
+    min-width: 0;
     overflow-x: auto;
     padding-bottom: 4px;
     scrollbar-width: thin;
+    scroll-snap-type: x proximity;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
   }
 
   &__thumb {
@@ -358,6 +417,7 @@ html:has(.gallery[open]) body {
     background: $color-surface;
     cursor: pointer;
     opacity: 0.55;
+    scroll-snap-align: center;
 
     img {
       display: block;
@@ -376,39 +436,59 @@ html:has(.gallery[open]) body {
     }
   }
 
-  @include mobile {
-    width: 100vw;
-    max-height: 100dvh;
-    margin: 0;
-    padding: 16px 12px 12px;
-    border-radius: 0;
+  @include wide {
+    width: min(1600px, calc(100vw - 64px));
+    height: min(940px, calc(100dvh - 48px));
+  }
+
+  @include laptop {
+    width: calc(100vw - 24px);
+    height: calc(100dvh - 24px);
 
     &__stage {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 
     &__nav {
       position: absolute;
       top: 50%;
-      z-index: 1;
+      z-index: 2;
       transform: translateY(-50%);
-      background: rgba(#141718, 0.8);
+      background: rgba(#141718, 0.82);
 
-      &--prev { left: 8px; }
-      &--next { right: 8px; }
+      &--prev { left: 10px; }
+      &--next { right: 10px; }
+    }
+  }
+
+  @include mobile {
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 12px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+
+    &__close {
+      top: 8px;
+      right: 8px;
+      width: 44px;
+      height: 44px;
     }
 
-    &__figure {
-      min-height: 48vh;
-      max-height: calc(100dvh - 220px);
-
-      img {
-        max-height: calc(100dvh - 220px);
-      }
+    &__head {
+      margin-bottom: 8px;
     }
 
-    &__caption {
-      left: 12px;
+    &__nav {
+      width: 44px;
+      height: 44px;
+
+      &--prev { left: 6px; }
+      &--next { right: 6px; }
     }
 
     &__foot {
@@ -420,6 +500,16 @@ html:has(.gallery[open]) body {
       flex-basis: 64px;
       width: 64px;
       height: 46px;
+    }
+  }
+
+  @include small {
+    &__title {
+      font-size: 17px;
+    }
+
+    &__place {
+      font-size: 12px;
     }
   }
 }

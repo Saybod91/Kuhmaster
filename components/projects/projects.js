@@ -1,9 +1,10 @@
 import Swiper from 'swiper';
 import 'swiper/css';
+import { openProjectGallery } from '../works/works.js';
 
 /**
  * Создаёт горизонтальный слайдер карточек проектов внутри панели.
- * На десктопе видно 4 карточки, на планшете ~2.3, на мобилке ~1.2 (край следующей подсказывает свайп).
+ * На широком десктопе 4 карточки, от 1025 — 3, на планшете ~2.3, на мобилке 1.2–1.45 (край следующей подсказывает свайп).
  * @param {HTMLElement} el - Корневой элемент `.swiper` слайдера.
  * @returns {Swiper} Экземпляр Swiper.
  */
@@ -13,8 +14,10 @@ function createSlider(el) {
     spaceBetween: 12,
     grabCursor: true,
     breakpoints: {
+      480: { slidesPerView: 1.45, spaceBetween: 12 },
       769: { slidesPerView: 2.3, spaceBetween: 16 },
-      1025: { slidesPerView: 4, spaceBetween: 24 },
+      1025: { slidesPerView: 3, spaceBetween: 20 },
+      1280: { slidesPerView: 4, spaceBetween: 24 },
     },
   });
 }
@@ -42,6 +45,26 @@ function activateTab(root, name, sliders) {
 }
 
 /**
+ * Клик по карточке открывает галерею того же проекта, что в блоке «Избранные работы».
+ * Карточки без `data-open-gallery` не трогает (кроме `href="#"` — не прыгать наверх).
+ * @param {MouseEvent} event - Клик внутри секции.
+ * @returns {void}
+ */
+function onProjectClick(event) {
+  const link = event.target.closest('[data-open-gallery], .project-card__link');
+  if (!(link instanceof HTMLAnchorElement)) return;
+
+  const projectId = (link.dataset.openGallery || '').trim();
+  if (projectId) {
+    event.preventDefault();
+    openProjectGallery(projectId);
+    return;
+  }
+
+  if (link.getAttribute('href') === '#') event.preventDefault();
+}
+
+/**
  * Инициализирует секцию «Проекты»: слайдеры во всех панелях и переключение табов.
  * @param {ParentNode} [scope=document] - Где искать секцию.
  * @returns {void}
@@ -59,4 +82,6 @@ export function initProjects(scope = document) {
   root.querySelectorAll('[data-tab]').forEach((tab) => {
     tab.addEventListener('click', () => activateTab(root, tab.dataset.tab, sliders));
   });
+
+  root.addEventListener('click', onProjectClick);
 }
