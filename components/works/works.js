@@ -1,6 +1,8 @@
-const IMG = '/sourses/img/works/supsekh';
+const KITCHEN = '/sourses/img/works/supsekh';
+const KIDS = '/sourses/img/works/kids';
+const WARDROBE = '/sourses/img/works/wardrobe';
 
-/** Реальные проекты портфолио. Детская и гардеробная — пустые слоты под следующие фото. */
+/** Реальные проекты портфолио. Ванные и шкафы — пустые разделы. */
 const PROJECTS = [
   {
     id: 'supsekh',
@@ -9,22 +11,53 @@ const PROJECTS = [
     type: 'Кухня',
     title: 'Посёлок Супсех',
     place: 'Анапа',
-    wide: true,
     images: [
-      { src: `${IMG}/cover.webp`, alt: 'Общий план кухни с островом', caption: 'Готовая кухня' },
-      { src: `${IMG}/render.webp`, alt: '3D-проект той же кухни', caption: '3D-проект' },
-      { src: `${IMG}/materials.webp`, alt: 'Образцы фасадов, мойки и смесителя', caption: 'Материалы' },
-      { src: `${IMG}/sink.webp`, alt: 'Зона мойки и открытые полки', caption: 'Мойка' },
-      { src: `${IMG}/island.webp`, alt: 'Остров, ящики крупным планом', caption: 'Остров' },
-      { src: `${IMG}/appliances.webp`, alt: 'Пенал с техникой и холодильником', caption: 'Техника' },
-      { src: `${IMG}/corridor.webp`, alt: 'Проход вдоль кухни к пеналу', caption: 'Проход' },
+      { src: `${KITCHEN}/cover.webp`, alt: 'Общий план кухни с островом', caption: 'Готовая кухня' },
+      { src: `${KITCHEN}/render.webp`, alt: '3D-проект той же кухни', caption: '3D-проект' },
+      { src: `${KITCHEN}/materials.webp`, alt: 'Образцы фасадов, мойки и смесителя', caption: 'Материалы' },
+      { src: `${KITCHEN}/sink.webp`, alt: 'Зона мойки и открытые полки', caption: 'Мойка' },
+      { src: `${KITCHEN}/island.webp`, alt: 'Остров, ящики крупным планом', caption: 'Остров' },
+      { src: `${KITCHEN}/appliances.webp`, alt: 'Пенал с техникой и холодильником', caption: 'Техника' },
+      { src: `${KITCHEN}/corridor.webp`, alt: 'Проход вдоль кухни к пеналу', caption: 'Проход' },
+    ],
+  },
+  {
+    id: 'kids-wall',
+    cat: 'kids',
+    num: '02',
+    type: 'Детская',
+    title: 'Стена хранения',
+    place: 'Анапа',
+    images: [
+      { src: `${KIDS}/cover.webp`, alt: 'Закрытая стена шкафов в детской', caption: 'Готовая стена' },
+      { src: `${KIDS}/viz.webp`, alt: '3D-визуализация детской с мебелью', caption: '3D-визуализация' },
+      { src: `${KIDS}/render.webp`, alt: '3D-проект стены шкафов', caption: '3D-проект' },
+      { src: `${KIDS}/materials.webp`, alt: 'Образцы фасадов, шпона и текстиля', caption: 'Материалы' },
+      { src: `${KIDS}/open.webp`, alt: 'Открытые шкафы и ниша с подсветкой', caption: 'Наполнение' },
+      { src: `${KIDS}/cubes.webp`, alt: 'Открытые кубы и ящики крупным планом', caption: 'Кубы' },
+      { src: `${KIDS}/drawers.webp`, alt: 'Выдвижные ящики в стене хранения', caption: 'Ящики' },
+    ],
+  },
+  {
+    id: 'wardrobe-walnut',
+    cat: 'wardrobe',
+    num: '03',
+    type: 'Гардеробная',
+    title: 'Шпон ореха',
+    place: 'Анапа',
+    images: [
+      { src: `${WARDROBE}/cover.webp`, alt: 'Гардеробная из шпона ореха с подсветкой', caption: 'Готовая гардеробная' },
+      { src: `${WARDROBE}/viz.webp`, alt: '3D-визуализация гардеробной с одеждой', caption: '3D-визуализация' },
+      { src: `${WARDROBE}/materials.webp`, alt: 'Образцы шпона, стекла, ручки и подсветки', caption: 'Материалы' },
+      { src: `${WARDROBE}/doorway.webp`, alt: 'Вход в гардеробную из коридора', caption: 'Вход' },
+      { src: `${WARDROBE}/frame.webp`, alt: 'Проём гардеробной крупным планом', caption: 'Проём' },
+      { src: `${WARDROBE}/interior.webp`, alt: 'Полки, штанга и ящики внутри', caption: 'Внутри' },
+      { src: `${WARDROBE}/drawers.webp`, alt: 'Выдвижные ящики гардеробной', caption: 'Ящики' },
     ],
   },
 ];
 
 const EMPTY = {
-  kids: 'Детские скоро появятся в этом разделе.',
-  wardrobe: 'Гардеробные скоро появятся в этом разделе.',
   bath: 'В этом разделе пока нет проектов.',
   cabinets: 'В этом разделе пока нет проектов.',
 };
