@@ -28,7 +28,7 @@ components/
   projects/       projects.html, projects.scss, projects.js (табы + Swiper)
   project-card/   карточка проекта
   services/       services.html, services.scss
-  service-card/   карточка услуги (фото + номер + текст + стрелка)
+  service-card/   плитка услуги (номер + заголовок + текст + стрелка)
   realization/    сравнение 3D-проекта и готовой кухни
   contact/        блок контактов на странице
   feedback/       модалка заявки ([data-feedback], кнопки data-feedback-open)
