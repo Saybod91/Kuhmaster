@@ -2,7 +2,7 @@
   <div class="container">
     <p class="works__eyebrow">Портфолио</p>
     <h2 class="works__title">Избранные работы</h2>
-    <p class="works__lead">Продуманные пространства — от первого эскиза до последней детали.</p>
+    <p class="works__lead">Продуманные пространства — от первого эскиза до последней детали. У каждого проекта в документе паспорт: форма, материалы, наполнение.</p>
 
     <div class="works__filters" data-filters>
       <span>Проекты:</span>
@@ -14,7 +14,224 @@
       <button type="button" data-filter="cabinets">Шкафы</button>
     </div>
 
-    <div class="works__grid" data-grid data-reveal-stagger></div>
+    <div class="works__grid" data-grid data-reveal-stagger>
+      <article
+        class="works__project"
+        id="supsekh"
+        data-project
+        data-cat="kitchen"
+        data-num="01"
+        data-type="Кухня"
+        itemscope
+        itemtype="https://schema.org/Product"
+      >
+        <button class="works__item" type="button" data-open="supsekh">
+          <img src="/sourses/img/works/supsekh/cover.webp" alt="Готовая кухня с островом в посёлке Супсех, Анапа" width="1200" height="800" loading="lazy">
+          <span class="works__go" aria-hidden="true">→</span>
+          <span class="works__meta">
+            <small>01 / Кухня</small>
+            Посёлок Супсех
+            <small>Анапа · остров · пенал с техникой</small>
+          </span>
+        </button>
+
+        <div class="works__passport">
+          <h3 class="works__passport-title" data-project-title itemprop="name">Кухня на заказ с островом — посёлок Супсех, Анапа</h3>
+          <p class="works__passport-lead" itemprop="description">
+            Линейная кухня с островом и пеналом под технику. Реализованный проект Кухмастер в Анапском районе:
+            глухие фасады, открытые деревянные полки, зона мойки и выдвижные ящики на острове.
+          </p>
+          <p class="works__passport-place" data-project-place itemprop="areaServed">посёлок Супсех, Анапа</p>
+
+          <h4 class="works__passport-label" data-project-specs-label>Параметры кухни</h4>
+          <dl class="works__specs" data-project-specs>
+            <div><dt>Тип</dt><dd itemprop="category">Кухня на заказ с островом</dd></div>
+            <div><dt>Форма</dt><dd>Линейная рабочая зона, остров, пенал</dd></div>
+            <div><dt>Фасады</dt><dd itemprop="material">Глухие матовые корпуса, открытые полки из дерева</dd></div>
+            <div><dt>Столешница</dt><dd>Влагостойкая, непрерывная линия до мойки</dd></div>
+            <div><dt>Мойка и смеситель</dt><dd>Накладная мойка, высокий смеситель, открытые полки над зоной воды</dd></div>
+            <div><dt>Остров</dt><dd>Выдвижные ящики, рабочая плоскость, проход вдоль кухни</dd></div>
+            <div><dt>Техника</dt><dd>Встроенная: духовой шкаф и холодильник в пенале</dd></div>
+            <div><dt>Наполнение</dt><dd>Ящики полного выдвижения, открытые ниши, пенал</dd></div>
+            <div><dt>Освещение</dt><dd>Подсветка открытых полок и рабочей зоны</dd></div>
+            <div><dt>Статус</dt><dd>Смонтирована, объект сдан</dd></div>
+          </dl>
+
+          <div class="works__album" data-project-album>
+            <figure>
+              <img data-project-photo src="/sourses/img/works/supsekh/cover.webp" alt="Общий план кухни с островом в посёлке Супсех" width="1200" height="800" loading="lazy">
+              <figcaption>Готовая кухня</figcaption>
+            </figure>
+            <figure>
+              <img data-project-photo src="/sourses/img/works/supsekh/render.webp" alt="3D-проект той же кухни с островом" width="1200" height="800" loading="lazy">
+              <figcaption>3D-проект</figcaption>
+            </figure>
+            <figure>
+              <img data-project-photo src="/sourses/img/works/supsekh/materials.webp" alt="Образцы фасадов, мойки и смесителя для кухни в Супсехе" width="1200" height="800" loading="lazy">
+              <figcaption>Материалы</figcaption>
+            </figure>
+            <figure>
+              <img data-project-photo src="/sourses/img/works/supsekh/sink.webp" alt="Зона мойки и открытые деревянные полки" width="1200" height="800" loading="lazy">
+              <figcaption>Мойка</figcaption>
+            </figure>
+            <figure>
+              <img data-project-photo src="/sourses/img/works/supsekh/island.webp" alt="Кухонный остров с ящиками крупным планом" width="1200" height="800" loading="lazy">
+              <figcaption>Остров</figcaption>
+            </figure>
+            <figure>
+              <img data-project-photo src="/sourses/img/works/supsekh/appliances.webp" alt="Пенал с техникой и холодильником" width="1200" height="800" loading="lazy">
+              <figcaption>Техника</figcaption>
+            </figure>
+            <figure>
+              <img data-project-photo src="/sourses/img/works/supsekh/corridor.webp" alt="Проход вдоль кухни к пеналу с техникой" width="1200" height="800" loading="lazy">
+              <figcaption>Проход</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <article
+        class="works__project"
+        id="kids-wall"
+        data-project
+        data-cat="kids"
+        data-num="02"
+        data-type="Детская"
+        itemscope
+        itemtype="https://schema.org/Product"
+      >
+        <button class="works__item" type="button" data-open="kids-wall">
+          <img src="/sourses/img/works/kids/cover.webp" alt="Стена шкафов в детской, ЖК Анаполис, село Варваровка" width="1200" height="800" loading="lazy">
+          <span class="works__go" aria-hidden="true">→</span>
+          <span class="works__meta">
+            <small>02 / Детская</small>
+            ЖК «Анаполис»
+            <small>с. Варваровка · стена хранения</small>
+          </span>
+        </button>
+
+        <div class="works__passport">
+          <h3 class="works__passport-title" data-project-title itemprop="name">Стена шкафов в детскую — ЖК «Анаполис», село Варваровка</h3>
+          <p class="works__passport-lead" itemprop="description">
+            Закрытая стена хранения для детской: глухие фасады, шпон, открытые кубы, выдвижные ящики
+            и ниша с подсветкой. Проект Кухмастер в селе Варваровка.
+          </p>
+          <p class="works__passport-place" data-project-place itemprop="areaServed">ЖК «Анаполис», село Варваровка</p>
+
+          <h4 class="works__passport-label" data-project-specs-label>Параметры</h4>
+          <dl class="works__specs" data-project-specs>
+            <div><dt>Тип</dt><dd itemprop="category">Мебель для детской — стена шкафов</dd></div>
+            <div><dt>Компоновка</dt><dd>Сплошная стена: закрытые секции, открытые кубы, ниша</dd></div>
+            <div><dt>Фасады</dt><dd itemprop="material">Глухие фасады, шпон, текстиль по образцам проекта</dd></div>
+            <div><dt>Наполнение</dt><dd>Выдвижные ящики, открытые кубы, полки в нише</dd></div>
+            <div><dt>Освещение</dt><dd>Подсветка открытой ниши</dd></div>
+            <div><dt>Статус</dt><dd>Смонтирована, объект сдан</dd></div>
+          </dl>
+
+          <div class="works__album" data-project-album>
+            <figure>
+              <img data-project-photo src="/sourses/img/works/kids/cover.webp" alt="Закрытая стена шкафов в детской ЖК Анаполис" width="1200" height="800" loading="lazy">
+              <figcaption>Готовая стена</figcaption>
+            </figure>
+            <figure>
+              <img data-project-photo src="/sourses/img/works/kids/viz.webp" alt="3D-визуализация детской с мебелью на заказ" width="1200" height="800" loading="lazy">
+              <figcaption>3D-визуализация</figcaption>
+            </figure>
+            <figure>
+              <img data-project-photo src="/sourses/img/works/kids/render.webp" alt="3D-проект стены шкафов в детской" width="1200" height="800" loading="lazy">
+              <figcaption>3D-проект</figcaption>
+            </figure>
+            <figure>
+              <img data-project-photo src="/sourses/img/works/kids/materials.webp" alt="Образцы фасадов, шпона и текстиля детской" width="1200" height="800" loading="lazy">
+              <figcaption>Материалы</figcaption>
+            </figure>
+            <figure>
+              <img data-project-photo src="/sourses/img/works/kids/open.webp" alt="Открытые шкафы и ниша с подсветкой в детской" width="1200" height="800" loading="lazy">
+              <figcaption>Наполнение</figcaption>
+            </figure>
+            <figure>
+              <img data-project-photo src="/sourses/img/works/kids/cubes.webp" alt="Открытые кубы и ящики стены хранения крупным планом" width="1200" height="800" loading="lazy">
+              <figcaption>Кубы</figcaption>
+            </figure>
+            <figure>
+              <img data-project-photo src="/sourses/img/works/kids/drawers.webp" alt="Выдвижные ящики в стене хранения детской" width="1200" height="800" loading="lazy">
+              <figcaption>Ящики</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <article
+        class="works__project"
+        id="wardrobe-walnut"
+        data-project
+        data-cat="wardrobe"
+        data-num="03"
+        data-type="Гардеробная"
+        itemscope
+        itemtype="https://schema.org/Product"
+      >
+        <button class="works__item" type="button" data-open="wardrobe-walnut">
+          <img src="/sourses/img/works/wardrobe/cover.webp" alt="Гардеробная из шпона ореха с подсветкой, ЖК Консул, Анапа" width="1200" height="800" loading="lazy">
+          <span class="works__go" aria-hidden="true">→</span>
+          <span class="works__meta">
+            <small>03 / Гардеробная</small>
+            ЖК «Консул»
+            <small>г. Анапа · шпон ореха</small>
+          </span>
+        </button>
+
+        <div class="works__passport">
+          <h3 class="works__passport-title" data-project-title itemprop="name">Гардеробная из шпона ореха — ЖК «Консул», Анапа</h3>
+          <p class="works__passport-lead" itemprop="description">
+            Гардеробная на заказ: шпон ореха, стекло, подсветка, полки, штанга и выдвижные ящики.
+            Проект Кухмастер в ЖК «Консул», город Анапа.
+          </p>
+          <p class="works__passport-place" data-project-place itemprop="areaServed">ЖК «Консул», город Анапа</p>
+
+          <h4 class="works__passport-label" data-project-specs-label>Параметры</h4>
+          <dl class="works__specs" data-project-specs>
+            <div><dt>Тип</dt><dd itemprop="category">Гардеробная на заказ</dd></div>
+            <div><dt>Материал</dt><dd itemprop="material">Шпон ореха, стекло, металлическая фурнитура</dd></div>
+            <div><dt>Наполнение</dt><dd>Полки, штанга для одежды, выдвижные ящики</dd></div>
+            <div><dt>Освещение</dt><dd>Встроенная подсветка секций</dd></div>
+            <div><dt>Проём</dt><dd>Открытый вход из коридора, без глухой двери</dd></div>
+            <div><dt>Статус</dt><dd>Смонтирована, объект сдан</dd></div>
+          </dl>
+
+          <div class="works__album" data-project-album>
+            <figure>
+              <img data-project-photo src="/sourses/img/works/wardrobe/cover.webp" alt="Гардеробная из шпона ореха с подсветкой в ЖК Консул" width="1200" height="800" loading="lazy">
+              <figcaption>Готовая гардеробная</figcaption>
+            </figure>
+            <figure>
+              <img data-project-photo src="/sourses/img/works/wardrobe/viz.webp" alt="3D-визуализация гардеробной с одеждой" width="1200" height="800" loading="lazy">
+              <figcaption>3D-визуализация</figcaption>
+            </figure>
+            <figure>
+              <img data-project-photo src="/sourses/img/works/wardrobe/materials.webp" alt="Образцы шпона ореха, стекла, ручки и подсветки" width="1200" height="800" loading="lazy">
+              <figcaption>Материалы</figcaption>
+            </figure>
+            <figure>
+              <img data-project-photo src="/sourses/img/works/wardrobe/doorway.webp" alt="Вход в гардеробную из коридора ЖК Консул" width="1200" height="800" loading="lazy">
+              <figcaption>Вход</figcaption>
+            </figure>
+            <figure>
+              <img data-project-photo src="/sourses/img/works/wardrobe/frame.webp" alt="Проём гардеробной из шпона ореха крупным планом" width="1200" height="800" loading="lazy">
+              <figcaption>Проём</figcaption>
+            </figure>
+            <figure>
+              <img data-project-photo src="/sourses/img/works/wardrobe/interior.webp" alt="Полки, штанга и ящики внутри гардеробной" width="1200" height="800" loading="lazy">
+              <figcaption>Внутри</figcaption>
+            </figure>
+            <figure>
+              <img data-project-photo src="/sourses/img/works/wardrobe/drawers.webp" alt="Выдвижные ящики гардеробной из шпона ореха" width="1200" height="800" loading="lazy">
+              <figcaption>Ящики</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+    </div>
     <p class="works__empty" data-empty hidden>В этом разделе пока нет проектов — фото загрузим следующим заходом.</p>
 
     <a class="works__all" href="#projects">Смотреть все проекты <span aria-hidden="true">→</span></a>
@@ -25,26 +242,33 @@
   </div>
 </section>
 
-<dialog class="gallery" data-gallery aria-label="Галерея проекта">
+<dialog class="gallery" data-gallery aria-labelledby="gallery-title">
   <button class="gallery__close" type="button" data-gallery-close aria-label="Закрыть галерею">×</button>
 
   <div class="gallery__head">
     <p class="gallery__kicker" data-gallery-kicker></p>
-    <h3 class="gallery__title" data-gallery-title></h3>
+    <h3 class="gallery__title" id="gallery-title" data-gallery-title></h3>
     <p class="gallery__place" data-gallery-place></p>
   </div>
 
-  <div class="gallery__stage" data-gallery-stage>
-    <button class="gallery__nav gallery__nav--prev" type="button" data-gallery-prev aria-label="Предыдущий кадр">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>
-    </button>
-    <figure class="gallery__figure">
-      <img data-gallery-img alt="" draggable="false">
-      <figcaption class="gallery__caption" data-gallery-caption></figcaption>
-    </figure>
-    <button class="gallery__nav gallery__nav--next" type="button" data-gallery-next aria-label="Следующий кадр">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
-    </button>
+  <div class="gallery__body">
+    <div class="gallery__stage" data-gallery-stage>
+      <button class="gallery__nav gallery__nav--prev" type="button" data-gallery-prev aria-label="Предыдущий кадр">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>
+      </button>
+      <figure class="gallery__figure">
+        <img data-gallery-img alt="" draggable="false">
+        <figcaption class="gallery__caption" data-gallery-caption></figcaption>
+      </figure>
+      <button class="gallery__nav gallery__nav--next" type="button" data-gallery-next aria-label="Следующий кадр">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+      </button>
+    </div>
+
+    <aside class="gallery__aside" aria-label="Параметры проекта">
+      <h4 class="gallery__aside-title" data-gallery-specs-title>Параметры</h4>
+      <div class="gallery__specs" data-gallery-specs></div>
+    </aside>
   </div>
 
   <div class="gallery__foot">

@@ -70,7 +70,17 @@ html:has(.gallery[open]) body {
     gap: 16px;
   }
 
+  &__project {
+    display: contents;
+  }
+
+  &__project[hidden],
+  &__project[hidden] > * {
+    display: none !important;
+  }
+
   &__item {
+    order: 0;
     position: relative;
     overflow: hidden;
     width: 100%;
@@ -114,6 +124,97 @@ html:has(.gallery[open]) body {
 
     &--wide {
       grid-column: span 2;
+    }
+  }
+
+  &__passport {
+    order: 1;
+    grid-column: 1 / -1;
+    margin-top: 8px;
+    padding: 22px 24px 20px;
+    border: 1px solid $color-line;
+    border-radius: 14px;
+    background: $color-card;
+  }
+
+  &__passport-title {
+    margin-bottom: 8px;
+    color: $color-title;
+    font-size: clamp(18px, 2vw, 22px);
+    font-weight: 600;
+  }
+
+  &__passport-lead {
+    max-width: 72ch;
+    margin-bottom: 8px;
+    color: $color-text;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  &__passport-place {
+    margin-bottom: 16px;
+    color: $color-muted;
+    font-size: 13px;
+  }
+
+  &__passport-label {
+    margin-bottom: 10px;
+    color: $color-muted;
+    @include caps(11px, 0.06em);
+  }
+
+  &__specs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 28px;
+    margin: 0 0 18px;
+
+    div {
+      display: grid;
+      grid-template-columns: 140px minmax(0, 1fr);
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid $color-line;
+    }
+
+    dt {
+      color: $color-muted;
+      font-size: 12px;
+    }
+
+    dd {
+      margin: 0;
+      color: $color-title;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+  }
+
+  &__album {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+
+    figure {
+      flex: 0 0 96px;
+      margin: 0;
+    }
+
+    img {
+      display: block;
+      width: 96px;
+      height: 68px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    figcaption {
+      margin-top: 4px;
+      color: $color-muted;
+      font-size: 11px;
     }
   }
 
@@ -192,6 +293,10 @@ html:has(.gallery[open]) body {
     &__title {
       font-size: clamp(28px, 6vw, 44px);
     }
+
+    &__specs {
+      grid-template-columns: 1fr;
+    }
   }
 
   @include mobile {
@@ -201,6 +306,10 @@ html:has(.gallery[open]) body {
 
     &__item--wide {
       grid-column: auto;
+    }
+
+    &__specs div {
+      grid-template-columns: 1fr;
     }
 
     &__cta.btn {
@@ -282,6 +391,69 @@ html:has(.gallery[open]) body {
     margin-bottom: 12px;
   }
 
+  &__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 292px;
+    gap: 16px 20px;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  &__aside {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    padding: 4px 2px 4px 4px;
+    overflow: hidden;
+    border-left: 1px solid $color-line;
+  }
+
+  &__aside-title {
+    flex-shrink: 0;
+    margin: 0 0 12px;
+    padding-left: 12px;
+    color: $color-muted;
+    @include caps(11px, 0.06em);
+  }
+
+  &__specs {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 0 4px 4px 12px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+
+    .works__specs {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+      margin: 0;
+    }
+
+    .works__specs div {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2px;
+      padding: 6px 0 7px;
+      border-bottom: 1px solid $color-line;
+    }
+
+    .works__specs dt {
+      color: $color-muted;
+      font-size: 10px;
+      letter-spacing: 0.02em;
+    }
+
+    .works__specs dd {
+      margin: 0;
+      color: $color-title;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+  }
+
   &__kicker {
     margin-bottom: 4px;
     color: $color-muted;
@@ -306,8 +478,9 @@ html:has(.gallery[open]) body {
     grid-template-columns: 48px minmax(0, 1fr) 48px;
     gap: 8px;
     align-items: stretch;
-    flex: 1 1 auto;
+    min-width: 0;
     min-height: 0;
+    height: 100%;
   }
 
   &__figure {
@@ -437,13 +610,39 @@ html:has(.gallery[open]) body {
   }
 
   @include wide {
-    width: min(1600px, calc(100vw - 64px));
+    width: min(1680px, calc(100vw - 64px));
     height: min(940px, calc(100dvh - 48px));
+
+    &__body {
+      grid-template-columns: minmax(0, 1fr) 320px;
+    }
   }
 
   @include laptop {
     width: calc(100vw - 24px);
     height: calc(100dvh - 24px);
+
+    &__body {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr) auto;
+    }
+
+    &__aside {
+      max-height: 34%;
+      border-left: 0;
+      border-top: 1px solid $color-line;
+      padding: 10px 0 0;
+    }
+
+    &__aside-title,
+    &__specs {
+      padding-left: 0;
+    }
+
+    &__specs .works__specs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 20px;
+    }
 
     &__stage {
       grid-template-columns: minmax(0, 1fr);
@@ -489,6 +688,14 @@ html:has(.gallery[open]) body {
 
       &--prev { left: 6px; }
       &--next { right: 6px; }
+    }
+
+    &__specs .works__specs {
+      grid-template-columns: 1fr;
+    }
+
+    &__aside {
+      max-height: 38%;
     }
 
     &__foot {
