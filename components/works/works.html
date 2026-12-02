@@ -2,7 +2,7 @@
   <div class="container">
     <p class="works__eyebrow">Портфолио</p>
     <h2 class="works__title">Избранные работы</h2>
-    <p class="works__lead">Продуманные пространства — от первого эскиза до последней детали. У каждого проекта в документе паспорт: форма, материалы, наполнение.</p>
+    <p class="works__lead">Продуманные пространства — от первого эскиза до последней детали. Паспорт проекта — по кнопке на карточке: форма, материалы, наполнение.</p>
 
     <div class="works__filters" data-filters>
       <span>Проекты:</span>
@@ -34,6 +34,7 @@
             <small>Анапа · остров · пенал с техникой</small>
           </span>
         </button>
+        <button class="works__params" type="button" data-open-passport="supsekh">Параметры кухни</button>
 
         <div class="works__passport">
           <h3 class="works__passport-title" data-project-title itemprop="name">Кухня на заказ с островом — посёлок Супсех, Анапа</h3>
@@ -109,6 +110,7 @@
             <small>с. Варваровка · стена хранения</small>
           </span>
         </button>
+        <button class="works__params" type="button" data-open-passport="kids-wall">Параметры</button>
 
         <div class="works__passport">
           <h3 class="works__passport-title" data-project-title itemprop="name">Стена шкафов в детскую — ЖК «Анаполис», село Варваровка</h3>
@@ -180,6 +182,7 @@
             <small>г. Анапа · шпон ореха</small>
           </span>
         </button>
+        <button class="works__params" type="button" data-open-passport="wardrobe-walnut">Параметры</button>
 
         <div class="works__passport">
           <h3 class="works__passport-title" data-project-title itemprop="name">Гардеробная из шпона ореха — ЖК «Консул», Анапа</h3>
@@ -275,4 +278,15 @@
     <span class="gallery__counter" data-gallery-counter></span>
     <div class="gallery__thumbs" data-gallery-thumbs></div>
   </div>
+</dialog>
+
+<dialog class="dossier" data-dossier aria-labelledby="dossier-title">
+  <button class="dossier__close" type="button" data-dossier-close aria-label="Закрыть паспорт">×</button>
+  <p class="dossier__kicker" data-dossier-kicker></p>
+  <h3 class="dossier__title" id="dossier-title" data-dossier-title></h3>
+  <p class="dossier__place" data-dossier-place></p>
+  <p class="dossier__lead" data-dossier-lead></p>
+  <h4 class="dossier__label" data-dossier-label>Параметры</h4>
+  <div class="dossier__specs" data-dossier-specs></div>
+  <button class="dossier__photos" type="button" data-dossier-photos>Смотреть фото <span aria-hidden="true">→</span></button>
 </dialog>
