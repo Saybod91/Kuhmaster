@@ -51,7 +51,8 @@ body.is-nav-open {
   &__inner {
     display: flex;
     align-items: center;
-    gap: 28px;
+    gap: 20px;
+    min-width: 0;
     min-height: 72px;
     padding-top: 12px;
     padding-bottom: 12px;
@@ -127,7 +128,7 @@ body.is-nav-open {
   &__menu {
     display: flex;
     align-items: center;
-    gap: 28px;
+    gap: 20px;
     flex: 1;
     min-width: 0;
   }
@@ -135,7 +136,7 @@ body.is-nav-open {
   &__nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 18px;
+    gap: 14px;
     margin-right: auto;
     color: $color-muted;
     @include caps(10px, 0.04em);
@@ -233,7 +234,7 @@ body.is-nav-open {
   }
 
   &__tg {
-    display: inline-flex;
+    display: none;
     align-items: center;
     height: 36px;
     padding: 0 16px;
@@ -251,7 +252,7 @@ body.is-nav-open {
     }
   }
 
-  @include tablet {
+  @include laptop {
     &__inner {
       position: relative;
     }
@@ -299,6 +300,7 @@ body.is-nav-open {
 
     &__phone,
     &__tg {
+      display: inline-flex;
       flex: 1 1 100%;
       justify-content: center;
     }

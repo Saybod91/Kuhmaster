@@ -34,10 +34,12 @@ html:has(.gallery[open]) body {
   &__filters {
     display: flex;
     flex-wrap: wrap;
-    gap: 18px;
+    gap: 12px 18px;
     align-items: center;
     margin-bottom: 28px;
     padding-bottom: 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
     border-bottom: 1px solid $color-line;
     color: $color-muted;
     font-size: 13px;
@@ -178,13 +180,17 @@ html:has(.gallery[open]) body {
     @include caps(11px, 0.02em);
   }
 
-  @include tablet {
+  @include laptop {
     &__grid {
       grid-template-columns: 1fr 1fr;
     }
 
     &__item--wide {
       grid-column: span 2;
+    }
+
+    &__title {
+      font-size: clamp(28px, 6vw, 44px);
     }
   }
 
@@ -373,6 +379,14 @@ html:has(.gallery[open]) body {
 
     &:hover {
       opacity: 1;
+    }
+  }
+
+  @include laptop {
+    width: min(960px, calc(100vw - 32px));
+
+    &__title {
+      font-size: 20px;
     }
   }
 

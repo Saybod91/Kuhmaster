@@ -165,7 +165,7 @@
     text-align: center;
   }
 
-  @include tablet {
+  @include laptop {
     &__grid {
       grid-template-columns: 1fr 1fr;
     }
@@ -176,6 +176,12 @@
 
     &__widget {
       max-width: none;
+      height: 680px;
+    }
+  }
+
+  @include tablet {
+    &__widget {
       height: 720px;
     }
   }

@@ -3,7 +3,7 @@ import 'swiper/css';
 
 /**
  * Создаёт горизонтальный слайдер карточек проектов внутри панели.
- * На десктопе видно 4 карточки, на планшете ~2.3, на мобилке ~1.2 (край следующей подсказывает свайп).
+ * На широком десктопе 4 карточки, от 1025 — 3, на планшете ~2.3, на мобилке 1.2–1.45 (край следующей подсказывает свайп).
  * @param {HTMLElement} el - Корневой элемент `.swiper` слайдера.
  * @returns {Swiper} Экземпляр Swiper.
  */
@@ -13,8 +13,10 @@ function createSlider(el) {
     spaceBetween: 12,
     grabCursor: true,
     breakpoints: {
+      480: { slidesPerView: 1.45, spaceBetween: 12 },
       769: { slidesPerView: 2.3, spaceBetween: 16 },
-      1025: { slidesPerView: 4, spaceBetween: 24 },
+      1025: { slidesPerView: 3, spaceBetween: 20 },
+      1280: { slidesPerView: 4, spaceBetween: 24 },
     },
   });
 }

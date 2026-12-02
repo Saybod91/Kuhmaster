@@ -189,6 +189,16 @@
     font-weight: 500;
   }
 
+  @include laptop {
+    &__grid {
+      gap: 40px;
+    }
+
+    &__aside {
+      padding-left: 32px;
+    }
+  }
+
   @include tablet {
     &__grid {
       grid-template-columns: 1fr;
@@ -200,6 +210,14 @@
       border-left: 0;
       border-top: 1px solid $color-line;
       padding-top: 36px;
+    }
+  }
+
+  @include mobile {
+    padding: 56px 0;
+
+    &__submit.btn {
+      width: 100%;
     }
   }
 }
