@@ -39,10 +39,10 @@
   text-transform: uppercase;
 }
 
-// Оболочка фото-плитки: радиус 16, тонкое кольцо, нижний градиент #141718.
-// Общий язык project-card, works__item и service-card. Кольцо через ::before,
-// оверлей через ::after — у самой плитки эти псевдоэлементы не занимать.
-@mixin media-tile {
+// Рамка фото-блока: радиус 16 и тонкое кольцо. Без градиента —
+// для шторки 3D/фото, где нижний оверлей мешал бы сравнивать кадры.
+// Кольцо через ::before — у самого блока ::before не занимать.
+@mixin media-tile-frame {
   position: relative;
   overflow: hidden;
   isolation: isolate;
@@ -58,6 +58,13 @@
     border-radius: inherit;
     pointer-events: none;
   }
+}
+
+// Оболочка фото-плитки: рамка + нижний градиент #141718.
+// Общий язык project-card, works__item и service-card.
+// Оверлей через ::after — у самой плитки ::after не занимать.
+@mixin media-tile {
+  @include media-tile-frame;
 
   &::after {
     content: '';

@@ -6,8 +6,7 @@
   background: $color-bg;
 
   &__compare {
-    position: relative;
-    overflow: hidden;
+    @include media-tile-frame;
     aspect-ratio: 16 / 9;
     user-select: none;
   }
@@ -53,29 +52,25 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: rgba(#000, 0.28);
+      background: rgba($color-overlay, 0.18);
       pointer-events: none;
     }
   }
 
   &__label {
+    @include media-tile-chip;
     position: absolute;
-    top: 22px;
+    top: 14px;
     z-index: 4;
-    color: $color-white;
-    @include caps(11px, 0.04em);
-    font-weight: 500;
-    line-height: 1.35;
-    text-shadow: 0 1px 8px rgba(#000, 0.35);
     pointer-events: none;
     transition: opacity 0.2s ease;
 
     &--before {
-      left: 24px;
+      left: 14px;
     }
 
     &--after {
-      right: 24px;
+      right: 14px;
       left: auto;
     }
   }
@@ -94,15 +89,25 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 2%;
-    min-width: 8px;
+    width: 44px;
     padding: 0;
     border: 0;
-    background: hsla(0, 0%, 100%, 0.55);
-    backdrop-filter: blur(2px);
+    background: transparent;
     transform: translateX(-50%);
     cursor: grab;
-    color: $color-dark;
+    color: $color-white;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: rgba(#fff, 0.42);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
 
     &:active,
     .realization__compare.is-dragging & {
@@ -116,18 +121,22 @@
   }
 
   &__knob {
+    position: relative;
+    z-index: 1;
     display: grid;
     place-items: center;
-    width: 50px;
-    height: 38px;
-    border-radius: 50px;
-    background: hsla(0, 0%, 100%, 0.89);
-    box-shadow: 0 8px 24px rgba(#000, 0.18);
-    backdrop-filter: blur(14px);
+    width: 40px;
+    height: 40px;
+    border: 1px solid $chrome-line;
+    border-radius: 50%;
+    background: $chrome-fill;
+    color: $color-white;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
     pointer-events: none;
 
     svg {
-      width: 20px;
+      width: 18px;
       height: 12px;
     }
   }
@@ -207,19 +216,15 @@
     }
 
     &__label {
-      top: 16px;
+      top: 12px;
 
       &--before {
-        left: 16px;
+        left: 12px;
       }
 
       &--after {
-        right: 16px;
+        right: 12px;
       }
-    }
-
-    &__drag {
-      width: 4%;
     }
 
     &__bar {
