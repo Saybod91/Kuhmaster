@@ -31,14 +31,7 @@ function explode(items, el) {
   if (el.hasAttribute('hidden') || el.closest('[hidden]')) return;
 
   if (el.hasAttribute('data-reveal-stagger')) {
-    [...el.children].forEach((child) => {
-      // `display: contents` у `.works__project` — анимируем карточки и паспорта, не обёртку.
-      if (child instanceof HTMLElement && child.matches('[data-project]')) {
-        [...child.children].forEach((inner) => pushItem(items, inner));
-        return;
-      }
-      pushItem(items, child);
-    });
+    [...el.children].forEach((child) => pushItem(items, child));
     return;
   }
 
@@ -71,7 +64,7 @@ function collectItems(root) {
 function tagItem(el, index) {
   el.classList.add('reveal-item');
   el.style.setProperty('--reveal-i', String(index));
-  if (el.matches('.works__item, .realization__compare, .reviews__widget, .project-card, .swiper-slide')) {
+  if (el.matches('.works__item, .works__project, .realization__compare, .reviews__widget, .project-card, .swiper-slide')) {
     el.classList.add('reveal-item--media');
   }
 }

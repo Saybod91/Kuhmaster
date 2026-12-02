@@ -6,6 +6,9 @@ const EMPTY = {
 /** Диалог галереи после `initWorks`. Нужен, чтобы блок «Проекты» открывал те же кадры. */
 let galleryDialog = null;
 
+/** Диалог паспорта проекта (параметры кухни / изделия). */
+let dossierDialog = null;
+
 /** Позиция скролла страницы на момент открытия галереи. */
 let lockedScrollY = 0;
 
@@ -177,6 +180,76 @@ function renderThumbs(dialog, photos) {
 }
 
 /**
+ * Собирает окно паспорта из HTML статьи: заголовок, лид, dl параметров.
+ * Клон без `itemprop`, чтобы микроразметка осталась только в документе.
+ * @param {HTMLDialogElement} dialog - Диалог `[data-dossier]`.
+ * @param {HTMLElement} article - Статья проекта.
+ * @returns {void}
+ */
+function fillDossier(dialog, article) {
+  /**
+   * Пишет текст в узел диалога, если он есть.
+   * @param {string} selector - Селектор поля.
+   * @param {string} text - Текст.
+   * @returns {void}
+   */
+  function setText(selector, text) {
+    const node = dialog.querySelector(selector);
+    if (node) node.textContent = text;
+  }
+
+  setText('[data-dossier-kicker]', `${article.dataset.num || ''} / ${article.dataset.type || ''}`.replace(/^ \/ /, ''));
+  setText('[data-dossier-title]', article.querySelector('[data-project-title]')?.textContent?.trim() || article.id);
+  setText('[data-dossier-place]', article.querySelector('[data-project-place]')?.textContent?.trim() || '');
+  setText('[data-dossier-lead]', article.querySelector('.works__passport-lead')?.textContent?.replace(/\s+/g, ' ').trim() || '');
+  setText('[data-dossier-label]', article.querySelector('[data-project-specs-label]')?.textContent?.trim() || 'Параметры');
+
+  const target = dialog.querySelector('[data-dossier-specs]');
+  const source = article.querySelector('[data-project-specs]');
+  if (target && source) {
+    const clone = source.cloneNode(true);
+    if (clone instanceof HTMLElement) {
+      clone.removeAttribute('data-project-specs');
+      clone.querySelectorAll('[itemprop]').forEach((node) => node.removeAttribute('itemprop'));
+    }
+    target.replaceChildren(clone);
+  }
+
+  dialog.dataset.projectId = article.id;
+}
+
+/**
+ * Открывает паспорт проекта отдельным окном. HTML статьи не трогает.
+ * @param {HTMLDialogElement} dialog - Диалог `[data-dossier]`.
+ * @param {string} projectId - Id статьи.
+ * @returns {void}
+ */
+function openDossier(dialog, projectId) {
+  const article = findArticle(projectId);
+  if (!article) return;
+
+  if (galleryDialog instanceof HTMLDialogElement && galleryDialog.open) {
+    closeGallery(galleryDialog);
+  }
+
+  fillDossier(dialog, article);
+
+  if (typeof dialog.showModal === 'function' && !dialog.open) {
+    lockPageScroll();
+    dialog.showModal();
+  }
+}
+
+/**
+ * Закрывает паспорт.
+ * @param {HTMLDialogElement} dialog - Диалог паспорта.
+ * @returns {void}
+ */
+function closeDossier(dialog) {
+  if (dialog.open) dialog.close();
+}
+
+/**
  * Копирует паспорт (dl параметров) из статьи в боковую колонку галереи.
  * Исходный HTML в документе не удаляется — индексируется как есть.
  * @param {HTMLDialogElement} dialog - Диалог галереи.
@@ -211,6 +284,10 @@ function openGallery(dialog, projectId, index = 0) {
 
   const photos = photosFromArticle(article);
   if (!photos.length) return;
+
+  if (dossierDialog instanceof HTMLDialogElement && dossierDialog.open) {
+    closeDossier(dossierDialog);
+  }
 
   dialog.dataset.projectId = projectId;
   const kicker = dialog.querySelector('[data-gallery-kicker]');
@@ -307,12 +384,13 @@ function bindSwipe(dialog) {
 }
 
 /**
- * Навешивает фильтры, открытие карточек и управление галереей.
+ * Навешивает фильтры, галерею и окно паспорта.
  * @param {HTMLElement} root - Секция `[data-works]`.
  * @param {HTMLDialogElement} dialog - Диалог галереи.
+ * @param {HTMLDialogElement} dossier - Диалог паспорта.
  * @returns {void}
  */
-function bindWorks(root, dialog) {
+function bindWorks(root, dialog, dossier) {
   root.querySelector('[data-filters]')?.addEventListener('click', (event) => {
     const btn = event.target.closest('[data-filter]');
     if (!btn) return;
@@ -320,6 +398,11 @@ function bindWorks(root, dialog) {
   });
 
   root.querySelector('[data-grid]')?.addEventListener('click', (event) => {
+    const params = event.target.closest('[data-open-passport]');
+    if (params) {
+      openDossier(dossier, params.dataset.openPassport || '');
+      return;
+    }
     const card = event.target.closest('[data-open]');
     if (!card) return;
     openGallery(dialog, card.dataset.open || '');
@@ -359,8 +442,31 @@ function bindWorks(root, dialog) {
     }
   });
 
-  dialog.addEventListener('close', () => unlockPageScroll());
+  dialog.addEventListener('close', () => {
+    if (!dossier.open) unlockPageScroll();
+  });
   bindSwipe(dialog);
+
+  dossier.addEventListener('click', (event) => {
+    if (event.target.closest('[data-dossier-close]') || event.target === dossier) {
+      closeDossier(dossier);
+      return;
+    }
+    if (event.target.closest('[data-dossier-photos]')) {
+      const id = dossier.dataset.projectId || '';
+      closeDossier(dossier);
+      openGallery(dialog, id);
+    }
+  });
+
+  dossier.addEventListener('keydown', (event) => {
+    if (!dossier.open) return;
+    if (event.key === 'Escape') closeDossier(dossier);
+  });
+
+  dossier.addEventListener('close', () => {
+    if (!dialog.open) unlockPageScroll();
+  });
 }
 
 /**
@@ -371,11 +477,13 @@ function bindWorks(root, dialog) {
 export function initWorks(scope = document) {
   const root = scope.querySelector('[data-works]');
   const dialog = scope.querySelector('[data-gallery]');
-  if (!root || !(dialog instanceof HTMLDialogElement)) return;
+  const dossier = scope.querySelector('[data-dossier]');
+  if (!root || !(dialog instanceof HTMLDialogElement) || !(dossier instanceof HTMLDialogElement)) return;
 
   galleryDialog = dialog;
+  dossierDialog = dossier;
   applyFilter(root, 'all');
-  bindWorks(root, dialog);
+  bindWorks(root, dialog, dossier);
 }
 
 /**
