@@ -34,7 +34,7 @@ components/
   feedback/       модалка заявки ([data-feedback], кнопки data-feedback-open)
   process/        порядок работ (8 шагов)
   reviews/        виджет отзывов Яндекс Карт
-  works/          избранные работы
+  works/          избранные работы: фильтры + галерея (`works.js`)
 roadmap.md    план
 tech-debt.md  тех. долг
 ```

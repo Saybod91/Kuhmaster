@@ -1,93 +1,21 @@
-<section class="works" id="works">
+<section class="works" id="works" data-works>
   <div class="container">
-    <p class="works__eyebrow">Портфолио / [годы]</p>
+    <p class="works__eyebrow">Портфолио</p>
     <h2 class="works__title">Избранные работы</h2>
     <p class="works__lead">Продуманные пространства — от первого эскиза до последней детали.</p>
 
-    <div class="works__filters">
+    <div class="works__filters" data-filters>
       <span>Проекты:</span>
-      <a class="is-active" href="#works">Все</a>
-      <a href="#projects">Кухни</a>
-      <a href="#projects">Детские</a>
-      <a href="#projects">Гардеробные</a>
-      <a href="#projects">Ванные</a>
-      <a href="#projects">Шкафы</a>
+      <button type="button" data-filter="all" class="is-active">Все</button>
+      <button type="button" data-filter="kitchen">Кухни</button>
+      <button type="button" data-filter="kids">Детские</button>
+      <button type="button" data-filter="wardrobe">Гардеробные</button>
+      <button type="button" data-filter="bath">Ванные</button>
+      <button type="button" data-filter="cabinets">Шкафы</button>
     </div>
 
-    <div class="works__grid">
-      <a class="works__item" href="#">
-        <img src="/sourses/img/projects/kitchen-2.webp" alt="">
-        <span class="works__go" aria-hidden="true">→</span>
-        <span class="works__meta">
-          <small>01 / Квартира</small>
-          Тёплый минимализм
-          <small>84 м² · Анапа</small>
-        </span>
-      </a>
-      <a class="works__item" href="#">
-        <img src="/sourses/img/services/service-2.webp" alt="">
-        <span class="works__go" aria-hidden="true">→</span>
-        <span class="works__meta">
-          <small>02 / Кухня</small>
-          Свет и фактура
-          <small>18 м² · Анапа</small>
-        </span>
-      </a>
-      <a class="works__item" href="#">
-        <img src="/sourses/img/projects/kitchen-4.webp" alt="">
-        <span class="works__go" aria-hidden="true">→</span>
-        <span class="works__meta">
-          <small>03 / Гостиная</small>
-          Тихая геометрия
-          <small>42 м² · Анапа</small>
-        </span>
-      </a>
-      <a class="works__item works__item--wide" href="#">
-        <img src="/sourses/img/projects/kitchen-8.webp" alt="">
-        <span class="works__go" aria-hidden="true">→</span>
-        <span class="works__meta">
-          <small>04 / Загородный дом</small>
-          Дом у соснового леса
-          <small>210 м² · Анапа</small>
-        </span>
-      </a>
-      <a class="works__item" href="#">
-        <img src="/sourses/img/realization/3d.webp" alt="">
-        <span class="works__go" aria-hidden="true">→</span>
-        <span class="works__meta">
-          <small>05 / Квартира</small>
-          Мягкий контраст
-          <small>96 м² · Анапа</small>
-        </span>
-      </a>
-      <a class="works__item" href="#">
-        <img src="/sourses/img/services/service-6.webp" alt="">
-        <span class="works__go" aria-hidden="true">→</span>
-        <span class="works__meta">
-          <small>06 / Кухня</small>
-          Новая классика
-          <small>22 м² · Анапа</small>
-        </span>
-      </a>
-      <a class="works__item" href="#">
-        <img src="/sourses/img/projects/kitchen-1.webp" alt="">
-        <span class="works__go" aria-hidden="true">→</span>
-        <span class="works__meta">
-          <small>07 / Спальня</small>
-          Личное пространство
-          <small>31 м² · Анапа</small>
-        </span>
-      </a>
-      <a class="works__item" href="#">
-        <img src="/sourses/img/projects/kitchen-3.webp" alt="">
-        <span class="works__go" aria-hidden="true">→</span>
-        <span class="works__meta">
-          <small>08 / Гостиная</small>
-          Лёгкий ритм
-          <small>58 м² · Анапа</small>
-        </span>
-      </a>
-    </div>
+    <div class="works__grid" data-grid></div>
+    <p class="works__empty" data-empty hidden>В этом разделе пока нет проектов — фото загрузим следующим заходом.</p>
 
     <a class="works__all" href="#projects">Смотреть все проекты <span aria-hidden="true">→</span></a>
 
@@ -96,3 +24,31 @@
     </div>
   </div>
 </section>
+
+<dialog class="gallery" data-gallery aria-label="Галерея проекта">
+  <button class="gallery__close" type="button" data-gallery-close aria-label="Закрыть галерею">×</button>
+
+  <div class="gallery__head">
+    <p class="gallery__kicker" data-gallery-kicker></p>
+    <h3 class="gallery__title" data-gallery-title></h3>
+    <p class="gallery__place" data-gallery-place></p>
+  </div>
+
+  <div class="gallery__stage" data-gallery-stage>
+    <button class="gallery__nav gallery__nav--prev" type="button" data-gallery-prev aria-label="Предыдущий кадр">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>
+    </button>
+    <figure class="gallery__figure">
+      <img data-gallery-img alt="" draggable="false">
+      <figcaption class="gallery__caption" data-gallery-caption></figcaption>
+    </figure>
+    <button class="gallery__nav gallery__nav--next" type="button" data-gallery-next aria-label="Следующий кадр">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+    </button>
+  </div>
+
+  <div class="gallery__foot">
+    <span class="gallery__counter" data-gallery-counter></span>
+    <div class="gallery__thumbs" data-gallery-thumbs></div>
+  </div>
+</dialog>
