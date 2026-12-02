@@ -1,62 +1,3 @@
-const KITCHEN = '/sourses/img/works/supsekh';
-const KIDS = '/sourses/img/works/kids';
-const WARDROBE = '/sourses/img/works/wardrobe';
-
-/** Реальные проекты портфолио. Ванные и шкафы — пустые разделы. */
-const PROJECTS = [
-  {
-    id: 'supsekh',
-    cat: 'kitchen',
-    num: '01',
-    type: 'Кухня',
-    title: 'Посёлок Супсех',
-    place: 'Анапа',
-    images: [
-      { src: `${KITCHEN}/cover.webp`, alt: 'Общий план кухни с островом', caption: 'Готовая кухня' },
-      { src: `${KITCHEN}/render.webp`, alt: '3D-проект той же кухни', caption: '3D-проект' },
-      { src: `${KITCHEN}/materials.webp`, alt: 'Образцы фасадов, мойки и смесителя', caption: 'Материалы' },
-      { src: `${KITCHEN}/sink.webp`, alt: 'Зона мойки и открытые полки', caption: 'Мойка' },
-      { src: `${KITCHEN}/island.webp`, alt: 'Остров, ящики крупным планом', caption: 'Остров' },
-      { src: `${KITCHEN}/appliances.webp`, alt: 'Пенал с техникой и холодильником', caption: 'Техника' },
-      { src: `${KITCHEN}/corridor.webp`, alt: 'Проход вдоль кухни к пеналу', caption: 'Проход' },
-    ],
-  },
-  {
-    id: 'kids-wall',
-    cat: 'kids',
-    num: '02',
-    type: 'Детская',
-    title: 'ЖК «Анаполис»',
-    place: 'с. Варваровка',
-    images: [
-      { src: `${KIDS}/cover.webp`, alt: 'Закрытая стена шкафов в детской', caption: 'Готовая стена' },
-      { src: `${KIDS}/viz.webp`, alt: '3D-визуализация детской с мебелью', caption: '3D-визуализация' },
-      { src: `${KIDS}/render.webp`, alt: '3D-проект стены шкафов', caption: '3D-проект' },
-      { src: `${KIDS}/materials.webp`, alt: 'Образцы фасадов, шпона и текстиля', caption: 'Материалы' },
-      { src: `${KIDS}/open.webp`, alt: 'Открытые шкафы и ниша с подсветкой', caption: 'Наполнение' },
-      { src: `${KIDS}/cubes.webp`, alt: 'Открытые кубы и ящики крупным планом', caption: 'Кубы' },
-      { src: `${KIDS}/drawers.webp`, alt: 'Выдвижные ящики в стене хранения', caption: 'Ящики' },
-    ],
-  },
-  {
-    id: 'wardrobe-walnut',
-    cat: 'wardrobe',
-    num: '03',
-    type: 'Гардеробная',
-    title: 'ЖК «Консул»',
-    place: 'г. Анапа',
-    images: [
-      { src: `${WARDROBE}/cover.webp`, alt: 'Гардеробная из шпона ореха с подсветкой', caption: 'Готовая гардеробная' },
-      { src: `${WARDROBE}/viz.webp`, alt: '3D-визуализация гардеробной с одеждой', caption: '3D-визуализация' },
-      { src: `${WARDROBE}/materials.webp`, alt: 'Образцы шпона, стекла, ручки и подсветки', caption: 'Материалы' },
-      { src: `${WARDROBE}/doorway.webp`, alt: 'Вход в гардеробную из коридора', caption: 'Вход' },
-      { src: `${WARDROBE}/frame.webp`, alt: 'Проём гардеробной крупным планом', caption: 'Проём' },
-      { src: `${WARDROBE}/interior.webp`, alt: 'Полки, штанга и ящики внутри', caption: 'Внутри' },
-      { src: `${WARDROBE}/drawers.webp`, alt: 'Выдвижные ящики гардеробной', caption: 'Ящики' },
-    ],
-  },
-];
-
 const EMPTY = {
   bath: 'В этом разделе пока нет проектов.',
   cabinets: 'В этом разделе пока нет проектов.',
@@ -108,67 +49,62 @@ function escapeHtml(value) {
 }
 
 /**
- * Возвращает проекты выбранного фильтра.
- * @param {string} filter - `all` или ключ категории.
- * @returns {typeof PROJECTS} Отфильтрованный список.
+ * Находит статью проекта в документе по id.
+ * @param {string} id - `supsekh` / `kids-wall` / `wardrobe-walnut`.
+ * @param {ParentNode} [scope=document] - Где искать.
+ * @returns {HTMLElement|null} Статья `[data-project]` или null.
  */
-function projectsFor(filter) {
-  if (filter === 'all') return PROJECTS;
-  return PROJECTS.filter((item) => item.cat === filter);
+function findArticle(id, scope = document) {
+  if (!id) return null;
+  const byId = scope.getElementById?.(id) || document.getElementById(id);
+  if (byId instanceof HTMLElement && byId.hasAttribute('data-project')) return byId;
+  const match = scope.querySelector?.(`[data-project][id="${CSS.escape(id)}"]`);
+  return match instanceof HTMLElement ? match : null;
 }
 
 /**
- * Рисует сетку карточек и пустое состояние для текущего фильтра.
+ * Собирает кадры галереи из HTML-паспорта (не из JS-массива).
+ * @param {HTMLElement} article - Статья проекта.
+ * @returns {{src: string, alt: string, caption: string}[]} Кадры по порядку в документе.
+ */
+function photosFromArticle(article) {
+  return [...article.querySelectorAll('[data-project-photo]')].map((img) => {
+    const caption = img.closest('figure')?.querySelector('figcaption')?.textContent?.trim() || '';
+    return {
+      src: img.getAttribute('src') || '',
+      alt: img.getAttribute('alt') || '',
+      caption,
+    };
+  });
+}
+
+/**
+ * Фильтрует статьи в сетке, не перерисовывая HTML (паспорта остаются в документе).
  * @param {HTMLElement} root - Секция `[data-works]`.
- * @param {string} filter - Активный фильтр.
+ * @param {string} filter - `all` или ключ категории.
  * @returns {void}
  */
-function renderGrid(root, filter) {
-  const grid = root.querySelector('[data-grid]');
+function applyFilter(root, filter) {
   const empty = root.querySelector('[data-empty]');
-  if (!grid || !empty) return;
+  let shown = 0;
 
-  const items = projectsFor(filter);
+  root.querySelectorAll('[data-project]').forEach((article) => {
+    const on = filter === 'all' || article.dataset.cat === filter;
+    article.hidden = !on;
+    if (on) shown += 1;
+  });
+
   root.dataset.filter = filter;
-
   root.querySelectorAll('[data-filter]').forEach((btn) => {
     const on = btn.dataset.filter === filter;
     btn.classList.toggle('is-active', on);
     btn.setAttribute('aria-pressed', String(on));
   });
 
-  if (!items.length) {
-    grid.innerHTML = '';
-    empty.hidden = false;
-    empty.textContent = EMPTY[filter] ?? 'В этом разделе пока нет проектов.';
-    return;
+  if (empty) {
+    empty.hidden = shown > 0;
+    if (!shown) empty.textContent = EMPTY[filter] ?? 'В этом разделе пока нет проектов.';
   }
-
-  empty.hidden = true;
-  grid.innerHTML = items
-    .map((item) => {
-      const cover = item.images[0];
-      const wide = item.wide ? ' works__item--wide' : '';
-      return `<button class="works__item${wide}" type="button" data-open="${escapeHtml(item.id)}">
-        <img src="${escapeHtml(cover.src)}" alt="${escapeHtml(cover.alt)}" loading="lazy">
-        <span class="works__go" aria-hidden="true">→</span>
-        <span class="works__meta">
-          <small>${escapeHtml(item.num)} / ${escapeHtml(item.type)}</small>
-          ${escapeHtml(item.title)}
-          <small>${escapeHtml(item.place)}</small>
-        </span>
-      </button>`;
-    })
-    .join('');
-}
-
-/**
- * Находит проект по id.
- * @param {string} id - Идентификатор проекта.
- * @returns {(typeof PROJECTS)[number]|undefined} Проект или undefined.
- */
-function findProject(id) {
-  return PROJECTS.find((item) => item.id === id);
 }
 
 /**
@@ -192,12 +128,14 @@ function preloadAround(srcs, index) {
  * @returns {void}
  */
 function showFrame(dialog, index) {
-  const project = findProject(dialog.dataset.projectId || '');
-  if (!project) return;
+  const article = findArticle(dialog.dataset.projectId || '');
+  if (!article) return;
+  const photos = photosFromArticle(article);
+  if (!photos.length) return;
 
-  const total = project.images.length;
+  const total = photos.length;
   const safe = ((index % total) + total) % total;
-  const frame = project.images[safe];
+  const frame = photos[safe];
   dialog.dataset.index = String(safe);
 
   const img = dialog.querySelector('[data-gallery-img]');
@@ -219,19 +157,19 @@ function showFrame(dialog, index) {
     activeThumb.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
   }
 
-  preloadAround(project.images.map((item) => item.src), safe);
+  preloadAround(photos.map((item) => item.src), safe);
 }
 
 /**
- * Собирает ленту превью для текущего проекта.
+ * Собирает ленту превью из фото паспорта.
  * @param {HTMLDialogElement} dialog - Диалог галереи.
- * @param {(typeof PROJECTS)[number]} project - Открытый проект.
+ * @param {{src: string, alt: string, caption: string}[]} photos - Кадры.
  * @returns {void}
  */
-function renderThumbs(dialog, project) {
+function renderThumbs(dialog, photos) {
   const wrap = dialog.querySelector('[data-gallery-thumbs]');
   if (!wrap) return;
-  wrap.innerHTML = project.images
+  wrap.innerHTML = photos
     .map((frame, index) => `<button class="gallery__thumb" type="button" data-thumb="${index}" aria-label="${escapeHtml(frame.caption || `Кадр ${index + 1}`)}">
       <img src="${escapeHtml(frame.src)}" alt="" draggable="false">
     </button>`)
@@ -239,25 +177,53 @@ function renderThumbs(dialog, project) {
 }
 
 /**
- * Открывает галерею проекта с выбранного кадра.
+ * Копирует паспорт (dl параметров) из статьи в боковую колонку галереи.
+ * Исходный HTML в документе не удаляется — индексируется как есть.
+ * @param {HTMLDialogElement} dialog - Диалог галереи.
+ * @param {HTMLElement} article - Статья проекта.
+ * @returns {void}
+ */
+function fillSpecs(dialog, article) {
+  const target = dialog.querySelector('[data-gallery-specs]');
+  const source = article.querySelector('[data-project-specs]');
+  const titleEl = dialog.querySelector('[data-gallery-specs-title]');
+  const label = article.querySelector('[data-project-specs-label]')?.textContent?.trim();
+  if (titleEl && label) titleEl.textContent = label;
+  if (!target || !source) return;
+  const clone = source.cloneNode(true);
+  if (clone instanceof HTMLElement) {
+    clone.removeAttribute('data-project-specs');
+    clone.querySelectorAll('[itemprop]').forEach((node) => node.removeAttribute('itemprop'));
+  }
+  target.replaceChildren(clone);
+}
+
+/**
+ * Открывает галерею проекта с выбранного кадра. Тексты и параметры читаются из HTML.
  * @param {HTMLDialogElement} dialog - Диалог `[data-gallery]`.
- * @param {string} projectId - Id проекта.
+ * @param {string} projectId - Id статьи.
  * @param {number} [index=0] - Стартовый кадр.
  * @returns {void}
  */
 function openGallery(dialog, projectId, index = 0) {
-  const project = findProject(projectId);
-  if (!project) return;
+  const article = findArticle(projectId);
+  if (!article) return;
+
+  const photos = photosFromArticle(article);
+  if (!photos.length) return;
 
   dialog.dataset.projectId = projectId;
   const kicker = dialog.querySelector('[data-gallery-kicker]');
   const title = dialog.querySelector('[data-gallery-title]');
   const place = dialog.querySelector('[data-gallery-place]');
-  if (kicker) kicker.textContent = `${project.num} / ${project.type}`;
-  if (title) title.textContent = project.title;
-  if (place) place.textContent = project.place;
+  const titleText = article.querySelector('[data-project-title]')?.textContent?.trim() || article.id;
+  const placeText = article.querySelector('[data-project-place]')?.textContent?.trim() || '';
+  if (kicker) kicker.textContent = `${article.dataset.num || ''} / ${article.dataset.type || ''}`.replace(/^ \/ /, '');
+  if (title) title.textContent = titleText;
+  if (place) place.textContent = placeText;
 
-  renderThumbs(dialog, project);
+  fillSpecs(dialog, article);
+  renderThumbs(dialog, photos);
   showFrame(dialog, index);
 
   if (typeof dialog.showModal === 'function' && !dialog.open) {
@@ -350,7 +316,7 @@ function bindWorks(root, dialog) {
   root.querySelector('[data-filters]')?.addEventListener('click', (event) => {
     const btn = event.target.closest('[data-filter]');
     if (!btn) return;
-    renderGrid(root, btn.dataset.filter || 'all');
+    applyFilter(root, btn.dataset.filter || 'all');
   });
 
   root.querySelector('[data-grid]')?.addEventListener('click', (event) => {
@@ -398,7 +364,7 @@ function bindWorks(root, dialog) {
 }
 
 /**
- * Инициализирует блок «Избранные работы»: фильтры и галерею по клику на проект.
+ * Инициализирует блок «Избранные работы»: фильтры и галерею. Паспорта уже в HTML.
  * @param {ParentNode} [scope=document] - Где искать секцию и диалог.
  * @returns {void}
  */
@@ -408,20 +374,20 @@ export function initWorks(scope = document) {
   if (!root || !(dialog instanceof HTMLDialogElement)) return;
 
   galleryDialog = dialog;
-  renderGrid(root, 'all');
+  applyFilter(root, 'all');
   bindWorks(root, dialog);
 }
 
 /**
  * Открывает галерею проекта из другого блока (слайдер «Проекты»).
  * Вызывать после `initWorks`.
- * @param {string} projectId - Id из `PROJECTS` (`supsekh`, `kids-wall`, `wardrobe-walnut`).
+ * @param {string} projectId - Id статьи в документе.
  * @param {number} [index=0] - Стартовый кадр.
- * @returns {boolean} `true`, если проект найден и диалог открыт.
+ * @returns {boolean} `true`, если статья найдена и диалог открыт.
  */
 export function openProjectGallery(projectId, index = 0) {
   if (!(galleryDialog instanceof HTMLDialogElement)) return false;
-  if (!findProject(projectId)) return false;
+  if (!findArticle(projectId)) return false;
   openGallery(galleryDialog, projectId, index);
   return true;
 }
