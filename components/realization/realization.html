@@ -1,21 +1,60 @@
-<section class="realization" id="realization">
+<section class="realization" id="realization" data-realization>
   <div class="container">
-    <div class="realization__pair">
-      <figure class="realization__side realization__side--project">
-        <img src="/sourses/img/realization/3d.webp" alt="3D-проект: образцы фасадов, мойки и смесителя" width="1280" height="800">
-        <figcaption class="realization__label">3D-<br>проект</figcaption>
-      </figure>
+    <div class="realization__compare" data-compare style="--pos: 50%;">
+      <div class="realization__after">
+        <img
+          data-after-img
+          src="/sourses/img/realization/ready.webp"
+          alt="Готовая кухня в посёлке Супсех"
+          width="1680"
+          height="1135"
+          draggable="false">
+      </div>
+      <div class="realization__before">
+        <img
+          data-before-img
+          src="/sourses/img/realization/3d.webp"
+          alt="3D-проект: образцы фасадов, мойки и смесителя"
+          width="1280"
+          height="800"
+          draggable="false">
+      </div>
 
-      <span class="realization__switch" aria-hidden="true">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
-      </span>
+      <p class="realization__label realization__label--before">3D-<br>проект</p>
+      <p class="realization__label realization__label--after">Готовая<br>кухня</p>
 
-      <figure class="realization__side realization__side--ready">
-        <img src="/sourses/img/realization/ready.webp" alt="Готовая кухня в посёлке Супсех" width="1680" height="1135">
-        <figcaption class="realization__label">Готовая<br>кухня</figcaption>
-      </figure>
+      <button
+        class="realization__drag"
+        type="button"
+        data-handle
+        aria-label="Сравнить 3D-проект и готовую кухню"
+        aria-valuemin="2"
+        aria-valuemax="98"
+        aria-valuenow="50"
+        role="slider">
+        <span class="realization__knob" aria-hidden="true">
+          <svg viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 1 2 6l5 5M13 1l5 5-5 5"/>
+          </svg>
+        </span>
+      </button>
     </div>
 
-    <p class="realization__caption">Кухня · Посёлок Супсех</p>
+    <div class="realization__bar">
+      <p class="realization__caption" data-caption>Кухня · Посёлок Супсех</p>
+      <div class="realization__nav" data-nav hidden>
+        <button class="realization__nav-btn" type="button" data-prev aria-label="Предыдущий объект">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 3 5 8l5 5"/>
+          </svg>
+        </button>
+        <span class="realization__counter" data-counter>1 / 1</span>
+        <button class="realization__nav-btn" type="button" data-next aria-label="Следующий объект">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 3l5 5-5 5"/>
+          </svg>
+        </button>
+      </div>
+    </div>
   </div>
 </section>
