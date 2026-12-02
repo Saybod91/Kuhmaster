@@ -12,6 +12,7 @@
 @use '../../components/services/services';
 @use '../../components/realization/realization';
 @use '../../components/contact/contact';
+@use '../../components/feedback/feedback';
 @use '../../components/process/process';
 @use '../../components/reviews/reviews';
 @use '../../components/works/works';
@@ -45,6 +46,18 @@ svg {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+[hidden] {
+  display: none !important;
 }
 
 button {

@@ -1,0 +1,248 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.feedback {
+  position: relative;
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  margin: auto;
+  padding: 32px 36px 28px;
+  color: $color-text;
+  font-family: $font-main;
+  background: $color-card;
+  border: 1px solid $color-card-border;
+  border-radius: 16px;
+
+  &::backdrop {
+    background: rgba(10, 12, 12, 0.72);
+  }
+
+  &__close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 32px;
+    height: 32px;
+    color: $color-muted;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover {
+      color: $color-title;
+    }
+  }
+
+  &__label {
+    margin-bottom: 10px;
+    color: $color-muted;
+    @include caps(10px, 0.08em);
+  }
+
+  &__title {
+    margin-bottom: 8px;
+    color: $color-title;
+    font-size: clamp(26px, 3vw, 32px);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  &__lead {
+    margin-bottom: 22px;
+    color: $color-muted;
+    font-size: 13px;
+  }
+
+  &__field {
+    display: block;
+    margin-bottom: 10px;
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 0 16px;
+      color: $color-title;
+      background: $color-option;
+      border: 1px solid $color-option-border;
+      border-radius: 10px;
+      font: inherit;
+      font-size: 14px;
+    }
+
+    input,
+    select {
+      height: 48px;
+    }
+
+    textarea {
+      min-height: 108px;
+      padding: 14px 16px;
+      resize: vertical;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: $color-muted;
+    }
+
+    select {
+      color: $color-muted;
+      appearance: none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238c8f8d' stroke-width='1.4'><path d='M1 1l5 5 5-5'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+    }
+
+    select:valid {
+      color: $color-title;
+    }
+  }
+
+  &__agree {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin: 12px 0 20px;
+    color: $color-muted;
+    font-size: 12px;
+    line-height: 1.45;
+    cursor: pointer;
+
+    input {
+      margin-top: 3px;
+      accent-color: $color-accent;
+    }
+
+    a {
+      color: $color-title;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+
+  &__submit.btn {
+    width: 100%;
+    height: 48px;
+    padding: 0 24px;
+    justify-content: center;
+    gap: 0;
+    background: $color-cream;
+    @include caps(11px, 0.04em);
+
+    .btn__icon {
+      display: none;
+    }
+  }
+
+  &__alt {
+    margin-top: 22px;
+  }
+
+  &__alt-label {
+    margin-bottom: 14px;
+    color: $color-muted;
+    @include caps(10px, 0.08em);
+    text-align: center;
+  }
+
+  &__msgs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  &__msg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    border: 1px solid $color-border;
+    border-radius: 999px;
+    color: $color-title;
+    @include caps(10px, 0.06em);
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    &:hover {
+      border-color: $color-title;
+    }
+  }
+
+  &__msg-max {
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: $color-raised;
+    color: $color-title;
+    font-size: 5px;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: lowercase;
+  }
+
+  &__person {
+    padding-top: 18px;
+    border-top: 1px solid $color-line;
+    color: $color-muted;
+    font-size: 13px;
+    line-height: 1.55;
+
+    p {
+      margin-bottom: 4px;
+      color: $color-title;
+      font-weight: 600;
+    }
+
+    a {
+      display: block;
+      color: $color-text;
+    }
+  }
+
+  &__success {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 8px 8px;
+    text-align: center;
+  }
+
+  &__success-icon {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 18px;
+    color: $color-progress;
+  }
+
+  &__done-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 180px;
+    height: 48px;
+    margin-top: 8px;
+    padding: 0 28px;
+    border-radius: 999px;
+    background: $color-cream;
+    color: $color-dark;
+    @include caps(11px, 0.04em);
+  }
+
+  &[data-state='success'] &__form,
+  &[data-state='success'] &__alt {
+    display: none;
+  }
+
+  @include mobile {
+    padding: 28px 20px 22px;
+  }
+}

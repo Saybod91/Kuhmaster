@@ -21,7 +21,7 @@ components/
   footer/         подвал
   button/         button.html (<a>), button-action.html (<button>), button.scss
   hero/           hero.html, hero.scss
-  quiz/           quiz.html, quiz.scss, icons/*.svg
+  quiz/           секция + quiz-card.html (шаги 1–5, [data-quiz]), quiz.js
   quiz-manager/   менеджер + подсказка шага
   option-card/    карточка-вариант (radio)
   projects/       projects.html, projects.scss, projects.js (табы + Swiper)
@@ -29,7 +29,8 @@ components/
   services/       services.html, services.scss
   service-card/   карточка услуги (фото + номер + текст + стрелка)
   realization/    сравнение 3D-проекта и готовой кухни
-  contact/        форма «Обсудите проект»
+  contact/        блок контактов на странице
+  feedback/       модалка заявки ([data-feedback], кнопки data-feedback-open)
   process/        порядок работ (8 шагов)
   reviews/        мнения клиентов
   works/          избранные работы
@@ -42,10 +43,14 @@ tech-debt.md  тех. долг
 HTML подключается тегом `<load>`, SCSS — через `@use` в `sourses/css/main.scss`.
 В SCSS компонента токены доступны как `@use 'variables' as *;` и `@use 'mixins' as *;`.
 
+Квиз в любое место: `<load src="components/quiz/quiz-card.html" />` (инициализация `initQuiz()` в `main.js`).
+Модалка один раз в конце страницы: `<load src="components/feedback/feedback.html" />`, открытие — `data-feedback-open`.
+
 Кнопка `components/button/button.html`, аргументы: `label`, `href`, `variant` (`light` | `outline`),
 `class` (доп. классы), `attrs` (доп. атрибуты, значения в одинарных кавычках):
 ```html
-<load src="components/button/button.html" label="Обсудить проект" href="#contact" variant="light" />
+<load src="components/button/button.html" label="Обсудить проект" href="#feedback" variant="light"
+      attrs="data-feedback-open" />
 <load src="components/button/button.html" label="Telegram" href="https://t.me/nick" variant="outline"
       attrs="target='_blank' rel='noopener'" />
 ```
