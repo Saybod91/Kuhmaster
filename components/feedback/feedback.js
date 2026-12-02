@@ -6,6 +6,7 @@
 export function openFeedback(dialog) {
   showForm(dialog);
   if (typeof dialog.showModal === 'function' && !dialog.open) {
+    lockPageScroll();
     dialog.showModal();
   }
 }
@@ -17,6 +18,47 @@ export function openFeedback(dialog) {
  */
 export function closeFeedback(dialog) {
   if (dialog.open) dialog.close();
+}
+
+/** Позиция скролла страницы на момент открытия модалки. */
+let lockedScrollY = 0;
+
+/**
+ * Фиксирует `body`, чтобы фон не уезжал под модалкой.
+ * @returns {void}
+ */
+function lockPageScroll() {
+  lockedScrollY = window.scrollY;
+  document.body.style.position = 'fixed';
+  document.body.style.top = `-${lockedScrollY}px`;
+  document.body.style.left = '0';
+  document.body.style.right = '0';
+  document.body.style.width = '100%';
+}
+
+/**
+ * Снимает фиксацию `body` и возвращает страницу на прежний скролл.
+ * @returns {void}
+ */
+function unlockPageScroll() {
+  document.body.style.position = '';
+  document.body.style.top = '';
+  document.body.style.left = '';
+  document.body.style.right = '';
+  document.body.style.width = '';
+  window.scrollTo(0, lockedScrollY);
+}
+
+/**
+ * Глотает wheel/touch вне textarea, чтобы не скроллились ни модалка, ни страница.
+ * @param {HTMLDialogElement} dialog - Открытый диалог.
+ * @param {Event} event - wheel или touchmove.
+ * @returns {void}
+ */
+function stopBackgroundScroll(dialog, event) {
+  if (!dialog.open) return;
+  if (event.target instanceof Element && event.target.closest('textarea')) return;
+  event.preventDefault();
 }
 
 /**
@@ -86,10 +128,15 @@ function bindFeedback(dialog) {
   });
 
   dialog.addEventListener('close', () => {
+    unlockPageScroll();
     const form = dialog.querySelector('[data-feedback-form]');
     if (form instanceof HTMLFormElement) form.reset();
     showForm(dialog);
   });
+
+  const scrollOpts = { passive: false };
+  document.addEventListener('wheel', (event) => stopBackgroundScroll(dialog, event), scrollOpts);
+  document.addEventListener('touchmove', (event) => stopBackgroundScroll(dialog, event), scrollOpts);
 
   const form = dialog.querySelector('[data-feedback-form]');
   form?.addEventListener('submit', (event) => {
