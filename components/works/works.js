@@ -211,6 +211,11 @@ function showFrame(dialog, index) {
     thumb.classList.toggle('is-active', Number(thumb.dataset.thumb) === safe);
   });
 
+  const activeThumb = dialog.querySelector('.gallery__thumb.is-active');
+  if (activeThumb instanceof HTMLElement) {
+    activeThumb.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+  }
+
   preloadAround(project.images.map((item) => item.src), safe);
 }
 
