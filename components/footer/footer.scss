@@ -17,9 +17,16 @@
   }
 
   &__logo {
-    color: $color-title;
-    font-size: 22px;
-    font-weight: 600;
+    align-self: start;
+
+    .logo__mark {
+      width: 36px;
+      height: 36px;
+    }
+
+    .logo__type {
+      font-size: 24px;
+    }
   }
 
   &__label {

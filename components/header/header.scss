@@ -23,9 +23,15 @@
 
   &__logo {
     flex-shrink: 0;
-    color: $color-title;
-    font-size: 20px;
-    font-weight: 600;
+
+    .logo__mark {
+      width: 28px;
+      height: 28px;
+    }
+
+    .logo__type {
+      font-size: 20px;
+    }
   }
 
   &__toggle {

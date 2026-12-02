@@ -19,6 +19,7 @@ sourses/
 components/
   header/         шапка
   footer/         подвал
+  logo/           знак + слово KuhMaster (шапка/подвал); печать — sourses/img/logo-seal.svg
   button/         button.html (<a>), button-action.html (<button>), button.scss
   hero/           hero.html, hero.scss
   quiz/           секция + quiz-card.html (шаги 1–5, [data-quiz]), quiz.js
@@ -32,7 +33,7 @@ components/
   contact/        блок контактов на странице
   feedback/       модалка заявки ([data-feedback], кнопки data-feedback-open)
   process/        порядок работ (8 шагов)
-  reviews/        мнения клиентов
+  reviews/        виджет отзывов Яндекс Карт
   works/          избранные работы
 roadmap.md    план
 tech-debt.md  тех. долг
