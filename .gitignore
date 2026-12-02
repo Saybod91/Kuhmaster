@@ -2,6 +2,7 @@ node_modules/
 dist/
 demo/
 *.zip
+!kuhmaster-demo.zip
 !downloads/
 !downloads/**
 .DS_Store
