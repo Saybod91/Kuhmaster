@@ -115,7 +115,7 @@ export function initMotion(scope = document) {
         io.unobserve(entry.target);
       });
     },
-    { threshold: 0.14, rootMargin: '0px 0px -16% 0px' },
+    { threshold: 0.08, rootMargin: '0px 0px -8% 0px' },
   );
 
   nodes.forEach((node) => io.observe(node));

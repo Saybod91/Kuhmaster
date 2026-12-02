@@ -54,41 +54,23 @@ $ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
 
-.js [data-reveal] {
-  opacity: 0;
-}
-
-.js [data-reveal].is-in {
-  opacity: 1;
-}
-
 .js .reveal-item {
   opacity: 0;
-  transform: translate3d(0, 28px, 0);
+  transform: translate3d(0, 24px, 0);
   transition:
-    opacity 0.7s $ease-out calc(min(var(--reveal-i, 0) * 0.06s, 0.36s)),
-    transform 0.7s $ease-out calc(min(var(--reveal-i, 0) * 0.06s, 0.36s));
+    opacity 0.65s $ease-out calc(min(var(--reveal-i, 0) * 0.06s, 0.28s)),
+    transform 0.65s $ease-out calc(min(var(--reveal-i, 0) * 0.06s, 0.28s));
 }
 
 .js .reveal-item--media {
-  transform: translate3d(0, 36px, 0) scale(1.035);
+  transform: translate3d(0, 32px, 0) scale(1.03);
   transform-origin: center bottom;
-  transition-duration: 0.9s, 0.9s;
+  transition-duration: 0.85s, 0.85s;
 }
 
 .js [data-reveal].is-in .reveal-item {
   opacity: 1;
   transform: none;
-}
-
-.js .process__track path {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-}
-
-.js [data-reveal].is-in .process__track path {
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset 1.35s $ease-out 0.2s;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -108,16 +90,10 @@ $ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     transform: none;
   }
 
-  .js [data-reveal],
   .js .reveal-item,
   .js .reveal-item--media {
     opacity: 1;
     transform: none;
-    transition: none;
-  }
-
-  .js .process__track path {
-    stroke-dashoffset: 0;
     transition: none;
   }
 }
