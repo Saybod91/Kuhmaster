@@ -1,0 +1,63 @@
+<section class="contact" id="contact" data-reveal>
+  <div class="container contact__grid">
+    <form class="contact__form" action="#" method="post">
+      <h2 class="contact__title">Обсудите проект</h2>
+      <p class="contact__lead">Ответим на вопросы — консультация займёт 15 минут.</p>
+
+      <label class="contact__field">
+        <span class="visually-hidden">Ваше имя</span>
+        <input type="text" name="name" placeholder="Ваше имя" autocomplete="name" required>
+      </label>
+      <label class="contact__field">
+        <span class="visually-hidden">Ваш телефон</span>
+        <input type="tel" name="phone" placeholder="Ваш телефон" autocomplete="tel" required>
+      </label>
+      <label class="contact__field">
+        <span class="visually-hidden">Что вас интересует?</span>
+        <select name="topic" required>
+          <option value="" selected disabled>Что вас интересует?</option>
+          <option value="kitchen">Кухня на заказ</option>
+          <option value="3d">3D-проект</option>
+          <option value="estimate">Расчёт стоимости</option>
+          <option value="consult">Консультация</option>
+        </select>
+      </label>
+      <p class="contact__topics">Другие темы: 3D-проект · Расчёт стоимости · Консультация</p>
+
+      <label class="contact__agree">
+        <input type="checkbox" name="agree" required>
+        <span>Согласен на обработку персональных данных и принимаю политику конфиденциальности.</span>
+      </label>
+
+      <load src="components/button/button-action.html" label="Отправить заявку" variant="light" class="contact__submit" type="submit" />
+
+      <p class="contact__tg">Или напишите напрямую в Telegram <a href="https://t.me/">@username</a></p>
+    </form>
+
+    <aside class="contact__aside">
+      <a class="contact__banner" href="#contact">
+        <img src="/sourses/img/projects/kitchen-2.webp" alt="">
+        <span class="contact__banner-text">
+          Запросить фото Ивана на объекте
+          <small>Задайте вопрос — обсудим ваш проект</small>
+        </span>
+      </a>
+
+      <p class="contact__phone">[ТЕЛЕФОН]</p>
+      <p class="contact__messengers">WhatsApp · Telegram</p>
+      <p class="contact__email">[EMAIL]</p>
+
+      <dl class="contact__meta">
+        <div>
+          <dt>Адрес / город</dt>
+          <dd>Анапа</dd>
+        </div>
+        <div>
+          <dt>График работы</dt>
+          <dd>{указать}</dd>
+        </div>
+      </dl>
+      <p class="contact__hours">Отвечаем в рабочее время</p>
+    </aside>
+  </div>
+</section>

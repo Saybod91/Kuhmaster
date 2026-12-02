@@ -1,0 +1,85 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'motion';
+@use '../../components/button/button';
+@use '../../components/logo/logo';
+@use '../../components/header/header';
+@use '../../components/hero/hero';
+@use '../../components/quiz/quiz';
+@use '../../components/quiz-manager/quiz-manager';
+@use '../../components/option-card/option-card';
+@use '../../components/project-card/project-card';
+@use '../../components/projects/projects';
+@use '../../components/service-card/service-card';
+@use '../../components/services/services';
+@use '../../components/realization/realization';
+@use '../../components/contact/contact';
+@use '../../components/feedback/feedback';
+@use '../../components/process/process';
+@use '../../components/reviews/reviews';
+@use '../../components/works/works';
+@use '../../components/footer/footer';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: $font-main;
+  color: $color-text;
+  background: $color-bg;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+.container {
+  width: 100%;
+  max-width: $container;
+  margin: 0 auto;
+  padding: 0 $gutter;
+
+  @include tablet {
+    padding: 0 40px;
+  }
+
+  @include mobile {
+    padding: 0 $gutter-mobile;
+  }
+}

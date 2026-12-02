@@ -1,0 +1,229 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.realization {
+  padding: 48px 0 80px;
+  background: $color-bg;
+
+  &__compare {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    user-select: none;
+  }
+
+  &__after,
+  &__before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+
+    img {
+      display: block;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+  }
+
+  &__after {
+    z-index: 1;
+    width: 100%;
+
+    img {
+      width: 100%;
+    }
+  }
+
+  &__before {
+    z-index: 2;
+    width: var(--pos, 50%);
+
+    img {
+      width: var(--frame-w, 100%);
+      max-width: none;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(#000, 0.28);
+      pointer-events: none;
+    }
+  }
+
+  &__label {
+    position: absolute;
+    top: 22px;
+    z-index: 4;
+    color: $color-white;
+    @include caps(11px, 0.04em);
+    font-weight: 500;
+    line-height: 1.35;
+    text-shadow: 0 1px 8px rgba(#000, 0.35);
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+
+    &--before {
+      left: 24px;
+    }
+
+    &--after {
+      right: 24px;
+      left: auto;
+    }
+  }
+
+  &__compare.is-before-hidden &__label--before,
+  &__compare.is-after-hidden &__label--after {
+    opacity: 0;
+  }
+
+  &__drag {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pos, 50%);
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2%;
+    min-width: 8px;
+    padding: 0;
+    border: 0;
+    background: hsla(0, 0%, 100%, 0.55);
+    backdrop-filter: blur(2px);
+    transform: translateX(-50%);
+    cursor: grab;
+    color: $color-dark;
+
+    &:active,
+    .realization__compare.is-dragging & {
+      cursor: grabbing;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-cream;
+      outline-offset: 3px;
+    }
+  }
+
+  &__knob {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 38px;
+    border-radius: 50px;
+    background: hsla(0, 0%, 100%, 0.89);
+    box-shadow: 0 8px 24px rgba(#000, 0.18);
+    backdrop-filter: blur(14px);
+    pointer-events: none;
+
+    svg {
+      width: 20px;
+      height: 12px;
+    }
+  }
+
+  &__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 22px;
+    padding-top: 22px;
+    border-top: 1px solid $color-line;
+  }
+
+  &__caption {
+    color: $color-title;
+    font-size: clamp(18px, 1.8vw, 24px);
+    font-weight: 600;
+  }
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  &__counter {
+    min-width: 3.2em;
+    color: $color-muted;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__nav-btn {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid $color-line;
+    border-radius: 50%;
+    background: transparent;
+    color: $color-title;
+    cursor: pointer;
+    transition: border-color $transition, background-color $transition;
+
+    svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    &:hover {
+      border-color: $color-title;
+      background: $color-card;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-cream;
+      outline-offset: 2px;
+    }
+  }
+
+  @include mobile {
+    padding: 32px 0 56px;
+
+    &__compare {
+      aspect-ratio: 4 / 3;
+    }
+
+    &__label {
+      top: 16px;
+
+      &--before {
+        left: 16px;
+      }
+
+      &--after {
+        right: 16px;
+      }
+    }
+
+    &__drag {
+      width: 4%;
+    }
+
+    &__bar {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 16px;
+    }
+
+    &__nav {
+      justify-content: flex-end;
+    }
+  }
+}

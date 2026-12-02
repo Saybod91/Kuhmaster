@@ -1,0 +1,150 @@
+<form class="quiz__card" data-quiz novalidate>
+  <div class="quiz__progress" data-quiz-progress>
+    <div class="quiz__progress-info">
+      <span data-quiz-step-label>Шаг 1 из 5</span>
+      <span data-quiz-step-percent>20%</span>
+    </div>
+    <div class="quiz__progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20" data-quiz-track>
+      <span class="quiz__progress-bar" style="width: 20%" data-quiz-bar></span>
+    </div>
+  </div>
+
+  <div data-quiz-manager>
+    <load src="components/quiz-manager/quiz-manager.html"
+      initials="ИВ"
+      name="Иван Белкин"
+      role="Руководитель проекта"
+      hint="Начнём с формы кухни. Если пока не определились,<br>выберите «Нужен совет» — и мы поможем принять решение." />
+  </div>
+
+  <fieldset class="quiz__step is-active" data-step="1">
+    <legend class="quiz__question">Какая форма кухни вам нужна?</legend>
+    <p class="quiz__hint">Выберите один вариант</p>
+    <div class="quiz__options">
+      <load src="components/option-card/option-card.html" name="shape" value="straight" label="Прямая" icon="components/quiz/icons/straight.svg" />
+      <load src="components/option-card/option-card.html" name="shape" value="corner" label="Угловая" icon="components/quiz/icons/corner.svg" />
+      <load src="components/option-card/option-card.html" name="shape" value="u-shape" label="П-образная" icon="components/quiz/icons/u-shape.svg" />
+      <load src="components/option-card/option-card.html" name="shape" value="island" label="С островом" icon="components/quiz/icons/island.svg" />
+      <load src="components/option-card/option-card.html" name="shape" value="advice" label="Нужен совет" icon="components/quiz/icons/advice.svg" />
+    </div>
+  </fieldset>
+
+  <fieldset class="quiz__step" data-step="2" hidden>
+    <legend class="quiz__question">Какая длина кухни в погонных метрах?</legend>
+    <div class="quiz__list">
+      <label class="quiz__choice">
+        <input class="quiz__choice-input" type="radio" name="length" value="to-3">
+        <span>До 3 метров</span>
+      </label>
+      <label class="quiz__choice">
+        <input class="quiz__choice-input" type="radio" name="length" value="3-4">
+        <span>3–4 метра</span>
+      </label>
+      <label class="quiz__choice">
+        <input class="quiz__choice-input" type="radio" name="length" value="4-5">
+        <span>4–5 метров</span>
+      </label>
+      <label class="quiz__choice">
+        <input class="quiz__choice-input" type="radio" name="length" value="5-6">
+        <span>5–6 метров</span>
+      </label>
+      <label class="quiz__choice">
+        <input class="quiz__choice-input" type="radio" name="length" value="over-6">
+        <span>Более 6 метров</span>
+      </label>
+    </div>
+  </fieldset>
+
+  <fieldset class="quiz__step" data-step="3" hidden>
+    <legend class="quiz__question">Какие фасады предпочитаете?</legend>
+    <div class="quiz__list">
+      <label class="quiz__choice">
+        <input class="quiz__choice-input" type="radio" name="facade" value="gloss">
+        <span>Глянцевые</span>
+      </label>
+      <label class="quiz__choice">
+        <input class="quiz__choice-input" type="radio" name="facade" value="matte">
+        <span>Матовые</span>
+      </label>
+      <label class="quiz__choice">
+        <input class="quiz__choice-input" type="radio" name="facade" value="wood">
+        <span>Под дерево</span>
+      </label>
+      <label class="quiz__choice">
+        <input class="quiz__choice-input" type="radio" name="facade" value="mix">
+        <span>Сочетание нескольких отделок</span>
+      </label>
+      <label class="quiz__choice">
+        <input class="quiz__choice-input" type="radio" name="facade" value="advice">
+        <span>Нужен совет</span>
+      </label>
+    </div>
+  </fieldset>
+
+  <fieldset class="quiz__step" data-step="4" hidden>
+    <legend class="quiz__question">Как удобнее получить расчёт?</legend>
+    <div class="quiz__list">
+      <label class="quiz__choice">
+        <input class="quiz__choice-input" type="radio" name="channel" value="telegram">
+        <span>В Telegram</span>
+      </label>
+      <label class="quiz__choice">
+        <input class="quiz__choice-input" type="radio" name="channel" value="phone">
+        <span>По телефону</span>
+      </label>
+      <label class="quiz__choice">
+        <input class="quiz__choice-input" type="radio" name="channel" value="email">
+        <span>На электронную почту</span>
+      </label>
+    </div>
+  </fieldset>
+
+  <fieldset class="quiz__step" data-step="5" hidden>
+    <legend class="quiz__question">Куда отправить результат?</legend>
+    <p class="quiz__hint">Заполните данные для выбранного способа связи.</p>
+    <div class="quiz__fields">
+      <label class="quiz__field">
+        <span class="visually-hidden">Ваше имя</span>
+        <input type="text" name="name" placeholder="Ваше имя" autocomplete="name">
+      </label>
+      <label class="quiz__field">
+        <span class="visually-hidden">Телефон</span>
+        <input type="tel" name="phone" placeholder="Телефон" autocomplete="tel">
+      </label>
+      <label class="quiz__field" data-quiz-handle>
+        <span class="visually-hidden">Ник в Telegram или электронная почта</span>
+        <input type="text" name="handle" placeholder="Ник пользователя в Telegram или электронная почта" autocomplete="nickname">
+      </label>
+    </div>
+    <label class="quiz__agree">
+      <input type="checkbox" name="agree">
+      <span>Согласен на обработку персональных данных</span>
+    </label>
+  </fieldset>
+
+  <div class="quiz__done" data-quiz-done hidden>
+    <div class="quiz__done-icon" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="32" r="23" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M22 33.5l7 7 14-16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h3 class="quiz__done-title">Спасибо за заявку!</h3>
+    <p class="quiz__done-text">Данные отправлены. Подготовлю расчёт и отправлю его выбранным вами способом.</p>
+    <div class="quiz__done-next">
+      <p class="quiz__done-label">Что будет дальше</p>
+      <p>Обычно отвечаю в рабочее время в течение 15 минут. Если ответить не успеваю, свяжусь по указанному контакту.</p>
+    </div>
+    <p class="quiz__done-urgent">Остались срочные вопросы?</p>
+    <a class="quiz__done-phone" href="tel:+79000068090">+7 900 006-80-90</a>
+    <button class="quiz__done-reset" type="button" data-quiz-reset>Вернуться на сайт</button>
+  </div>
+
+  <div class="quiz__footer" data-quiz-footer>
+    <p class="quiz__later" data-quiz-later>Можно выбрать позже и вернуться к этому вопросу</p>
+    <button class="quiz__back" type="button" data-quiz-back hidden>← Назад</button>
+    <load src="components/button/button-action.html" label="Далее" variant="light" class="quiz__next" type="button" attrs="data-quiz-next" />
+    <load src="components/button/button-action.html" label="Получить расчёт" variant="light" class="quiz__submit" type="submit" attrs="data-quiz-submit hidden" />
+  </div>
+  <p class="quiz__legal" data-quiz-legal hidden>Отправляя форму, вы соглашаетесь на обработку персональных данных</p>
+</form>

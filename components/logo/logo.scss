@@ -1,0 +1,47 @@
+@use 'variables' as *;
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: $color-title;
+  line-height: 1;
+  text-decoration: none;
+  transition: opacity $transition;
+
+  &:hover {
+    opacity: 0.82;
+  }
+
+  &__mark {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+  }
+
+  &__type {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 5px;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  &__kuh {
+    color: #f50304;
+  }
+
+  &__master {
+    color: $color-title;
+  }
+
+  &__rule {
+    position: absolute;
+    left: 0;
+    right: 2px;
+    bottom: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #f50304 38%, $color-title 38%);
+  }
+}

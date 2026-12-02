@@ -1,0 +1,311 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+html {
+  scroll-padding-top: 80px;
+}
+
+body.is-nav-open {
+  overflow: hidden;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: $color-bg;
+  border-bottom: 1px solid $color-line;
+  transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+
+  &.is-compact {
+    background: rgba($color-bg, 0.78);
+    border-bottom-color: rgba($color-line, 0.7);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(16px);
+
+    .header__inner {
+      min-height: 60px;
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+  }
+
+  &__bar {
+    position: relative;
+    width: 100%;
+  }
+
+  &__progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    z-index: 1;
+    height: 1px;
+    background: $color-cream;
+    transform: scaleX(0);
+    transform-origin: left center;
+    pointer-events: none;
+  }
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    min-height: 72px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    transition: min-height 0.35s ease, padding 0.35s ease;
+  }
+
+  &__logo {
+    flex-shrink: 0;
+
+    .logo__mark {
+      width: 32px;
+      height: 32px;
+    }
+
+    .logo__type {
+      font-size: 20px;
+    }
+  }
+
+  &__toggle {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &__burger {
+    display: none;
+    width: 32px;
+    height: 32px;
+    margin-left: auto;
+    cursor: pointer;
+
+    span,
+    span::before,
+    span::after {
+      display: block;
+      width: 18px;
+      height: 1.5px;
+      background: $color-title;
+      transition: transform 0.3s ease, top 0.3s ease, background-color 0.3s ease;
+    }
+
+    span {
+      position: relative;
+      margin: 0 auto;
+
+      &::before,
+      &::after {
+        content: '';
+        position: absolute;
+        left: 0;
+      }
+
+      &::before { top: -6px; }
+      &::after { top: 6px; }
+    }
+  }
+
+  &__toggle:checked ~ &__burger span {
+    background: transparent;
+
+    &::before {
+      top: 0;
+      transform: rotate(45deg);
+    }
+
+    &::after {
+      top: 0;
+      transform: rotate(-45deg);
+    }
+  }
+
+  &__menu {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-right: auto;
+    color: $color-muted;
+    @include caps(10px, 0.04em);
+    font-weight: 500;
+
+    a {
+      position: relative;
+      padding-bottom: 4px;
+      transition: color $transition;
+
+      &::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 1px;
+        background: $color-title;
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform 0.3s ease;
+      }
+
+      &:hover,
+      &.is-active {
+        color: $color-title;
+      }
+
+      &:hover::after,
+      &.is-active::after {
+        transform: scaleX(1);
+      }
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  &__socials {
+    display: flex;
+    gap: 6px;
+
+    a {
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border: 1px solid $color-line;
+      border-radius: 50%;
+      color: $color-text;
+      transition: transform $transition, border-color $transition, color $transition, background-color $transition;
+
+      svg {
+        width: 12px;
+        height: 12px;
+      }
+
+      &:hover {
+        transform: translateY(-2px);
+        border-color: $color-title;
+        background: $color-title;
+        color: $color-dark;
+      }
+    }
+  }
+
+  &__phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 14px 0 10px;
+    border-radius: 999px;
+    background: $color-cream;
+    color: $color-dark;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: transform $transition, background-color $transition, box-shadow $transition;
+
+    svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    &:hover {
+      transform: translateY(-1px);
+      background: $color-white;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+    }
+  }
+
+  &__tg {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 16px;
+    border: 1px solid $color-border;
+    border-radius: 999px;
+    color: $color-title;
+    @include caps(10px, 0.04em);
+    white-space: nowrap;
+    transition: transform $transition, background-color $transition, border-color $transition;
+
+    &:hover {
+      transform: translateY(-1px);
+      background: $color-surface;
+      border-color: $color-title;
+    }
+  }
+
+  @include tablet {
+    &__inner {
+      position: relative;
+    }
+
+    &__menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      z-index: 51;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 20px;
+      max-width: 100%;
+      padding: 20px;
+      overflow: hidden;
+      background: $color-card;
+      border: 1px solid $color-line;
+      border-radius: 10px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-10px);
+      transition: opacity 0.28s ease, transform 0.28s ease, visibility 0.28s ease;
+    }
+
+    &__toggle:checked ~ &__menu {
+      overflow: auto;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: none;
+    }
+
+    &__toggle:checked ~ &__menu &__nav {
+      flex-direction: column;
+      margin-right: 0;
+    }
+
+    &__toggle:checked ~ &__menu &__actions {
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    &__phone,
+    &__tg {
+      flex: 1 1 100%;
+      justify-content: center;
+    }
+
+    &__burger {
+      display: grid;
+      place-items: center;
+    }
+  }
+}

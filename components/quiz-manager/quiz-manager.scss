@@ -1,0 +1,47 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.quiz-manager {
+  &__person {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+    padding-left: 6px;
+  }
+
+  &__avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: $color-raised;
+    border: 1px solid $color-option-border;
+    color: $color-title;
+    @include caps(11px, 0.02em);
+  }
+
+  &__name {
+    margin-bottom: 4px;
+    color: $color-title;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  &__role {
+    color: $color-muted;
+    font-size: 11px;
+  }
+
+  &__hint {
+    max-width: none;
+    padding: 16px 24px;
+    background: $color-raised;
+    border-radius: 2px;
+    color: $color-text;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+}

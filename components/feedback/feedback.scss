@@ -1,0 +1,288 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+html:has(.feedback[open]),
+html:has(.feedback[open]) body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.feedback {
+  width: min(520px, calc(100vw - 40px));
+  max-height: calc(100dvh - 40px);
+  margin: auto;
+  padding: 28px 32px 24px;
+  overflow: hidden;
+  overscroll-behavior: none;
+  color: $color-text;
+  font-family: $font-main;
+  background: $color-card;
+  border: 1px solid $color-card-border;
+  border-radius: 16px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+
+  &::backdrop {
+    background: rgba(10, 12, 12, 0.78);
+    overscroll-behavior: none;
+  }
+
+  &__close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 1;
+    width: 32px;
+    height: 32px;
+    color: $color-muted;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover {
+      color: $color-title;
+    }
+  }
+
+  &__label {
+    margin-bottom: 8px;
+    padding-right: 28px;
+    color: $color-muted;
+    @include caps(10px, 0.08em);
+  }
+
+  &__title {
+    margin-bottom: 6px;
+    color: $color-title;
+    font-size: clamp(24px, 3vw, 30px);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  &__lead {
+    margin-bottom: 16px;
+    color: $color-muted;
+    font-size: 13px;
+  }
+
+  &__field {
+    display: block;
+    margin-bottom: 8px;
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 0 16px;
+      color: $color-title;
+      background: $color-option;
+      border: 1px solid $color-option-border;
+      border-radius: 10px;
+      font: inherit;
+      font-size: 14px;
+    }
+
+    input,
+    select {
+      height: 44px;
+    }
+
+    textarea {
+      height: 72px;
+      min-height: 72px;
+      max-height: 72px;
+      padding: 12px 16px;
+      resize: none;
+      overflow: auto;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: $color-muted;
+    }
+
+    select {
+      color: $color-muted;
+      appearance: none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238c8f8d' stroke-width='1.4'><path d='M1 1l5 5 5-5'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+    }
+
+    select:valid {
+      color: $color-title;
+    }
+  }
+
+  &__agree {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin: 10px 0 16px;
+    color: $color-muted;
+    font-size: 12px;
+    line-height: 1.4;
+    cursor: pointer;
+
+    input {
+      margin-top: 3px;
+      flex-shrink: 0;
+      accent-color: $color-accent;
+    }
+
+    a {
+      color: $color-title;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+
+  &__submit.btn {
+    width: 100%;
+    height: 44px;
+    padding: 0 24px;
+    justify-content: center;
+    gap: 0;
+    background: $color-cream;
+    @include caps(11px, 0.04em);
+
+    .btn__icon {
+      display: none;
+    }
+  }
+
+  &__alt {
+    margin-top: 18px;
+  }
+
+  &__alt-label {
+    margin-bottom: 12px;
+    color: $color-muted;
+    @include caps(10px, 0.08em);
+    text-align: center;
+  }
+
+  &__msgs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  &__msg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 40px;
+    border: 1px solid $color-border;
+    border-radius: 999px;
+    color: $color-title;
+    @include caps(10px, 0.06em);
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    &:hover {
+      border-color: $color-title;
+    }
+  }
+
+  &__msg-max {
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: $color-raised;
+    color: $color-title;
+    font-size: 5px;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: lowercase;
+  }
+
+  &__person {
+    padding-top: 14px;
+    border-top: 1px solid $color-line;
+    color: $color-muted;
+    font-size: 13px;
+    line-height: 1.45;
+
+    p {
+      margin-bottom: 2px;
+      color: $color-title;
+      font-weight: 600;
+    }
+
+    a {
+      display: block;
+      color: $color-text;
+    }
+  }
+
+  &__success {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 8px 8px;
+    text-align: center;
+  }
+
+  &__success-icon {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 16px;
+    color: $color-progress;
+  }
+
+  &__done-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 180px;
+    height: 44px;
+    margin-top: 8px;
+    padding: 0 28px;
+    border-radius: 999px;
+    background: $color-cream;
+    color: $color-dark;
+    @include caps(11px, 0.04em);
+  }
+
+  &[data-state='success'] &__form,
+  &[data-state='success'] &__alt {
+    display: none;
+  }
+
+  @include mobile {
+    width: min(520px, calc(100vw - 24px));
+    max-height: calc(100dvh - 24px);
+    padding: 22px 18px 18px;
+
+    &__field input,
+    &__field select {
+      height: 42px;
+    }
+
+    &__field textarea {
+      height: 64px;
+      min-height: 64px;
+      max-height: 64px;
+    }
+
+    &__person {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0 16px;
+      align-items: start;
+
+      p {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        align-self: center;
+      }
+    }
+  }
+}

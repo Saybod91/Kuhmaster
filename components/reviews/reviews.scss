@@ -1,0 +1,196 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.reviews {
+  padding: 80px 0;
+  background: $color-bg-alt;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr 0.85fr;
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  &__badge {
+    display: inline-flex;
+    margin-bottom: 28px;
+    padding: 8px 14px;
+    border: 1px solid $color-line;
+    border-radius: 999px;
+    color: $color-muted;
+    @include caps(10px, 0.04em);
+  }
+
+  &__title {
+    margin-bottom: 16px;
+    color: $color-title;
+    font-size: clamp(32px, 3vw, 44px);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  &__lead {
+    max-width: 260px;
+    margin-bottom: 28px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid $color-line;
+    color: $color-muted;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  &__channel {
+    margin-bottom: 10px;
+    color: $color-muted;
+    @include caps(10px, 0.04em);
+  }
+
+  &__source {
+    margin-bottom: 16px;
+    color: $color-title;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  &__profile {
+    display: inline-flex;
+    gap: 8px;
+    margin-bottom: 28px;
+    color: $color-text;
+    font-size: 13px;
+  }
+
+  &__note,
+  &__foot {
+    color: $color-muted;
+    font-size: 11px;
+  }
+
+  &__foot {
+    margin-top: 48px;
+    @include caps(10px, 0.04em);
+  }
+
+  &__widget {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    height: 800px;
+    overflow: hidden;
+    justify-self: center;
+  }
+
+  &__frame {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    border: 1px solid #e6e6e6;
+    border-radius: 8px;
+    background: #fff;
+  }
+
+  &__widget-copy {
+    position: absolute;
+    bottom: 8px;
+    left: 0;
+    width: 100%;
+    max-height: 14px;
+    padding: 0 16px;
+    overflow: hidden;
+    color: #b3b3b3;
+    font-size: 10px;
+    font-family: 'YS Text', Inter, sans-serif;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__cta {
+    display: flex;
+    flex-direction: column;
+    padding: 28px 24px;
+    background: $color-card;
+    border: 1px solid $color-card-border;
+    border-radius: 12px;
+  }
+
+  &__plus {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin-bottom: 24px;
+    border: 1px solid $color-line;
+    border-radius: 50%;
+    color: $color-title;
+    font-size: 20px;
+  }
+
+  &__cta-title {
+    margin-bottom: 12px;
+    color: $color-title;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  &__cta-text {
+    margin-bottom: auto;
+    color: $color-muted;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  &__cta-src {
+    margin: 28px 0 16px;
+    color: $color-muted;
+    @include caps(10px, 0.04em);
+  }
+
+  &__cta-btn.btn {
+    justify-content: center;
+    width: 100%;
+    height: 44px;
+    padding: 0 16px;
+    background: $color-cream;
+    @include caps(11px, 0.02em);
+  }
+
+  &__cta-link {
+    margin-top: 16px;
+    color: $color-muted;
+    font-size: 12px;
+    text-align: center;
+  }
+
+  @include tablet {
+    &__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    &__cta {
+      grid-column: 1 / -1;
+    }
+
+    &__widget {
+      max-width: none;
+      height: 720px;
+    }
+  }
+
+  @include mobile {
+    &__grid {
+      grid-template-columns: 1fr;
+    }
+
+    &__widget {
+      height: 640px;
+    }
+
+    &__foot {
+      margin-top: 24px;
+    }
+  }
+}

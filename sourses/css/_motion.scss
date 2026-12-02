@@ -1,0 +1,99 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+$ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-media {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 36px, 0) scale(1.06);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes line-in {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.hero {
+  &__label {
+    animation: rise 0.75s $ease-out both;
+
+    &::before {
+      transform: scaleX(0);
+      transform-origin: left center;
+      animation: line-in 0.7s $ease-out 0.18s forwards;
+    }
+  }
+
+  &__title { animation: rise 0.8s $ease-out 0.1s both; }
+  &__text { animation: rise 0.75s $ease-out 0.2s both; }
+  &__note { animation: rise 0.7s $ease-out 0.28s both; }
+  &__actions { animation: rise 0.75s $ease-out 0.36s both; }
+  &__footer { animation: rise 0.7s $ease-out 0.46s both; }
+  &__media {
+    transform-origin: center bottom;
+    animation: hero-media 1.15s $ease-out 0.08s both;
+  }
+}
+
+.js .reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 0.65s $ease-out calc(min(var(--reveal-i, 0) * 0.06s, 0.28s)),
+    transform 0.65s $ease-out calc(min(var(--reveal-i, 0) * 0.06s, 0.28s));
+}
+
+.js .reveal-item--media {
+  transform: translate3d(0, 32px, 0) scale(1.03);
+  transform-origin: center bottom;
+  transition-duration: 0.85s, 0.85s;
+}
+
+.js [data-reveal].is-in .reveal-item {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero__label,
+  .hero__label::before,
+  .hero__title,
+  .hero__text,
+  .hero__note,
+  .hero__actions,
+  .hero__footer,
+  .hero__media {
+    animation: none;
+    transform: none;
+  }
+
+  .js .reveal-item,
+  .js .reveal-item--media {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

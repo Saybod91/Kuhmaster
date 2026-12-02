@@ -1,0 +1,44 @@
+<section class="projects" id="projects" data-projects data-reveal>
+  <div class="container">
+    <h2 class="projects__title">Проекты</h2>
+    <p class="projects__subtitle">Выберите раздел и откройте проект,<br>чтобы посмотреть детали реализации.</p>
+
+    <div class="projects__tabs" role="tablist" aria-label="Разделы проектов">
+      <button class="projects__tab is-active" type="button" role="tab" aria-selected="true" aria-controls="projects-kitchens" data-tab="kitchens">Кухни</button>
+      <button class="projects__tab" type="button" role="tab" aria-selected="false" aria-controls="projects-kids" data-tab="kids">Детские</button>
+      <button class="projects__tab" type="button" role="tab" aria-selected="false" aria-controls="projects-wardrobes" data-tab="wardrobes">Гардеробные</button>
+      <button class="projects__tab" type="button" role="tab" aria-selected="false" aria-controls="projects-bathrooms" data-tab="bathrooms">Ванные</button>
+      <button class="projects__tab" type="button" role="tab" aria-selected="false" aria-controls="projects-closets" data-tab="closets">Шкафы</button>
+    </div>
+
+    <div class="projects__panel" id="projects-kitchens" role="tabpanel" data-panel="kitchens">
+      <div class="swiper projects__slider">
+        <div class="swiper-wrapper" data-reveal-stagger>
+          <div class="swiper-slide"><load src="components/project-card/project-card.html" title="Кухня" image="/sourses/img/projects/kitchen-1.webp" alt="Белая кухня с островом и мраморным полом" href="#" /></div>
+          <div class="swiper-slide"><load src="components/project-card/project-card.html" title="Кухня" image="/sourses/img/projects/kitchen-2.webp" alt="Белая кухня с открытыми деревянными полками" href="#" /></div>
+          <div class="swiper-slide"><load src="components/project-card/project-card.html" title="Кухня" image="/sourses/img/projects/kitchen-3.webp" alt="Белая кухня с кирпичной перегородкой и окном" href="#" /></div>
+          <div class="swiper-slide"><load src="components/project-card/project-card.html" title="Кухня" image="/sourses/img/projects/kitchen-4.webp" alt="Кухня с каннелюрным островом и мраморным фартуком" href="#" /></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="projects__panel" id="projects-kids" role="tabpanel" data-panel="kids" hidden>
+      <p class="projects__empty">Проекты детских скоро появятся здесь.</p>
+    </div>
+    <div class="projects__panel" id="projects-wardrobes" role="tabpanel" data-panel="wardrobes" hidden>
+      <p class="projects__empty">Проекты гардеробных скоро появятся здесь.</p>
+    </div>
+    <div class="projects__panel" id="projects-bathrooms" role="tabpanel" data-panel="bathrooms" hidden>
+      <p class="projects__empty">Проекты ванных скоро появятся здесь.</p>
+    </div>
+    <div class="projects__panel" id="projects-closets" role="tabpanel" data-panel="closets" hidden>
+      <p class="projects__empty">Проекты шкафов скоро появятся здесь.</p>
+    </div>
+
+    <p class="projects__scroll-hint">
+      <span aria-hidden="true">←</span> Листайте проекты
+    </p>
+
+    <load src="components/button/button.html" label="Обсудить проект" href="#feedback" variant="light" class="projects__cta" attrs="data-feedback-open" />
+  </div>
+</section>

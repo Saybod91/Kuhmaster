@@ -1,0 +1,26 @@
+{
+  "name": "kuhmaster",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Кухмастер — вёрстка сайта по макету Figma",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:demo": "vite build && node scripts/pack-demo.mjs",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Saybod91/Kuhmaster.git"
+  },
+  "devDependencies": {
+    "sass": "^1.108.2",
+    "vite": "^8.4.0",
+    "vite-plugin-html-inject": "^1.2.0",
+    "vite-plugin-singlefile": "^2.3.4"
+  },
+  "dependencies": {
+    "swiper": "^14.5.0"
+  }
+}

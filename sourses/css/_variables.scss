@@ -1,0 +1,41 @@
+// Токены сняты с макета (Hero, Квиз, Проекты, Услуги)
+$font-main: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+$color-bg: #1b1e1f;
+$color-bg-alt: #202424;
+$color-surface: #282b2c;
+$color-title: #f4f2ec;
+$color-text: #cacccA;
+$color-muted: #8c8f8d;
+$color-accent: #a0a8a2;
+$color-line: #3e4041;
+$color-border: #5c5e5f;
+$color-white: #ffffff;
+$color-dark: #222526;
+$color-cream: #f1f0eb;
+
+// Квиз
+$color-card: #25292a;
+$color-card-border: #2e3233;
+$color-raised: #3a4040;
+$color-option: #303536;
+$color-option-border: #414746;
+$color-option-active: #b4bab5;
+$color-progress: #abada9;
+
+// Услуги
+$color-service: #232728;
+$color-service-border: #343839;
+
+// высота будущей шапки — под неё оставлен отступ в Hero
+$header-height: 88px;
+$header-height-mobile: 64px;
+
+$container: 1440px;
+$gutter: 104px;
+$gutter-mobile: 20px;
+
+$bp-tablet: 1024px;
+$bp-mobile: 768px;
+
+$transition: 0.25s ease;

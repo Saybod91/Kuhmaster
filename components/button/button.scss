@@ -1,0 +1,68 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 56px;
+  padding: 0 12px 0 24px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  @include caps(12px, 0.02em);
+  transition: background-color $transition, color $transition, border-color $transition, transform $transition, box-shadow $transition;
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    transition: transform $transition;
+
+    svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &:hover &__icon {
+    transform: translateX(4px);
+  }
+
+  &--light {
+    background: $color-white;
+    color: $color-dark;
+
+    .btn__icon {
+      background: $color-dark;
+      color: $color-white;
+    }
+
+    &:hover {
+      background: $color-title;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+    }
+  }
+
+  &--outline {
+    background: $color-surface;
+    border-color: $color-border;
+    color: $color-white;
+
+    .btn__icon {
+      background: $color-white;
+      color: $color-dark;
+    }
+
+    &:hover {
+      border-color: $color-white;
+    }
+  }
+}

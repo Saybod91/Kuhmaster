@@ -1,0 +1,54 @@
+<section class="works" id="works" data-works data-reveal>
+  <div class="container">
+    <p class="works__eyebrow">Портфолио</p>
+    <h2 class="works__title">Избранные работы</h2>
+    <p class="works__lead">Продуманные пространства — от первого эскиза до последней детали.</p>
+
+    <div class="works__filters" data-filters>
+      <span>Проекты:</span>
+      <button type="button" data-filter="all" class="is-active">Все</button>
+      <button type="button" data-filter="kitchen">Кухни</button>
+      <button type="button" data-filter="kids">Детские</button>
+      <button type="button" data-filter="wardrobe">Гардеробные</button>
+      <button type="button" data-filter="bath">Ванные</button>
+      <button type="button" data-filter="cabinets">Шкафы</button>
+    </div>
+
+    <div class="works__grid" data-grid data-reveal-stagger></div>
+    <p class="works__empty" data-empty hidden>В этом разделе пока нет проектов — фото загрузим следующим заходом.</p>
+
+    <a class="works__all" href="#projects">Смотреть все проекты <span aria-hidden="true">→</span></a>
+
+    <div class="works__bottom">
+      <load src="components/button/button.html" label="Обсудить проект" href="#feedback" variant="light" class="works__cta" attrs="data-feedback-open" />
+    </div>
+  </div>
+</section>
+
+<dialog class="gallery" data-gallery aria-label="Галерея проекта">
+  <button class="gallery__close" type="button" data-gallery-close aria-label="Закрыть галерею">×</button>
+
+  <div class="gallery__head">
+    <p class="gallery__kicker" data-gallery-kicker></p>
+    <h3 class="gallery__title" data-gallery-title></h3>
+    <p class="gallery__place" data-gallery-place></p>
+  </div>
+
+  <div class="gallery__stage" data-gallery-stage>
+    <button class="gallery__nav gallery__nav--prev" type="button" data-gallery-prev aria-label="Предыдущий кадр">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>
+    </button>
+    <figure class="gallery__figure">
+      <img data-gallery-img alt="" draggable="false">
+      <figcaption class="gallery__caption" data-gallery-caption></figcaption>
+    </figure>
+    <button class="gallery__nav gallery__nav--next" type="button" data-gallery-next aria-label="Следующий кадр">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+    </button>
+  </div>
+
+  <div class="gallery__foot">
+    <span class="gallery__counter" data-gallery-counter></span>
+    <div class="gallery__thumbs" data-gallery-thumbs></div>
+  </div>
+</dialog>
