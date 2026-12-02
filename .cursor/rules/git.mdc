@@ -1,11 +1,12 @@
 ---
-description: Куда пушить. Origin запрещён, GitHub только по явной команде.
+description: Источник правды — GitHub. Origin не пушить.
 alwaysApply: true
 ---
 
 # Git remotes
 
+Работаем только с GitHub: https://github.com/Saybod91/Kuhmaster
+
 - **Origin не пушить.** Ни `git push origin`, ни `origin repo mirror sync`.
-- **GitHub** (`Saybod91/Kuhmaster`) пушит только сабагент [Kuhmaster GitHub bind](bc-9f80dd29-8b92-570f-937a-5402aa6aa51e), и **только после прямой команды пользователя** («запушь», «синхронизируй с GitHub» и т.п.).
-- Самому не пушить на `github` / `github.com`. Не резюмить сабагента «на всякий случай».
-- Коммиты на этой машине — локально, без push, пока пользователь не велел иначе.
+- **GitHub** пушит сабагент на репозитории `Saybod91/Kuhmaster` (GitHub-ВМ). Этот агент на Origin-ВМ сам `git push github` / `github.com` не делает.
+- Файлы, демо (`kuhmaster.html`, `kuhmaster-demo.zip`), код — с GitHub, не через чат и не через Origin Files.
