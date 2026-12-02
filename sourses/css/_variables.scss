@@ -42,3 +42,17 @@ $bp-mobile: 768px;
 $bp-small: 480px;
 
 $transition: 0.25s ease;
+$media-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+// Фото-плитки: проекты, работы, услуги
+$radius-media: 16px;
+$color-overlay: #141718;
+$media-border: rgba(#fff, 0.08);
+$overlay-media: linear-gradient(
+  180deg,
+  rgba($color-overlay, 0.12) 0%,
+  rgba($color-overlay, 0.08) 42%,
+  rgba($color-overlay, 0.82) 100%
+);
+$chrome-fill: rgba($color-overlay, 0.5);
+$chrome-line: rgba(#fff, 0.2);

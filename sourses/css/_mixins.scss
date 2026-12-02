@@ -38,3 +38,96 @@
   letter-spacing: $spacing;
   text-transform: uppercase;
 }
+
+// Оболочка фото-плитки: радиус 16, тонкое кольцо, нижний градиент #141718.
+// Общий язык project-card, works__item и service-card. Кольцо через ::before,
+// оверлей через ::after — у самой плитки эти псевдоэлементы не занимать.
+@mixin media-tile {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: $radius-media;
+  background: $color-surface;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border: 1px solid $media-border;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: $overlay-media;
+    pointer-events: none;
+  }
+}
+
+// Фото внутри плитки: cover на всю площадь, медленный scale на ховере родителя.
+@mixin media-tile-photo {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  pointer-events: none;
+  transition: transform 0.7s $media-ease;
+}
+
+// Стеклянная круглая стрелка 32px. Позицию задаёт вызывающий блок.
+@mixin media-tile-arrow {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(#fff, 0.16);
+  color: $color-white;
+  backdrop-filter: blur(8px);
+  transition: transform $transition, background-color $transition, color $transition;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+// Стеклянный чип (номер услуги, «Параметры»). Высоту/паддинг можно переопределить.
+@mixin media-tile-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid $chrome-line;
+  border-radius: 999px;
+  background: $chrome-fill;
+  color: rgba(#fff, 0.88);
+  backdrop-filter: blur(12px);
+  @include caps(10px, 0.08em);
+  font-weight: 500;
+}
+
+// Ховер плитки: фото 1.05, стрелка −45°. Без lift и тени.
+// $photo — селектор картинки (img, .service-card__media).
+// $arrow — селектор стрелки (.works__go, .service-card__arrow).
+@mixin media-tile-hover($photo, $arrow) {
+  &:hover #{$photo} {
+    transform: scale(1.05);
+  }
+
+  &:hover #{$arrow} {
+    background: rgba(#fff, 0.28);
+    transform: rotate(-45deg);
+    color: $color-white;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-cream;
+    outline-offset: 3px;
+  }
+}
