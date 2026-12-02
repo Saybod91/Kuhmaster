@@ -1,16 +1,17 @@
-<header class="header">
+<header class="header" data-header>
   <div class="header__bar">
+    <div class="header__progress" data-header-progress aria-hidden="true"></div>
     <div class="container header__inner">
       <load src="components/logo/logo.html" class="header__logo" />
 
       <input class="header__toggle" type="checkbox" id="nav-toggle">
-      <label class="header__burger" for="nav-toggle" aria-label="Меню">
+      <label class="header__burger" for="nav-toggle" aria-label="Меню" aria-controls="site-nav" aria-expanded="false">
         <span></span>
       </label>
 
-      <div class="header__menu">
+      <div class="header__menu" id="site-nav">
       <nav class="header__nav" aria-label="Основное меню">
-        <a href="#">Обо мне</a>
+        <a href="#hero">Обо мне</a>
         <a href="#services">Услуги</a>
         <a href="#">Оплата и гарантия</a>
         <a href="#quiz">Расчёт</a>

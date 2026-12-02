@@ -7,6 +7,11 @@
   color: $color-title;
   line-height: 1;
   text-decoration: none;
+  transition: opacity $transition;
+
+  &:hover {
+    opacity: 0.82;
+  }
 
   &__mark {
     width: 32px;

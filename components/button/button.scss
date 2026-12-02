@@ -11,7 +11,7 @@
   border-radius: 999px;
   border: 1px solid transparent;
   @include caps(12px, 0.02em);
-  transition: background-color $transition, color $transition, border-color $transition;
+  transition: background-color $transition, color $transition, border-color $transition, transform $transition, box-shadow $transition;
 
   &__icon {
     display: grid;
@@ -28,8 +28,12 @@
     }
   }
 
+  &:hover {
+    transform: translateY(-2px);
+  }
+
   &:hover &__icon {
-    transform: translateX(3px);
+    transform: translateX(4px);
   }
 
   &--light {
@@ -43,6 +47,7 @@
 
     &:hover {
       background: $color-title;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
     }
   }
 

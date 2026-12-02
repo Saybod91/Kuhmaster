@@ -8,11 +8,12 @@
   padding: 24px 24px 20px;
   background: $color-service;
   border: 1px solid $color-service-border;
-  transition: border-color $transition, background-color $transition;
+  transition: border-color $transition, background-color $transition, transform $transition;
 
   &:hover {
     border-color: $color-border;
     background: $color-card;
+    transform: translateY(-4px);
   }
 
   &:hover &__arrow {

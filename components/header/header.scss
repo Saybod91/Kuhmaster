@@ -1,15 +1,51 @@
 @use 'variables' as *;
 @use 'mixins' as *;
 
+html {
+  scroll-padding-top: 80px;
+}
+
+body.is-nav-open {
+  overflow: hidden;
+}
+
 .header {
   position: sticky;
   top: 0;
   z-index: 50;
   background: $color-bg;
   border-bottom: 1px solid $color-line;
+  transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+
+  &.is-compact {
+    background: rgba($color-bg, 0.78);
+    border-bottom-color: rgba($color-line, 0.7);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(16px);
+
+    .header__inner {
+      min-height: 60px;
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+  }
 
   &__bar {
+    position: relative;
     width: 100%;
+  }
+
+  &__progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    z-index: 1;
+    height: 1px;
+    background: $color-cream;
+    transform: scaleX(0);
+    transform-origin: left center;
+    pointer-events: none;
   }
 
   &__inner {
@@ -19,6 +55,7 @@
     min-height: 72px;
     padding-top: 12px;
     padding-bottom: 12px;
+    transition: min-height 0.35s ease, padding 0.35s ease;
   }
 
   &__logo {
@@ -54,6 +91,7 @@
       width: 18px;
       height: 1.5px;
       background: $color-title;
+      transition: transform 0.3s ease, top 0.3s ease, background-color 0.3s ease;
     }
 
     span {
@@ -69,6 +107,20 @@
 
       &::before { top: -6px; }
       &::after { top: 6px; }
+    }
+  }
+
+  &__toggle:checked ~ &__burger span {
+    background: transparent;
+
+    &::before {
+      top: 0;
+      transform: rotate(45deg);
+    }
+
+    &::after {
+      top: 0;
+      transform: rotate(-45deg);
     }
   }
 
@@ -89,8 +141,33 @@
     @include caps(10px, 0.04em);
     font-weight: 500;
 
-    a:hover {
-      color: $color-title;
+    a {
+      position: relative;
+      padding-bottom: 4px;
+      transition: color $transition;
+
+      &::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 1px;
+        background: $color-title;
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform 0.3s ease;
+      }
+
+      &:hover,
+      &.is-active {
+        color: $color-title;
+      }
+
+      &:hover::after,
+      &.is-active::after {
+        transform: scaleX(1);
+      }
     }
   }
 
@@ -113,6 +190,7 @@
       border: 1px solid $color-line;
       border-radius: 50%;
       color: $color-text;
+      transition: transform $transition, border-color $transition, color $transition, background-color $transition;
 
       svg {
         width: 12px;
@@ -120,8 +198,10 @@
       }
 
       &:hover {
+        transform: translateY(-2px);
         border-color: $color-title;
-        color: $color-title;
+        background: $color-title;
+        color: $color-dark;
       }
     }
   }
@@ -138,10 +218,17 @@
     font-size: 12px;
     font-weight: 600;
     white-space: nowrap;
+    transition: transform $transition, background-color $transition, box-shadow $transition;
 
     svg {
       width: 14px;
       height: 14px;
+    }
+
+    &:hover {
+      transform: translateY(-1px);
+      background: $color-white;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
     }
   }
 
@@ -155,23 +242,21 @@
     color: $color-title;
     @include caps(10px, 0.04em);
     white-space: nowrap;
+    transition: transform $transition, background-color $transition, border-color $transition;
+
+    &:hover {
+      transform: translateY(-1px);
+      background: $color-surface;
+      border-color: $color-title;
+    }
   }
 
   @include tablet {
-    &__menu {
-      display: none;
-    }
-
-    &__burger {
-      display: grid;
-      place-items: center;
-    }
-
     &__inner {
       position: relative;
     }
 
-    &__toggle:checked ~ &__menu {
+    &__menu {
       position: absolute;
       top: calc(100% + 8px);
       left: 0;
@@ -185,6 +270,18 @@
       background: $color-card;
       border: 1px solid $color-line;
       border-radius: 10px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-10px);
+      transition: opacity 0.28s ease, transform 0.28s ease, visibility 0.28s ease;
+    }
+
+    &__toggle:checked ~ &__menu {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: none;
     }
 
     &__toggle:checked ~ &__menu &__nav {
@@ -194,6 +291,11 @@
 
     &__toggle:checked ~ &__menu &__actions {
       flex-wrap: wrap;
+    }
+
+    &__burger {
+      display: grid;
+      place-items: center;
     }
   }
 }

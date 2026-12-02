@@ -17,7 +17,7 @@ sourses/
   img/
   js/    main.js
 components/
-  header/         шапка
+  header/         шапка (компакт на скролле, spy, бургер)
   footer/         подвал
   logo/           знак + слово KuhMaster (шапка/подвал); печать — sourses/img/logo-seal.svg
   button/         button.html (<a>), button-action.html (<button>), button.scss

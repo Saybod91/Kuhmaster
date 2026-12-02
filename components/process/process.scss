@@ -59,6 +59,7 @@ $process-gap: 56px;
     position: relative;
     z-index: 1;
     padding-top: 28px;
+    transition: transform $transition;
 
     &::before {
       content: '';
@@ -71,6 +72,16 @@ $process-gap: 56px;
       border-radius: 50%;
       background: $color-title;
       box-shadow: 0 0 0 4px $color-bg;
+      transition: transform $transition, box-shadow $transition;
+    }
+
+    &:hover {
+      transform: translateY(-2px);
+    }
+
+    &:hover::before {
+      transform: scale(1.25);
+      box-shadow: 0 0 0 5px $color-bg;
     }
   }
 
