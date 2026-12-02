@@ -26,8 +26,8 @@ const PROJECTS = [
     cat: 'kids',
     num: '02',
     type: 'Детская',
-    title: 'Стена хранения',
-    place: 'Анапа',
+    title: 'ЖК «Анаполис»',
+    place: 'с. Варваровка',
     images: [
       { src: `${KIDS}/cover.webp`, alt: 'Закрытая стена шкафов в детской', caption: 'Готовая стена' },
       { src: `${KIDS}/viz.webp`, alt: '3D-визуализация детской с мебелью', caption: '3D-визуализация' },
@@ -43,8 +43,8 @@ const PROJECTS = [
     cat: 'wardrobe',
     num: '03',
     type: 'Гардеробная',
-    title: 'Шпон ореха',
-    place: 'Анапа',
+    title: 'ЖК «Консул»',
+    place: 'г. Анапа',
     images: [
       { src: `${WARDROBE}/cover.webp`, alt: 'Гардеробная из шпона ореха с подсветкой', caption: 'Готовая гардеробная' },
       { src: `${WARDROBE}/viz.webp`, alt: '3D-визуализация гардеробной с одеждой', caption: '3D-визуализация' },
