@@ -27,7 +27,18 @@ export default defineConfig({
     rollupOptions: {
       output: {
         codeSplitting: false,
-        assetFileNames: 'img/[name][extname]',
+        /**
+         * Не плющить всё в `img/cover.webp`: три галереи имеют одно имя файла.
+         * @param {import('rollup').PreRenderedAsset} asset - Ассет Rollup/Vite.
+         * @returns {string} Путь в dist.
+         */
+        assetFileNames(asset) {
+          const orig = (asset.originalFileNames?.[0] || '').replaceAll('\\', '/');
+          const marker = 'sourses/img/';
+          const at = orig.indexOf(marker);
+          if (at !== -1) return orig.slice(at);
+          return 'img/[name][extname]';
+        },
       },
     },
   },

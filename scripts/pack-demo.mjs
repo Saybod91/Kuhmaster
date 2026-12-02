@@ -1,6 +1,7 @@
-import { cpSync, rmSync, readFileSync, writeFileSync, readdirSync, statSync, existsSync } from 'node:fs';
+import { cpSync, rmSync, readFileSync, writeFileSync, readdirSync, statSync, existsSync, mkdirSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -70,7 +71,8 @@ function packDemo() {
 
   const htmlPath = join(dist, 'index.html');
   let html = readFileSync(htmlPath, 'utf8');
-  html = html.replaceAll('/sourses/img', './sourses/img');
+  html = html.replace(/(?<!\.)\/sourses\/img/g, './sourses/img');
+  html = html.replaceAll('../sourses/img', './sourses/img');
 
   const byName = indexImages(imgRoot);
   html = html.replace(/(\.\/img\/)([^"'%)\]\s]+)/g, (full, prefix, file) => {
@@ -79,6 +81,7 @@ function packDemo() {
     return full;
   });
 
+  html = html.replaceAll('../sourses/img', './sourses/img');
   writeFileSync(htmlPath, html);
 
   const missing = collectImageRefs(html).filter((ref) => {
@@ -100,6 +103,93 @@ function packDemo() {
 
   rmSync(demo, { recursive: true, force: true });
   cpSync(dist, demo, { recursive: true });
+
+  writeShareFiles(html, join(dist, 'sourses/img'));
+}
+
+/**
+ * MIME для data-URL по расширению файла.
+ * @param {string} file - Имя файла.
+ * @returns {string} MIME-тип.
+ */
+function mimeFor(file) {
+  if (file.endsWith('.svg')) return 'image/svg+xml';
+  if (file.endsWith('.png')) return 'image/png';
+  if (file.endsWith('.jpg') || file.endsWith('.jpeg')) return 'image/jpeg';
+  return 'image/webp';
+}
+
+/**
+ * Вшивает картинки в HTML data-URL, чтобы один файл открывался без папки `sourses`.
+ * @param {string} html - Сборка с путями `./sourses/img/...`.
+ * @param {string} imgDir - Корень `sourses/img` рядом со сборкой.
+ * @returns {string} HTML со встроенными фото.
+ */
+function inlineImages(html, imgDir) {
+  /** @type {Record<string, string>} */
+  const aliases = {};
+  for (const match of html.matchAll(/([A-Za-z_$][\w$]*)=`(\.\/sourses\/img\/[^`]+)`/g)) {
+    aliases[match[1]] = match[2];
+  }
+  let out = html.replace(/\$\{([A-Za-z_$][\w$]*)\}\/([A-Za-z0-9._-]+\.(?:webp|svg|png|jpe?g))/g, (full, key, file) => (
+    aliases[key] ? `${aliases[key]}/${file}` : full
+  ));
+
+  /** @type {Map<string, string>} */
+  const cache = new Map();
+  const refs = [...new Set(out.match(/\.\/sourses\/img\/[A-Za-z0-9_./-]+\.(?:webp|svg|png|jpe?g)/g) || [])];
+  for (const ref of refs) {
+    const abs = join(imgDir, ref.replace('./sourses/img/', ''));
+    if (!existsSync(abs)) throw new Error(`Демо inline: нет ${ref}`);
+    const b64 = readFileSync(abs).toString('base64');
+    cache.set(ref, `data:${mimeFor(ref)};base64,${b64}`);
+  }
+
+  for (const ref of [...cache.keys()].sort((a, b) => b.length - a.length)) {
+    out = out.replaceAll(ref, cache.get(ref) || ref);
+  }
+  return out;
+}
+
+/**
+ * Кладёт файлы, которые можно скинуть: один HTML и zip с папкой.
+ * Пишет в `downloads/`, корень репо и `/opt/cursor/artifacts`.
+ * @param {string} packedHtml - HTML после pack (относительные пути).
+ * @param {string} imgDir - `dist/sourses/img`.
+ * @returns {void}
+ */
+function writeShareFiles(packedHtml, imgDir) {
+  const downloads = join(root, 'downloads');
+  mkdirSync(downloads, { recursive: true });
+
+  const inlined = inlineImages(packedHtml, imgDir);
+  const htmlName = 'kuhmaster.html';
+  writeFileSync(join(root, htmlName), inlined);
+  writeFileSync(join(downloads, htmlName), inlined);
+  writeFileSync(join(downloads, 'index.html'), inlined);
+
+  const staging = join('/tmp', 'kuhmaster-demo');
+  rmSync(staging, { recursive: true, force: true });
+  mkdirSync(staging, { recursive: true });
+  writeFileSync(join(staging, 'index.html'), packedHtml);
+  cpSync(join(root, 'demo/sourses'), join(staging, 'sourses'), { recursive: true });
+  writeFileSync(
+    join(staging, 'КАК_ОТКРЫТЬ.txt'),
+    'Распаковать целиком. Открыть index.html в Chrome/Edge. Папка sourses должна лежать рядом с index.html.\n',
+  );
+
+  const zipPath = join(root, 'kuhmaster-demo.zip');
+  rmSync(zipPath, { force: true });
+  const zip = spawnSync('zip', ['-r', zipPath, 'kuhmaster-demo'], { cwd: '/tmp', stdio: 'inherit' });
+  if (zip.status !== 0) throw new Error('zip failed');
+  cpSync(zipPath, join(downloads, 'kuhmaster-demo.zip'));
+
+  const artifacts = '/opt/cursor/artifacts';
+  if (existsSync(artifacts)) {
+    writeFileSync(join(artifacts, htmlName), inlined);
+    cpSync(zipPath, join(artifacts, 'kuhmaster-demo.zip'));
+    cpSync(zipPath, join(artifacts, 'kuhmaster.zip'));
+  }
 }
 
 packDemo();
