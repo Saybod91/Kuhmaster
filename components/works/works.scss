@@ -401,6 +401,7 @@ html:has(.gallery[open]) body {
     overflow-x: auto;
     padding-bottom: 4px;
     scrollbar-width: thin;
+    scroll-snap-type: x proximity;
     overscroll-behavior-x: contain;
     -webkit-overflow-scrolling: touch;
   }
