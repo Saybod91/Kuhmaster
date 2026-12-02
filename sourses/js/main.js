@@ -6,10 +6,10 @@ import { initWorks } from '../../components/works/works.js';
 import { initHeader } from '../../components/header/header.js';
 import { initMotion } from './motion.js';
 
+initWorks();
 initProjects();
 initQuiz();
 initFeedback();
 initRealization();
-initWorks();
 initHeader();
 initMotion();
