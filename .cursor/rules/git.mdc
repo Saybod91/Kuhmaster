@@ -1,0 +1,11 @@
+---
+description: Куда пушить. Origin запрещён, GitHub только по явной команде.
+alwaysApply: true
+---
+
+# Git remotes
+
+- **Origin не пушить.** Ни `git push origin`, ни `origin repo mirror sync`.
+- **GitHub** (`Saybod91/Kuhmaster`) пушит только сабагент [Kuhmaster GitHub bind](bc-9f80dd29-8b92-570f-937a-5402aa6aa51e), и **только после прямой команды пользователя** («запушь», «синхронизируй с GitHub» и т.п.).
+- Самому не пушить на `github` / `github.com`. Не резюмить сабагента «на всякий случай».
+- Коммиты на этой машине — локально, без push, пока пользователь не велел иначе.
