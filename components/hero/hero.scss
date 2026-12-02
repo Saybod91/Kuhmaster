@@ -93,9 +93,22 @@
     font-weight: 500;
   }
 
-  &__media {
+  // та же 1440-колонка, что и текст: на ультрашироких фото не уезжает к краю монитора
+  &__stage {
     position: absolute;
     top: $header-height;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 0;
+    width: min(100%, $container);
+    margin-inline: auto;
+    pointer-events: none;
+  }
+
+  &__media {
+    position: absolute;
+    top: 0;
     right: 6%;
     bottom: 0;
     display: flex;
@@ -134,12 +147,20 @@
       padding-bottom: 40px;
     }
 
-    &__media {
+    &__stage {
       position: relative;
       inset: auto;
       width: auto;
       height: 340px;
       margin: 0 0 -32px;
+    }
+
+    &__media {
+      position: relative;
+      inset: auto;
+      width: auto;
+      height: 100%;
+      margin: 0;
       opacity: 1;
     }
 
