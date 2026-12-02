@@ -59,7 +59,10 @@ HTML подключается тегом `<load>`, SCSS — через `@use` в
 ## Запуск
 ```
 npm install
-npm run dev      # http://localhost:5274
-npm run build    # dist/index.html + dist/img/
+npm run dev         # http://localhost:5274
+npm run build       # dist/index.html + dist/img/
+npm run build:demo  # demo/index.html (CSS+JS внутри) + картинки, открывается с диска
 npm run preview
 ```
+
+Демонстрация: `demo/index.html` — один HTML со вшитыми стилями и скриптами. Рядом `demo/img/` и `demo/sourses/img/` (фото, которые JS подставляет сам). Открывать файл напрямую или через любой статический сервер. Виджет отзывов Яндекса требует сеть.
