@@ -28,6 +28,7 @@ export default defineConfig({
       input: {
         main: fileURLToPath(new URL('./index.html', import.meta.url)),
         about: fileURLToPath(new URL('./about.html', import.meta.url)),
+        contacts: fileURLToPath(new URL('./contacts.html', import.meta.url)),
       },
       output: {
         /**

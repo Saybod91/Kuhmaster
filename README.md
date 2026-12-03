@@ -13,6 +13,7 @@
 ```
 index.html
 about.html        страница «Обо мне»
+contacts.html     страница «Контакты»
 sourses/
   css/   main.scss, _variables.scss
   img/
@@ -37,6 +38,7 @@ components/
   reviews/        виджет отзывов Яндекс Карт
   works/          избранные работы: фильтры + галерея (`works.js`)
   about/          страница «Обо мне»
+  contacts/       страница «Контакты» (первый блок)
 roadmap.md    план
 tech-debt.md  тех. долг
 ```
