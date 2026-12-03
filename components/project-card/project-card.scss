@@ -12,6 +12,33 @@
     inset: 0;
   }
 
+  &__params {
+    @include media-tile-chip;
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 4;
+    height: 28px;
+    padding: 0 12px;
+    color: $color-white;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+
+    &:hover {
+      border-color: rgba(#fff, 0.45);
+      background: rgba($color-overlay, 0.78);
+    }
+
+    &:empty {
+      display: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-cream;
+      outline-offset: 2px;
+    }
+  }
+
   &__title {
     position: absolute;
     left: 18px;

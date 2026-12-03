@@ -1,6 +1,6 @@
 import Swiper from 'swiper';
 import 'swiper/css';
-import { openProjectGallery } from '../works/works.js';
+import { openProjectDossier, openProjectGallery } from '../works/works.js';
 
 /**
  * Создаёт горизонтальный слайдер карточек проектов внутри панели.
@@ -45,12 +45,23 @@ function activateTab(root, name, sliders) {
 }
 
 /**
- * Клик по карточке открывает галерею того же проекта, что в блоке «Избранные работы».
- * Карточки без `data-open-gallery` не трогает (кроме `href="#"` — не прыгать наверх).
+ * Клик по карточке: чип «Параметры» открывает паспорт, остальное — галерею.
+ * Тот же диалог, что у блока «Избранные работы».
  * @param {MouseEvent} event - Клик внутри секции.
  * @returns {void}
  */
 function onProjectClick(event) {
+  const params = event.target.closest('[data-open-passport]');
+  if (params instanceof HTMLElement) {
+    const id = (params.dataset.openPassport || '').trim();
+    if (id) {
+      event.preventDefault();
+      event.stopPropagation();
+      openProjectDossier(id);
+    }
+    return;
+  }
+
   const link = event.target.closest('[data-open-gallery], .project-card__link');
   if (!(link instanceof HTMLAnchorElement)) return;
 
