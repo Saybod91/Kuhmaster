@@ -499,3 +499,16 @@ export function openProjectGallery(projectId, index = 0) {
   openGallery(galleryDialog, projectId, index);
   return true;
 }
+
+/**
+ * Открывает паспорт проекта из другого блока (слайдер «Проекты»).
+ * Вызывать после `initWorks`.
+ * @param {string} projectId - Id статьи в документе.
+ * @returns {boolean} `true`, если статья найдена и диалог открыт.
+ */
+export function openProjectDossier(projectId) {
+  if (!(dossierDialog instanceof HTMLDialogElement)) return false;
+  if (!findArticle(projectId)) return false;
+  openDossier(dossierDialog, projectId);
+  return true;
+}
