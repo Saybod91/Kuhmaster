@@ -83,6 +83,12 @@
       margin-top: 2px;
       accent-color: $color-accent;
     }
+
+    a {
+      color: $color-title;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
   }
 
   &__submit.btn {

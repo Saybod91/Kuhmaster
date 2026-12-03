@@ -1,0 +1,33 @@
+<div class="cookie-banner" data-cookie-banner hidden role="dialog" aria-modal="false" aria-labelledby="cookie-banner-title" aria-describedby="cookie-banner-text">
+  <div class="cookie-banner__inner">
+    <div class="cookie-banner__copy">
+      <p class="cookie-banner__title" id="cookie-banner-title">Мы используем cookie</p>
+      <p class="cookie-banner__text" id="cookie-banner-text">
+        Нужные — чтобы запомнить ваш выбор. Яндекс Карты и отзывы подключаем только с согласия: у них свои cookie.
+        Подробности — в <a href="privacy.html#cookies">политике конфиденциальности</a>.
+      </p>
+    </div>
+    <div class="cookie-banner__actions">
+      <button class="cookie-banner__btn cookie-banner__btn--ghost" type="button" data-cookie-necessary>Только необходимые</button>
+      <button class="cookie-banner__btn cookie-banner__btn--fill" type="button" data-cookie-all>Принять все</button>
+    </div>
+  </div>
+</div>
+<script>
+  (function () {
+    var choice = null;
+    try {
+      var data = JSON.parse(localStorage.getItem('kuhmaster-cookie-consent') || 'null');
+      if (data && (data.choice === 'all' || data.choice === 'necessary')) choice = data.choice;
+    } catch (err) {}
+    var banner = document.querySelector('[data-cookie-banner]');
+    if (banner) banner.hidden = Boolean(choice);
+    document.querySelectorAll('[data-cookie-embed]').forEach(function (wrap) {
+      var frame = wrap.querySelector('iframe[data-cookie-src]');
+      var fallback = wrap.querySelector('.cookie-embed');
+      var allow = choice === 'all';
+      if (frame && allow) frame.src = frame.getAttribute('data-cookie-src');
+      if (fallback) fallback.hidden = allow;
+    });
+  })();
+</script>
