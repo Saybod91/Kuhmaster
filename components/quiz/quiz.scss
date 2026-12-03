@@ -5,6 +5,15 @@
   padding: 64px 0 120px;
   background: $color-bg;
 
+  &--bare {
+    padding: 8px 0 48px;
+
+    .quiz__title,
+    .quiz__subtitle {
+      display: none;
+    }
+  }
+
   &__title {
     margin-bottom: 14px;
     color: $color-title;

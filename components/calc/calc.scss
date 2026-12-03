@@ -1,0 +1,262 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.calc {
+  padding: 48px 0 12px;
+
+  &__crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 28px;
+    color: $color-muted;
+    font-size: 13px;
+    line-height: 1.3;
+
+    a {
+      transition: color $transition;
+
+      &:hover {
+        color: $color-title;
+      }
+    }
+
+    [aria-current='page'] {
+      color: $color-text;
+    }
+  }
+
+  &__crumbs-sep {
+    color: $color-line;
+    font-size: 12px;
+  }
+
+  &__title {
+    margin-bottom: 16px;
+    color: $color-title;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+
+  &__lead {
+    max-width: 54ch;
+    margin: 0;
+    color: $color-muted;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  @include mobile {
+    padding: 28px 0 4px;
+
+    &__crumbs {
+      margin-bottom: 20px;
+      font-size: 12px;
+    }
+
+    &__lead {
+      font-size: 15px;
+    }
+  }
+}
+
+.calc-block {
+  padding: 8px 0 56px;
+
+  &__title {
+    margin: 0 0 14px;
+    color: $color-title;
+    font-size: clamp(24px, 2.8vw, 36px);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+
+  &__lead {
+    max-width: 62ch;
+    margin: 0 0 28px;
+    color: $color-muted;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  &__prices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  &__note {
+    max-width: 62ch;
+    padding: 22px 24px;
+    border-radius: 12px;
+    background: $color-surface;
+    box-shadow: inset 3px 0 0 $color-cream;
+
+    p {
+      margin: 0;
+      color: $color-muted;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    p + p {
+      margin-top: 8px;
+    }
+
+    strong {
+      color: $color-title;
+      font-weight: 500;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  &__btn {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-width: 220px;
+    min-height: 48px;
+    padding: 10px 22px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    @include caps(11px, 0.04em);
+    font-weight: 600;
+    text-align: center;
+    transition: background-color $transition, border-color $transition, color $transition;
+
+    small {
+      margin-top: 2px;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: 1.2;
+      text-transform: none;
+      opacity: 0.72;
+    }
+  }
+
+  &__btn--fill {
+    background: $color-cream;
+    color: $color-dark;
+
+    &:hover {
+      background: $color-title;
+    }
+  }
+
+  &__btn--ghost {
+    border-color: $color-border;
+    color: $color-title;
+
+    &:hover {
+      border-color: $color-title;
+    }
+  }
+
+  @include mobile {
+    padding: 8px 0 40px;
+
+    &__lead {
+      margin-bottom: 20px;
+      font-size: 15px;
+    }
+
+    &__prices {
+      grid-template-columns: 1fr;
+    }
+
+    &__actions {
+      flex-direction: column;
+    }
+
+    &__btn {
+      width: 100%;
+      min-width: 0;
+    }
+  }
+}
+
+.calc-price {
+  min-width: 0;
+  padding: 28px 28px 32px;
+  border: 1px solid $media-border;
+  border-radius: $radius-media;
+  background: $color-card;
+
+  p {
+    margin: 0;
+    color: $color-muted;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  &__kicker {
+    margin-bottom: 12px;
+    @include caps(11px, 0.08em);
+    color: $color-muted;
+  }
+
+  &__value {
+    margin-bottom: 12px;
+    color: $color-title;
+    font-size: clamp(22px, 2.4vw, 32px);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+
+  @include mobile {
+    padding: 24px 20px;
+  }
+}
+
+.calc-faq {
+  padding: 0 0 80px;
+
+  &__title {
+    margin: 0 0 24px;
+    color: $color-title;
+    font-size: clamp(24px, 2.8vw, 36px);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+  }
+
+  &__list {
+    margin: 0;
+    max-width: 72ch;
+
+    > div {
+      padding: 20px 0;
+      border-bottom: 1px solid $color-line;
+    }
+
+    dt {
+      margin: 0 0 8px;
+      color: $color-title;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    dd {
+      margin: 0;
+      color: $color-muted;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+  }
+
+  @include mobile {
+    padding: 0 0 56px;
+  }
+}
