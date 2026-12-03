@@ -31,6 +31,9 @@ export default defineConfig({
         contacts: fileURLToPath(new URL('./contacts.html', import.meta.url)),
         blog: fileURLToPath(new URL('./blog.html', import.meta.url)),
         blogShkaf: fileURLToPath(new URL('./blog-shkaf.html', import.meta.url)),
+        payment: fileURLToPath(new URL('./payment.html', import.meta.url)),
+        calc: fileURLToPath(new URL('./calc.html', import.meta.url)),
+        staging: fileURLToPath(new URL('./staging.html', import.meta.url)),
       },
       output: {
         /**

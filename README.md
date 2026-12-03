@@ -16,6 +16,9 @@ about.html        страница «Обо мне»
 contacts.html     страница «Контакты»
 blog.html         лента блога
 blog-shkaf.html   статья «Книжный шкаф»
+payment.html      оплата, доставка, гарантия
+calc.html         расчёт стоимости кухни
+staging.html      хоумстейджинг / направление
 sourses/
   css/   main.scss, _variables.scss
   img/
@@ -42,6 +45,9 @@ components/
   about/          страница «Обо мне»: hero, статья с «читать далее»
   contacts/       страница «Контакты»: интро, связаться, карта Яндекса, реквизиты
   blog/           лента (`blog.html`) и статья (`post.html`)
+  payment/        оплата, доставка, гарантия
+  calc/           расчёт стоимости + квиз
+  staging/        страница направления «Хоумстейджинг»
 roadmap.md    план
 tech-debt.md  тех. долг
 ```
