@@ -36,6 +36,18 @@ function spyEntries(header) {
 }
 
 /**
+ * Совпадает ли href пункта меню с текущим файлом.
+ * Статьи блога (`blog-*.html`) держат активным пункт «Блог».
+ * @param {string} file - Имя файла из href.
+ * @param {string} page - Текущая страница.
+ * @returns {boolean} true, если пункт относится к этой странице.
+ */
+function isNavPage(file, page) {
+  if (file === page) return true;
+  return file === 'blog.html' && page.startsWith('blog-');
+}
+
+/**
  * Подсвечивает пункт текущей внутренней страницы (без якоря).
  * @param {HTMLElement} header - Корневой `.header`.
  * @returns {void}
@@ -46,7 +58,7 @@ function markCurrentPage(header) {
     const raw = link.getAttribute('href') || '';
     if (!raw || raw === '#' || raw.includes('#')) return;
     const file = raw.split('/').pop();
-    if (file === page) link.classList.add('is-active');
+    if (isNavPage(file, page)) link.classList.add('is-active');
   });
 }
 
