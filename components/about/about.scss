@@ -98,6 +98,7 @@ $story-line: rgba(#141718, 0.12);
   padding: 56px 0 88px;
   background: $story-bg;
   color: $story-body;
+  scroll-margin-top: $header-height;
 
   &__crumbs {
     display: flex;
