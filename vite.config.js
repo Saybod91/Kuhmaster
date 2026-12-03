@@ -25,8 +25,11 @@ export default defineConfig({
     assetsInlineLimit: 0,
     cssCodeSplit: false,
     rollupOptions: {
+      input: {
+        main: fileURLToPath(new URL('./index.html', import.meta.url)),
+        about: fileURLToPath(new URL('./about.html', import.meta.url)),
+      },
       output: {
-        codeSplitting: false,
         /**
          * Не плющить всё в `img/cover.webp`: три галереи имеют одно имя файла.
          * @param {import('rollup').PreRenderedAsset} asset - Ассет Rollup/Vite.
