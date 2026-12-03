@@ -101,9 +101,29 @@ $process-gap: 56px;
   }
 
   &__text {
+    margin: 0 0 16px;
     color: $color-muted;
     font-size: 13px;
     line-height: 1.55;
+  }
+
+  &__action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    padding: 0 14px;
+    border: 1px solid $color-border;
+    border-radius: 999px;
+    color: $color-title;
+    @include caps(10px, 0.04em);
+    font-weight: 600;
+    transition: border-color $transition, background-color $transition, color $transition;
+
+    &:hover {
+      border-color: $color-title;
+      background: rgba(#fff, 0.04);
+    }
   }
 
   &__cta.btn {
@@ -140,6 +160,10 @@ $process-gap: 56px;
     }
 
     &__cta.btn {
+      width: 100%;
+    }
+
+    &__action {
       width: 100%;
     }
   }

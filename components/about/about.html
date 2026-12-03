@@ -1,108 +1,105 @@
 <article class="about" id="about">
-  <header class="about__hero" data-reveal>
-    <div class="container">
-      <p class="about__kicker">Обо мне</p>
-      <h1 class="about__title">Иван Белкин. Кухмастер.</h1>
-      <p class="about__lead">Проектирую, произвожу и ставлю мебель на заказ в&nbsp;Анапе и Анапском районе — от кухни до гардеробной.</p>
+  <header class="about-hero" data-reveal>
+    <div class="container about-hero__grid">
+      <div class="about-hero__copy">
+        <p class="about-hero__kicker">Обо мне</p>
+        <h1 class="about-hero__title">Иван Белкин — личный контроль каждого проекта</h1>
+        <p class="about-hero__lead">Проектирую, произвожу и ставлю мебель на заказ в&nbsp;Анапе. Не шоурум: каждый объект веду сам — от замера до монтажа.</p>
+        <div class="about-hero__actions">
+          <load src="components/button/button.html" label="Обсудить проект" href="#feedback" variant="light" attrs="data-feedback-open" />
+          <load src="components/button/button.html" label="Написать в Telegram" href="https://t.me/" variant="outline" attrs="target='_blank' rel='noopener'" />
+        </div>
+      </div>
+      <figure class="about-hero__portrait">
+        <img src="/sourses/img/hero-photo.webp" alt="Иван Белкин, основатель мастерской Кухмастер" width="1680" height="1680">
+      </figure>
     </div>
   </header>
 
-  <section class="about__intro" data-reveal>
-    <div class="container about__intro-grid">
-      <figure class="about__portrait">
-        <img src="/sourses/img/hero-photo.webp" alt="Иван Белкин, основатель мастерской Кухмастер" width="1680" height="1680">
-      </figure>
-      <div class="about__bio">
-        <p>Кухмастер — это я и своя бригада. Не шоурум с каталогом: каждый объект считаем, чертим и собираем под конкретную квартиру.</p>
-        <p>Работаю с кухнями, корпусной мебелью, гардеробными и комплектацией. 3D-проект согласовываем до договора, монтаж — своими руками, без «приехавшей бригады подрядчика».</p>
-        <ul class="about__facts">
-          <li>Анапа и район</li>
-          <li>Своё производство</li>
-          <li>Монтаж своей бригадой</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="about__focus" data-reveal>
+  <section class="about-story" data-reveal>
     <div class="container">
-      <h2 class="about__heading">Чем занимаюсь</h2>
-      <p class="about__sub">Кухни, корпусная мебель и комплектация — коротко. Полный список услуг на главной.</p>
-      <div class="about__tiles" data-reveal-stagger>
-        <a class="about__tile" href="index.html#services">
-          <img src="/sourses/img/projects/kitchen-4.webp" alt="Кухня на заказ с островом" width="1200" height="900" loading="lazy">
-          <span class="about__tile-num">01</span>
-          <span class="about__tile-copy">
-            <span class="about__tile-title">Кухни на заказ</span>
-            <span class="about__tile-text">Проект, производство, техника и точный монтаж.</span>
-          </span>
-          <span class="about__tile-arrow" aria-hidden="true">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
-          </span>
-        </a>
-        <a class="about__tile" href="index.html#services">
-          <img src="/sourses/img/works/wardrobe/cover.webp" alt="Гардеробная из шпона ореха" width="1200" height="900" loading="lazy">
-          <span class="about__tile-num">02</span>
-          <span class="about__tile-copy">
-            <span class="about__tile-title">Корпусная мебель</span>
-            <span class="about__tile-text">Гардеробные, спальни, детские, прихожие и рабочие зоны.</span>
-          </span>
-          <span class="about__tile-arrow" aria-hidden="true">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
-          </span>
-        </a>
-        <a class="about__tile" href="index.html#services">
-          <img src="/sourses/img/works/wardrobe/viz.webp" alt="Гардеробная с наполнением" width="1200" height="900" loading="lazy">
-          <span class="about__tile-num">03</span>
-          <span class="about__tile-copy">
-            <span class="about__tile-title">Комплектация объектов</span>
-            <span class="about__tile-text">От проекта до готового интерьера: свет, мебель, текстиль.</span>
-          </span>
-          <span class="about__tile-arrow" aria-hidden="true">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
-          </span>
-        </a>
-      </div>
-    </div>
-  </section>
+      <nav class="about-story__crumbs" aria-label="Навигация">
+        <a href="index.html">Главная</a>
+        <span class="about-story__crumbs-sep" aria-hidden="true">→</span>
+        <span aria-current="page">Обо мне</span>
+      </nav>
 
-  <section class="about__principles" data-reveal>
-    <div class="container">
-      <h2 class="about__heading">Как устроена работа</h2>
-      <ol class="about__list">
-        <li>
-          <span class="about__list-num">01</span>
-          <h3>Сначала задача, потом чертёж</h3>
-          <p>Смотрим, как живёте: готовка, хранение, дети, техника. Форму и фасады не выбираем «из красивой картинки».</p>
-        </li>
-        <li>
-          <span class="about__list-num">02</span>
-          <h3>3D до договора</h3>
-          <p>Согласовываем проект и материалы, пока всё не зафиксировано. На объекте не импровизируем за ваш счёт.</p>
-        </li>
-        <li>
-          <span class="about__list-num">03</span>
-          <h3>Замер и образцы дома</h3>
-          <p>Технолог выезжает с образцами. Размеры снимаем сами — не по плану БТИ.</p>
-        </li>
-        <li>
-          <span class="about__list-num">04</span>
-          <h3>Производство и свой монтаж</h3>
-          <p>Собственная бригада, проверка каждого узла. После установки не пропадаем.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
+      <header class="about-story__head">
+        <h2 class="about-story__title">Мой путь в мебельной индустрии</h2>
+        <p class="about-story__deck">От первого монтажа до своей бригады в Анапе. Коротко — как пришёл к формату «один человек отвечает за весь объект».</p>
+      </header>
 
-  <section class="about__place" data-reveal>
-    <div class="container about__place-row">
-      <div>
-        <h2 class="about__heading">Где работаю</h2>
-        <p class="about__place-text">Анапа и Анапский район: город, Супсех, Варваровка, жилые комплексы вроде «Анаполис» и «Консул». Выезд на замер — по договорённости.</p>
-      </div>
-      <div class="about__cta">
-        <load src="components/button/button.html" label="Обсудить проект" href="#feedback" variant="light" attrs="data-feedback-open" />
-        <load src="components/button/button.html" label="Написать в Telegram" href="https://t.me/" variant="outline" attrs="target='_blank' rel='noopener'" />
+      <article class="about-story__chapter about-story__chapter--lead">
+        <p class="about-story__meta">
+          <time datetime="2009">2009</time>
+          <span>Челябинская область</span>
+        </p>
+        <div class="about-story__body">
+          <h3 class="about-story__heading">Начал с объекта, не с каталога</h3>
+          <p>Первые годы — монтаж. Размер, стык, фасад, который нельзя «чуть подогнать на месте». С тех пор проект считаю лично: если узел не сходится на чертеже, на кухне он не склеится красивой фразой.</p>
+          <p>Кухмастер вырос из этой привычки. Нет шоурума с линейкой «под ключ из витрины». Есть задача квартиры, чертёж, своё производство и бригада, которая ставит то, что сама собирала.</p>
+        </div>
+      </article>
+
+      <input type="checkbox" id="about-story-more" class="about-story__toggle" hidden>
+
+      <div class="about-story__fold">
+        <article class="about-story__chapter">
+          <p class="about-story__meta"><span>Монтаж</span></p>
+          <div class="about-story__body">
+            <h3 class="about-story__heading">Первый опыт монтажа</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae nisl nec sapien tincidunt auctor. Pellentesque habitant morbi tristique senectus et netus.</p>
+          </div>
+        </article>
+        <article class="about-story__chapter">
+          <p class="about-story__meta"><span>Фабрика</span></p>
+          <div class="about-story__body">
+            <h3 class="about-story__heading">Обучение на фабрике</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.</p>
+          </div>
+        </article>
+        <article class="about-story__chapter">
+          <p class="about-story__meta"><span>Клиенты</span></p>
+          <div class="about-story__body">
+            <h3 class="about-story__heading">Первые отношения с клиентом</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque fermentum, nisl sit amet aliquam tincidunt, nisi nisl aliquet lectus.</p>
+          </div>
+        </article>
+        <article class="about-story__chapter">
+          <p class="about-story__meta"><span>Производство</span></p>
+          <div class="about-story__body">
+            <h3 class="about-story__heading">Исполнительный директор производства</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae.</p>
+          </div>
+        </article>
+        <article class="about-story__chapter">
+          <p class="about-story__meta"><span>Анапа</span></p>
+          <div class="about-story__body">
+            <h3 class="about-story__heading">Резидент Анапы</h3>
+            <p>Работаю в Анапе и районе: город, Супсех, Варваровка, жилые комплексы вроде «Анаполис» и «Консул». Выезд на замер — по договорённости, в том числе в выходные.</p>
+          </div>
+        </article>
+        <article class="about-story__chapter">
+          <p class="about-story__meta"><span>Сборка</span></p>
+          <div class="about-story__body">
+            <h3 class="about-story__heading">Стандарт качества сборки</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris vitae erat at nisl rhoncus feugiat. Nulla facilisi. Integer nec odio nec sapien tincidunt auctor.</p>
+          </div>
+        </article>
+        <article class="about-story__chapter">
+          <p class="about-story__meta"><span>Дальше</span></p>
+          <div class="about-story__body">
+            <h3 class="about-story__heading">А что дальше?</h3>
+            <p>Следующий объект — ваш. Сначала смотрим, как живёте, потом чертим. 3D до договора, замер своими руками, монтаж своей бригадой.</p>
+          </div>
+        </article>
+
+        <div class="about-story__curtain">
+          <label for="about-story-more" class="about-story__plaque">
+            <span class="about-story__plaque-open">Читать далее</span>
+            <span class="about-story__plaque-close">Свернуть</span>
+          </label>
+        </div>
       </div>
     </div>
   </section>
