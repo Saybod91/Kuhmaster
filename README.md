@@ -12,6 +12,7 @@
 ## Структура
 ```
 index.html
+about.html        страница «Обо мне»
 sourses/
   css/   main.scss, _variables.scss
   img/
@@ -35,6 +36,7 @@ components/
   process/        порядок работ (8 шагов)
   reviews/        виджет отзывов Яндекс Карт
   works/          избранные работы: фильтры + галерея (`works.js`)
+  about/          страница «Обо мне»
 roadmap.md    план
 tech-debt.md  тех. долг
 ```

@@ -1,21 +1,48 @@
 const COMPACT_AFTER = 8;
 
 /**
- * Собирает пункты меню с живыми якорями.
+ * Имя текущего HTML-файла (`index.html`, `about.html`).
+ * @returns {string} Последний сегмент пути или `index.html` на `/`.
+ */
+function currentPage() {
+  const name = window.location.pathname.split('/').filter(Boolean).pop() || '';
+  return name.endsWith('.html') ? name : 'index.html';
+}
+
+/**
+ * Собирает пункты меню, чьи якоря есть на этой странице.
+ * Понимает и `#services`, и `index.html#services`.
  * @param {HTMLElement} header - Корневой `.header`.
  * @returns {{link: HTMLAnchorElement, section: HTMLElement}[]} Пары ссылка/секция.
  */
 function spyEntries(header) {
-  return [...header.querySelectorAll('.header__nav a[href^="#"]')]
+  return [...header.querySelectorAll('.header__nav a[href*="#"]')]
     .map((link) => {
-      const href = link.getAttribute('href');
-      if (!href || href === '#') return null;
-      const section = document.getElementById(href.slice(1));
+      const href = link.getAttribute('href') || '';
+      const hashAt = href.indexOf('#');
+      const id = hashAt === -1 ? '' : href.slice(hashAt + 1);
+      if (!id) return null;
+      const section = document.getElementById(id);
       return section instanceof HTMLElement && link instanceof HTMLAnchorElement
         ? { link, section }
         : null;
     })
     .filter(Boolean);
+}
+
+/**
+ * Подсвечивает пункт текущей внутренней страницы (без якоря).
+ * @param {HTMLElement} header - Корневой `.header`.
+ * @returns {void}
+ */
+function markCurrentPage(header) {
+  const page = currentPage();
+  header.querySelectorAll('.header__nav a[href]').forEach((link) => {
+    const raw = link.getAttribute('href') || '';
+    if (!raw || raw === '#' || raw.includes('#')) return;
+    const file = raw.split('/').pop();
+    if (file === page) link.classList.add('is-active');
+  });
 }
 
 /**
@@ -27,7 +54,7 @@ function updateSpy(entries) {
   if (!entries.length) return;
   const line = window.innerHeight * 0.32;
   const ordered = [...entries].sort((a, b) => a.section.offsetTop - b.section.offsetTop);
-  let current = ordered[0];
+  let current = null;
   ordered.forEach((item) => {
     if (item.section.getBoundingClientRect().top <= line) current = item;
   });
@@ -114,6 +141,7 @@ export function initHeader(scope = document) {
   const toggle = header.querySelector('.header__toggle');
   const burger = header.querySelector('.header__burger');
   const entries = spyEntries(header);
+  markCurrentPage(header);
 
   let ticking = false;
   /**
