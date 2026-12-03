@@ -2,8 +2,7 @@ node_modules/
 dist/
 demo/
 *.zip
-!kuhmaster-demo.zip
-!downloads/
-!downloads/**
+downloads/
+kuhmaster.html
 .DS_Store
 Thumbs.db

@@ -1,0 +1,140 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.cookie-banner {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  z-index: 80;
+  max-width: 920px;
+  margin: 0 auto;
+  border: 1px solid $media-border;
+  border-radius: $radius-media;
+  background: rgba($color-card, 0.96);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(16px);
+  color: $color-text;
+
+  &__inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 28px;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 20px 22px 18px;
+  }
+
+  &__copy {
+    flex: 1 1 320px;
+    min-width: 0;
+  }
+
+  &__title {
+    margin: 0 0 8px;
+    color: $color-title;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  &__text {
+    margin: 0;
+    max-width: 58ch;
+    color: $color-muted;
+    font-size: 13px;
+    line-height: 1.5;
+
+    a {
+      color: $color-title;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+
+      &:hover {
+        color: $color-cream;
+      }
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  &__btn {
+    height: 40px;
+    padding: 0 16px;
+    border-radius: 999px;
+    @include caps(10px, 0.04em);
+    transition: background-color $transition, color $transition, border-color $transition;
+
+    &--ghost {
+      border: 1px solid $color-border;
+      color: $color-title;
+
+      &:hover {
+        border-color: $color-title;
+      }
+    }
+
+    &--fill {
+      background: $color-cream;
+      color: $color-dark;
+
+      &:hover {
+        background: $color-title;
+      }
+    }
+  }
+
+  @include mobile {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+
+    &__inner {
+      padding: 16px;
+    }
+
+    &__actions {
+      width: 100%;
+    }
+
+    &__btn {
+      flex: 1 1 calc(50% - 4px);
+    }
+  }
+}
+
+.cookie-embed {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: $color-surface;
+  color: $color-muted;
+  text-align: center;
+
+  p {
+    max-width: 36ch;
+    margin: 0 0 16px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  button {
+    height: 40px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: $color-cream;
+    color: $color-dark;
+    @include caps(10px, 0.04em);
+  }
+
+  &[hidden] {
+    display: none !important;
+  }
+}

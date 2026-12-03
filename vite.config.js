@@ -34,6 +34,8 @@ export default defineConfig({
         payment: fileURLToPath(new URL('./payment.html', import.meta.url)),
         calc: fileURLToPath(new URL('./calc.html', import.meta.url)),
         staging: fileURLToPath(new URL('./staging.html', import.meta.url)),
+        privacy: fileURLToPath(new URL('./privacy.html', import.meta.url)),
+        sitemap: fileURLToPath(new URL('./sitemap.html', import.meta.url)),
       },
       output: {
         /**

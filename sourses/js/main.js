@@ -1,3 +1,5 @@
+import { initCookies } from '../../components/cookies/cookies.js';
+import { initScrollTop } from '../../components/scroll-top/scroll-top.js';
 import { initProjects } from '../../components/projects/projects.js';
 import { initQuiz } from '../../components/quiz/quiz.js';
 import { initFeedback } from '../../components/feedback/feedback.js';
@@ -7,6 +9,8 @@ import { initHeader } from '../../components/header/header.js';
 import { initAboutStory } from '../../components/about/about.js';
 import { initMotion } from './motion.js';
 
+initCookies();
+initScrollTop();
 initWorks();
 initProjects();
 initQuiz();

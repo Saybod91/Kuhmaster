@@ -19,6 +19,8 @@ blog-shkaf.html   статья «Книжный шкаф»
 payment.html      оплата, доставка, гарантия
 calc.html         расчёт стоимости кухни
 staging.html      хоумстейджинг / направление
+privacy.html      политика конфиденциальности (152-ФЗ, cookie)
+sitemap.html      карта сайта
 sourses/
   css/   main.scss, _variables.scss
   img/
@@ -48,6 +50,9 @@ components/
   payment/        оплата, доставка, гарантия
   calc/           расчёт стоимости + квиз
   staging/        страница направления «Хоумстейджинг»
+  privacy/        политика конфиденциальности
+  sitemap/        карта сайта
+  cookies/        баннер cookie + заглушки Яндекс-виджетов
 roadmap.md    план
 tech-debt.md  тех. долг
 ```

@@ -50,14 +50,14 @@ function unlockPageScroll() {
 }
 
 /**
- * Глотает wheel/touch вне textarea, чтобы не скроллились ни модалка, ни страница.
+ * Блокирует прокрутку фона. Внутри диалога скролл оставляем — на мобилке форма длиннее экрана.
  * @param {HTMLDialogElement} dialog - Открытый диалог.
  * @param {Event} event - wheel или touchmove.
  * @returns {void}
  */
 function stopBackgroundScroll(dialog, event) {
   if (!dialog.open) return;
-  if (event.target instanceof Element && event.target.closest('textarea')) return;
+  if (event.target instanceof Node && dialog.contains(event.target)) return;
   event.preventDefault();
 }
 

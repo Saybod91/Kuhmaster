@@ -69,21 +69,31 @@ function collectImageRefs(html) {
 function packDemo() {
   cpSync(imgRoot, join(dist, 'sourses/img'), { recursive: true });
 
-  const htmlPath = join(dist, 'index.html');
-  let html = readFileSync(htmlPath, 'utf8');
-  html = html.replace(/(?<!\.)\/sourses\/img/g, './sourses/img');
-  html = html.replaceAll('../sourses/img', './sourses/img');
-
   const byName = indexImages(imgRoot);
-  html = html.replace(/(\.\/img\/)([^"'%)\]\s]+)/g, (full, prefix, file) => {
-    const matches = byName.get(file) || [];
-    if (matches.length === 1) return `./sourses/img/${matches[0]}`;
-    return full;
-  });
 
-  html = html.replaceAll('../sourses/img', './sourses/img');
-  writeFileSync(htmlPath, html);
+  /**
+   * Чинит пути картинок в одном HTML под `file://`.
+   * @param {string} html - Сборка Vite.
+   * @returns {string} HTML с `./sourses/img/...`.
+   */
+  function rewriteHtml(html) {
+    let out = html.replace(/(?<!\.)\/sourses\/img/g, './sourses/img');
+    out = out.replaceAll('../sourses/img', './sourses/img');
+    out = out.replace(/(\.\/img\/)([^"'%)\]\s]+)/g, (full, _prefix, file) => {
+      const matches = byName.get(file) || [];
+      if (matches.length === 1) return `./sourses/img/${matches[0]}`;
+      return full;
+    });
+    return out.replaceAll('../sourses/img', './sourses/img');
+  }
 
+  const htmlFiles = readdirSync(dist).filter((name) => name.endsWith('.html'));
+  for (const name of htmlFiles) {
+    const htmlPath = join(dist, name);
+    writeFileSync(htmlPath, rewriteHtml(readFileSync(htmlPath, 'utf8')));
+  }
+
+  const html = readFileSync(join(dist, 'index.html'), 'utf8');
   const missing = collectImageRefs(html).filter((ref) => {
     if (!ref.startsWith('./') && !ref.startsWith('sourses/') && !ref.startsWith('img/')) {
       return false;
@@ -104,91 +114,32 @@ function packDemo() {
   rmSync(demo, { recursive: true, force: true });
   cpSync(dist, demo, { recursive: true });
 
-  writeShareFiles(html, join(dist, 'sourses/img'));
+  writeShareZip();
 }
 
 /**
- * MIME для data-URL по расширению файла.
- * @param {string} file - Имя файла.
- * @returns {string} MIME-тип.
- */
-function mimeFor(file) {
-  if (file.endsWith('.svg')) return 'image/svg+xml';
-  if (file.endsWith('.png')) return 'image/png';
-  if (file.endsWith('.jpg') || file.endsWith('.jpeg')) return 'image/jpeg';
-  return 'image/webp';
-}
-
-/**
- * Вшивает картинки в HTML data-URL, чтобы один файл открывался без папки `sourses`.
- * @param {string} html - Сборка с путями `./sourses/img/...`.
- * @param {string} imgDir - Корень `sourses/img` рядом со сборкой.
- * @returns {string} HTML со встроенными фото.
- */
-function inlineImages(html, imgDir) {
-  /** @type {Record<string, string>} */
-  const aliases = {};
-  for (const match of html.matchAll(/([A-Za-z_$][\w$]*)=`(\.\/sourses\/img\/[^`]+)`/g)) {
-    aliases[match[1]] = match[2];
-  }
-  let out = html.replace(/\$\{([A-Za-z_$][\w$]*)\}\/([A-Za-z0-9._-]+\.(?:webp|svg|png|jpe?g))/g, (full, key, file) => (
-    aliases[key] ? `${aliases[key]}/${file}` : full
-  ));
-
-  /** @type {Map<string, string>} */
-  const cache = new Map();
-  const refs = [...new Set(out.match(/\.\/sourses\/img\/[A-Za-z0-9_./-]+\.(?:webp|svg|png|jpe?g)/g) || [])];
-  for (const ref of refs) {
-    const abs = join(imgDir, ref.replace('./sourses/img/', ''));
-    if (!existsSync(abs)) throw new Error(`Демо inline: нет ${ref}`);
-    const b64 = readFileSync(abs).toString('base64');
-    cache.set(ref, `data:${mimeFor(ref)};base64,${b64}`);
-  }
-
-  for (const ref of [...cache.keys()].sort((a, b) => b.length - a.length)) {
-    out = out.replaceAll(ref, cache.get(ref) || ref);
-  }
-  return out;
-}
-
-/**
- * Кладёт файлы, которые можно скинуть: один HTML и zip с папкой.
- * Пишет в `downloads/`, корень репо и `/opt/cursor/artifacts`.
- * @param {string} packedHtml - HTML после pack (относительные пути).
- * @param {string} imgDir - `dist/sourses/img`.
+ * Собирает zip со всеми страницами `demo/`: распаковать и открыть `index.html`.
+ * Не пишет 12 МБ single-file HTML.
  * @returns {void}
  */
-function writeShareFiles(packedHtml, imgDir) {
-  const downloads = join(root, 'downloads');
-  mkdirSync(downloads, { recursive: true });
-
-  const inlined = inlineImages(packedHtml, imgDir);
-  const htmlName = 'kuhmaster.html';
-  writeFileSync(join(root, htmlName), inlined);
-  writeFileSync(join(downloads, htmlName), inlined);
-  writeFileSync(join(downloads, 'index.html'), inlined);
-
+function writeShareZip() {
   const staging = join('/tmp', 'kuhmaster-demo');
   rmSync(staging, { recursive: true, force: true });
   mkdirSync(staging, { recursive: true });
-  writeFileSync(join(staging, 'index.html'), packedHtml);
-  cpSync(join(root, 'demo/sourses'), join(staging, 'sourses'), { recursive: true });
+  cpSync(join(root, 'demo'), staging, { recursive: true });
   writeFileSync(
     join(staging, 'КАК_ОТКРЫТЬ.txt'),
-    'Распаковать целиком. Открыть index.html в Chrome/Edge. Папка sourses должна лежать рядом с index.html.\n',
+    'Распаковать целиком. Открыть index.html в Chrome или Edge. Папка sourses должна лежать рядом с HTML.\n',
   );
 
   const zipPath = join(root, 'kuhmaster-demo.zip');
   rmSync(zipPath, { force: true });
-  const zip = spawnSync('zip', ['-r', zipPath, 'kuhmaster-demo'], { cwd: '/tmp', stdio: 'inherit' });
+  const zip = spawnSync('zip', ['-r', '-q', zipPath, 'kuhmaster-demo'], { cwd: '/tmp', stdio: 'inherit' });
   if (zip.status !== 0) throw new Error('zip failed');
-  cpSync(zipPath, join(downloads, 'kuhmaster-demo.zip'));
 
   const artifacts = '/opt/cursor/artifacts';
   if (existsSync(artifacts)) {
-    writeFileSync(join(artifacts, htmlName), inlined);
     cpSync(zipPath, join(artifacts, 'kuhmaster-demo.zip'));
-    cpSync(zipPath, join(artifacts, 'kuhmaster.zip'));
   }
 }
 

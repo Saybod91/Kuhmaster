@@ -196,6 +196,12 @@
       margin-top: 3px;
       accent-color: $color-accent;
     }
+
+    a {
+      color: $color-title;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
   }
 
   &__footer {
@@ -214,6 +220,12 @@
 
   &__legal {
     margin-top: 16px;
+
+    a {
+      color: $color-title;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
   }
 
   &__back {

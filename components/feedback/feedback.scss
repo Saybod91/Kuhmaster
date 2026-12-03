@@ -9,17 +9,33 @@ html:has(.feedback[open]) body {
 
 .feedback {
   width: min(520px, calc(100vw - 40px));
+  max-width: none;
   max-height: calc(100dvh - 40px);
   margin: auto;
   padding: 28px 32px 24px;
-  overflow: hidden;
-  overscroll-behavior: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   color: $color-text;
   font-family: $font-main;
   background: $color-card;
   border: 1px solid $color-card-border;
   border-radius: 16px;
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+
+  &[open] {
+    @include mobile {
+      position: fixed;
+      top: auto;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      width: 100vw;
+      margin: 0;
+      transform: none;
+    }
+  }
 
   &::backdrop {
     background: rgba(10, 12, 12, 0.78);
@@ -257,43 +273,63 @@ html:has(.feedback[open]) body {
   }
 
   @include mobile {
-    width: min(520px, calc(100vw - 24px));
-    max-height: calc(100dvh - 24px);
-    padding: 22px 18px 18px;
+    width: 100vw;
+    max-width: 100vw;
+    max-height: 100svh;
+    margin: auto 0 0;
+    padding: 20px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+    border-radius: 16px 16px 0 0;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+
+    &__close {
+      top: 8px;
+      right: 8px;
+      width: 44px;
+      height: 44px;
+    }
+
+    &__title {
+      font-size: 24px;
+      padding-right: 36px;
+    }
+
+    &__field input,
+    &__field select,
+    &__field textarea {
+      font-size: 16px;
+    }
 
     &__field input,
     &__field select {
-      height: 42px;
+      height: 48px;
     }
 
     &__field textarea {
-      height: 64px;
-      min-height: 64px;
-      max-height: 64px;
+      height: 88px;
+      min-height: 88px;
+      max-height: 120px;
+    }
+
+    &__submit.btn {
+      height: 48px;
+    }
+
+    &__msg {
+      height: 44px;
     }
 
     &__person {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 0 16px;
-      align-items: start;
-
-      p {
-        grid-column: 1;
-        grid-row: 1 / span 2;
-        align-self: center;
-      }
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
-  }
 
-  @include small {
-    width: 100vw;
-    max-height: 100dvh;
-    margin: 0;
-    border-radius: 0;
-
-    &__msgs {
-      grid-template-columns: 1fr;
+    &__done-close {
+      width: 100%;
+      min-width: 0;
+      height: 48px;
     }
   }
 }
