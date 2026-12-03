@@ -11,17 +11,22 @@ function currentPage() {
 
 /**
  * Собирает пункты меню, чьи якоря есть на этой странице.
- * Понимает и `#services`, и `index.html#services`.
+ * Понимает `#services` и `index.html#services`. Ссылку на якорь
+ * другого файла (`index.html#quiz` с `contacts.html`) не берёт —
+ * иначе «Расчёт» подсвечивается вместе с «Контакты».
  * @param {HTMLElement} header - Корневой `.header`.
  * @returns {{link: HTMLAnchorElement, section: HTMLElement}[]} Пары ссылка/секция.
  */
 function spyEntries(header) {
+  const page = currentPage();
   return [...header.querySelectorAll('.header__nav a[href*="#"]')]
     .map((link) => {
       const href = link.getAttribute('href') || '';
       const hashAt = href.indexOf('#');
       const id = hashAt === -1 ? '' : href.slice(hashAt + 1);
       if (!id) return null;
+      const file = href.slice(0, hashAt).split('/').filter(Boolean).pop() || '';
+      if (file && file !== page) return null;
       const section = document.getElementById(id);
       return section instanceof HTMLElement && link instanceof HTMLAnchorElement
         ? { link, section }
