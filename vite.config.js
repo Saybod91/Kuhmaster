@@ -29,6 +29,8 @@ export default defineConfig({
         main: fileURLToPath(new URL('./index.html', import.meta.url)),
         about: fileURLToPath(new URL('./about.html', import.meta.url)),
         contacts: fileURLToPath(new URL('./contacts.html', import.meta.url)),
+        blog: fileURLToPath(new URL('./blog.html', import.meta.url)),
+        blogShkaf: fileURLToPath(new URL('./blog-shkaf.html', import.meta.url)),
       },
       output: {
         /**

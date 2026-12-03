@@ -14,6 +14,8 @@
 index.html
 about.html        страница «Обо мне»
 contacts.html     страница «Контакты»
+blog.html         лента блога
+blog-shkaf.html   статья «Книжный шкаф»
 sourses/
   css/   main.scss, _variables.scss
   img/
@@ -39,6 +41,7 @@ components/
   works/          избранные работы: фильтры + галерея (`works.js`)
   about/          страница «Обо мне»: hero, статья с «читать далее»
   contacts/       страница «Контакты»: интро, связаться, карта Яндекса, реквизиты
+  blog/           лента (`blog.html`) и статья (`post.html`)
 roadmap.md    план
 tech-debt.md  тех. долг
 ```
