@@ -98,6 +98,7 @@ $story-line: rgba(#141718, 0.12);
   padding: 56px 0 88px;
   background: $story-bg;
   color: $story-body;
+  scroll-margin-top: $header-height;
 
   &__crumbs {
     display: flex;
@@ -141,14 +142,6 @@ $story-line: rgba(#141718, 0.12);
     font-weight: 400;
     line-height: 1.1;
     letter-spacing: -0.03em;
-  }
-
-  &__deck {
-    margin: 0;
-    max-width: 42ch;
-    color: $story-mute;
-    font-size: 16px;
-    line-height: 1.6;
   }
 
   &__chapter {
