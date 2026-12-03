@@ -129,10 +129,6 @@ $story-line: rgba(#141718, 0.12);
   }
 
   &__head {
-    display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-    gap: 24px 48px;
-    align-items: end;
     margin-bottom: 48px;
     padding-bottom: 28px;
     border-bottom: 1px solid $story-line;
@@ -140,20 +136,12 @@ $story-line: rgba(#141718, 0.12);
 
   &__title {
     margin: 0;
-    max-width: 14ch;
+    max-width: 18ch;
     color: $story-ink;
     font-size: clamp(32px, 4vw, 52px);
     font-weight: 400;
     line-height: 1.1;
     letter-spacing: -0.03em;
-  }
-
-  &__deck {
-    margin: 0;
-    max-width: 42ch;
-    color: $story-mute;
-    font-size: 16px;
-    line-height: 1.6;
   }
 
   &__chapter {
@@ -226,14 +214,24 @@ $story-line: rgba(#141718, 0.12);
     max-width: 62ch;
   }
 
-  &__body p {
+  &__body p,
+  &__body ul {
     margin: 0 0 14px;
     font-size: 16px;
     line-height: 1.7;
+  }
 
-    &:last-child {
-      margin-bottom: 0;
-    }
+  &__body p:last-child,
+  &__body ul:last-child {
+    margin-bottom: 0;
+  }
+
+  &__body ul {
+    padding-left: 1.2em;
+  }
+
+  &__body li + li {
+    margin-top: 6px;
   }
 
   &__fold {
@@ -282,7 +280,7 @@ $story-line: rgba(#141718, 0.12);
   }
 
   &__toggle:checked ~ &__fold {
-    max-height: 6400px;
+    max-height: 24000px;
   }
 
   &__toggle:checked ~ &__fold &__curtain {
@@ -302,8 +300,7 @@ $story-line: rgba(#141718, 0.12);
 
   @include tablet {
     &__head {
-      grid-template-columns: 1fr;
-      gap: 16px;
+      margin-bottom: 28px;
     }
   }
 
