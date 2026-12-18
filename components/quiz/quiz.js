@@ -27,9 +27,22 @@ const STEP_META = {
 /** Плейсхолдер третьего поля на шаге контактов в зависимости от канала. */
 const HANDLE_PLACEHOLDER = {
   telegram: 'Ник пользователя в Telegram',
+  max: 'Ник пользователя в MAX',
+  vk: 'Ник или ссылка VK',
   email: 'Электронная почта',
-  phone: 'Ник пользователя в Telegram или электронная почта',
 };
+
+/** Каналы, куда расчёт уходит по уже введённому телефону — отдельный ник не нужен. */
+const CHANNELS_WITHOUT_HANDLE = new Set(['phone', 'whatsapp']);
+
+/**
+ * Нужно ли третье поле (ник или почта) для выбранного канала.
+ * @param {string} [channel] - Значение radio `channel`.
+ * @returns {boolean} true, если требуется ник или адрес электронной почты.
+ */
+function channelNeedsHandle(channel) {
+  return Boolean(channel) && !CHANNELS_WITHOUT_HANDLE.has(channel);
+}
 
 /**
  * Возвращает активный fieldset шага.
@@ -52,6 +65,7 @@ function hasChoice(fieldset) {
 
 /**
  * Обновляет плейсхолдер и тип поля «ник / почта» под выбранный канал связи.
+ * Для телефона и WhatsApp поле скрывается: достаточно номера с шага контактов.
  * @param {HTMLFormElement} form - Форма квиза.
  * @returns {void}
  */
@@ -61,8 +75,9 @@ function syncHandleField(form) {
   const input = wrap?.querySelector('input');
   if (!wrap || !input) return;
 
-  wrap.hidden = channel === 'phone';
-  input.required = channel !== 'phone';
+  const needsHandle = channelNeedsHandle(channel);
+  wrap.hidden = !needsHandle;
+  input.required = needsHandle;
   input.type = channel === 'email' ? 'email' : 'text';
   input.placeholder = HANDLE_PLACEHOLDER[channel] ?? HANDLE_PLACEHOLDER.telegram;
   input.autocomplete = channel === 'email' ? 'email' : 'nickname';
@@ -81,7 +96,7 @@ function validateContacts(form) {
   const handle = form.querySelector('input[name="handle"]')?.value.trim();
 
   if (!name || !phone || !agree) return false;
-  if (channel !== 'phone' && !handle) return false;
+  if (channelNeedsHandle(channel) && !handle) return false;
   return true;
 }
 

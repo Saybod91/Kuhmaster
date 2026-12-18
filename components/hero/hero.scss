@@ -52,20 +52,40 @@
     line-height: 1.6;
   }
 
-  &__note {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+  &__cycle {
     margin-bottom: 44px;
+  }
+
+  &__cycle-label {
+    margin-bottom: 12px;
     color: $color-text;
     font-size: 11px;
+  }
 
-    &::before {
-      content: '';
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: $color-white;
+  &__cycle-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: $color-text;
+      font-size: 11px;
+      line-height: 1.3;
+
+      &::before {
+        content: '';
+        width: 6px;
+        height: 6px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background: $color-white;
+      }
     }
   }
 
@@ -198,7 +218,7 @@
       margin-bottom: 24px;
     }
 
-    &__note {
+    &__cycle {
       margin-bottom: 32px;
     }
 

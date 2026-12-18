@@ -17,7 +17,7 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 56px;
-    align-items: start;
+    align-items: stretch;
   }
 
   &__title {
@@ -37,8 +37,7 @@
     display: block;
     margin-bottom: 12px;
 
-    input,
-    select {
+    input {
       width: 100%;
       height: 48px;
       padding: 0 16px;
@@ -53,27 +52,13 @@
     input::placeholder {
       color: $color-muted;
     }
-
-    select {
-      color: $color-muted;
-      appearance: none;
-      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238c8f8d' stroke-width='1.4'><path d='M1 1l5 5 5-5'/></svg>");
-      background-repeat: no-repeat;
-      background-position: right 16px center;
-    }
-  }
-
-  &__topics {
-    margin: 8px 0 22px;
-    color: $color-muted;
-    font-size: 11px;
   }
 
   &__agree {
     display: flex;
     gap: 10px;
     align-items: flex-start;
-    margin-bottom: 28px;
+    margin: 10px 0 28px;
     color: $color-muted;
     font-size: 11px;
     line-height: 1.45;
@@ -99,34 +84,31 @@
     @include caps(11px, 0.02em);
   }
 
-  &__tg {
-    margin-top: 18px;
-    color: $color-muted;
-    font-size: 12px;
-
-    a {
-      color: $color-title;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
+  .channels {
+    margin-top: 22px;
   }
 
   &__aside {
-    padding: 8px 0 0 56px;
+    display: flex;
+    flex-direction: column;
+    padding: 0 0 0 56px;
     border-left: 1px solid $color-line;
   }
 
   &__banner {
     position: relative;
     display: block;
+    flex: 1 1 auto;
+    min-height: 320px;
     overflow: hidden;
-    margin-bottom: 36px;
+    margin-bottom: 28px;
     border: 1px solid $color-line;
-    padding: 28px;
 
     img {
+      position: absolute;
+      inset: 0;
       width: 100%;
-      height: 160px;
+      height: 100%;
       object-fit: cover;
       filter: grayscale(0.35) brightness(0.55);
     }
@@ -152,29 +134,11 @@
     }
   }
 
-  &__phone {
-    margin-bottom: 8px;
-    color: $color-title;
-    font-size: 22px;
-    font-weight: 700;
-  }
-
-  &__messengers,
-  &__email {
-    color: $color-text;
-    font-size: 13px;
-  }
-
-  &__email {
-    margin-top: 4px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid $color-line;
-  }
-
   &__meta {
     display: grid;
     gap: 14px;
-    margin: 20px 0;
+    margin: 0 0 16px;
+    padding-top: 4px;
     color: $color-muted;
     @include caps(10px, 0.04em);
     font-weight: 500;

@@ -12,17 +12,6 @@
         <span class="visually-hidden">Ваш телефон</span>
         <input type="tel" name="phone" placeholder="Ваш телефон" autocomplete="tel" required>
       </label>
-      <label class="contact__field">
-        <span class="visually-hidden">Что вас интересует?</span>
-        <select name="topic" required>
-          <option value="" selected disabled>Что вас интересует?</option>
-          <option value="kitchen">Кухня на заказ</option>
-          <option value="3d">3D-проект</option>
-          <option value="estimate">Расчёт стоимости</option>
-          <option value="consult">Консультация</option>
-        </select>
-      </label>
-      <p class="contact__topics">Другие темы: 3D-проект · Расчёт стоимости · Консультация</p>
 
       <label class="contact__agree">
         <input type="checkbox" name="agree" required>
@@ -31,7 +20,7 @@
 
       <load src="components/button/button-action.html" label="Отправить заявку" variant="light" class="contact__submit" type="submit" />
 
-      <p class="contact__tg">Или Telegram-канал <a href="https://t.me/KuhMaser_anapa" target="_blank" rel="noopener">@KuhMaser_anapa</a></p>
+      <load src="components/channels/channels.html" />
     </form>
 
     <aside class="contact__aside">
@@ -43,13 +32,9 @@
         </span>
       </a>
 
-      <p class="contact__phone"><a href="tel:+79000068090">+7 900 006-80-90</a></p>
-      <p class="contact__messengers">WhatsApp · <a href="https://t.me/KuhMaser_anapa" target="_blank" rel="noopener">Telegram</a> · <a href="https://vk.ru/kuh_anapa" target="_blank" rel="noopener">VK</a> · <a href="https://max.ru/id742200089131_biz" target="_blank" rel="noopener">MAX</a></p>
-      <p class="contact__email"><a href="mailto:utpm@mail.ru">utpm@mail.ru</a></p>
-
       <dl class="contact__meta">
         <div>
-          <dt>Адрес / город</dt>
+          <dt>Адрес</dt>
           <dd>Анапа, Белорусский проезд, 8Е, оф. 3, 2 этаж</dd>
         </div>
         <div>
