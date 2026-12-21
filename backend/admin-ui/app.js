@@ -38,6 +38,7 @@ const removeButton = document.querySelector('#remove');
 const restoreButton = document.querySelector('#restore');
 const trashButton = document.querySelector('#show-deleted');
 const coverPreview = document.querySelector('#cover-preview');
+const removeCoverButton = document.querySelector('#remove-cover');
 
 /** @type {string} Slug открытого проекта. Пустая строка — создание. */
 let editing = '';
@@ -177,18 +178,85 @@ function addPhoto(photo) {
   row.className = 'photo';
   row.dataset.src = photo.src;
   row.innerHTML = `
-    <img alt="">
+    <div class="photo-head">
+      <img alt="">
+      <button type="button" class="ghost">Убрать кадр</button>
+    </div>
     <label>Подпись к кадру <input type="text" name="photoAlt" maxlength="200" placeholder="Введите подпись"></label>
     <label>Короткая подпись <input type="text" name="photoCaption" maxlength="200" placeholder="Введите подпись"></label>
-    <button type="button" class="ghost">Убрать кадр</button>
   `;
   const img = row.querySelector('img');
   img.src = photo.src;
   img.alt = photo.alt || '';
   row.querySelector('[name="photoAlt"]').value = photo.alt || '';
   row.querySelector('[name="photoCaption"]').value = photo.caption || '';
-  row.querySelector('button').addEventListener('click', () => row.remove());
+  row.querySelector('button').addEventListener('click', () => {
+    row.remove();
+    persistPhotos();
+  });
   photosEl.append(row);
+}
+
+/**
+ * Показывает или прячет превью обложки и кнопку снятия.
+ * @returns {void}
+ */
+function syncCover() {
+  coverPreview.hidden = !coverSrc;
+  removeCoverButton.hidden = !coverSrc;
+  if (coverSrc) coverPreview.src = coverSrc;
+  else coverPreview.removeAttribute('src');
+}
+
+/**
+ * Сохраняет текущую форму проекта. Для новой записи создаёт slug.
+ * @returns {Promise<boolean>} true, если сервер принял запись.
+ * @sideEffect Пишет проект, перерисовывает форму и список.
+ */
+async function saveProject() {
+  setNote(formError, '');
+  setNote(formOk, '');
+  const payload = {
+    placement: form.placement.value,
+    showOnHome: form.showOnHome.checked,
+    showOnDirection: form.showOnDirection.checked,
+    category: form.category.value,
+    title: form.title.value,
+    lead: form.lead.value,
+    cover: coverSrc,
+    coverAlt: form.coverAlt.value,
+    sort: Number(form.sort.value || 0),
+    published: form.published.checked,
+    specs: readSpecs(),
+    photos: readPhotos(),
+  };
+  saveButton.disabled = true;
+  const url = editing ? `/api/admin/projects/${editing}` : '/api/admin/projects';
+  const method = editing ? 'PUT' : 'POST';
+  const { status, data } = await api(url, {
+    method,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  saveButton.disabled = false;
+  if (status !== 200 && status !== 201) {
+    setNote(formError, messageFor(data?.error));
+    return false;
+  }
+  await refreshList();
+  if (data?.project) fillForm(data.project);
+  setNote(formOk, 'Сохранено.');
+  return true;
+}
+
+/**
+ * На уже сохранённом проекте сразу пишет добавленный или снятый кадр.
+ * У новой записи кадры остаются в форме до первого сохранения.
+ * @returns {Promise<void>}
+ */
+async function persistPhotos() {
+  if (!editing) return;
+  await saveProject();
 }
 
 /**
@@ -213,8 +281,7 @@ function blankForm() {
   form.reset();
   specsEl.replaceChildren();
   photosEl.replaceChildren();
-  coverPreview.hidden = true;
-  coverPreview.removeAttribute('src');
+  syncCover();
   removeButton.hidden = true;
   restoreButton.hidden = true;
   saveButton.textContent = 'Добавить проект';
@@ -245,11 +312,8 @@ function fillForm(project) {
   if (!project.specs?.length) fillSpecs();
   photosEl.replaceChildren();
   (project.photos || []).forEach((photo) => addPhoto(photo));
-  coverPreview.hidden = !coverSrc;
-  if (coverSrc) {
-    coverPreview.src = coverSrc;
-    coverPreview.alt = project.coverAlt || '';
-  }
+  syncCover();
+  coverPreview.alt = project.coverAlt || '';
   removeButton.hidden = Boolean(project.deletedAt);
   restoreButton.hidden = !project.deletedAt;
   saveButton.textContent = 'Сохранить';
@@ -460,11 +524,21 @@ document.querySelector('#cover-file').addEventListener('change', async (event) =
   setNote(formError, '');
   try {
     coverSrc = await uploadFile(file);
-    coverPreview.src = coverSrc;
-    coverPreview.hidden = false;
+    syncCover();
+    await persistPhotos();
   } catch (error) {
     setNote(formError, error instanceof Error ? error.message : messageFor('photos'));
   }
+});
+
+removeCoverButton.addEventListener('click', async () => {
+  coverSrc = '';
+  syncCover();
+  await persistPhotos();
+});
+
+document.querySelector('#add-photo').addEventListener('click', () => {
+  document.querySelector('#photo-file').click();
 });
 
 document.querySelector('#photo-file').addEventListener('change', async (event) => {
@@ -479,42 +553,12 @@ document.querySelector('#photo-file').addEventListener('change', async (event) =
       break;
     }
   }
+  await persistPhotos();
 });
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
-  setNote(formError, '');
-  setNote(formOk, '');
-  const payload = {
-    placement: form.placement.value,
-    showOnHome: form.showOnHome.checked,
-    showOnDirection: form.showOnDirection.checked,
-    category: form.category.value,
-    title: form.title.value,
-    lead: form.lead.value,
-    cover: coverSrc,
-    coverAlt: form.coverAlt.value,
-    sort: Number(form.sort.value || 0),
-    published: form.published.checked,
-    specs: readSpecs(),
-    photos: readPhotos(),
-  };
-  saveButton.disabled = true;
-  const url = editing ? `/api/admin/projects/${editing}` : '/api/admin/projects';
-  const method = editing ? 'PUT' : 'POST';
-  const { status, data } = await api(url, {
-    method,
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  });
-  saveButton.disabled = false;
-  if (status !== 200 && status !== 201) {
-    setNote(formError, messageFor(data?.error));
-    return;
-  }
-  await refreshList();
-  if (data?.project) fillForm(data.project);
-  setNote(formOk, 'Сохранено.');
+  await saveProject();
 });
 
 removeButton.addEventListener('click', async () => {

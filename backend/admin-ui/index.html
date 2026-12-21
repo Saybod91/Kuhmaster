@@ -97,6 +97,7 @@
             <input type="file" id="cover-file" accept="image/jpeg,image/png,image/webp">
           </label>
           <img id="cover-preview" alt="" hidden>
+          <button type="button" id="remove-cover" class="ghost" hidden>Убрать обложку</button>
           <label>
             Подпись к обложке
             <input type="text" name="coverAlt" maxlength="200" placeholder="Введите подпись">
@@ -114,10 +115,10 @@
 
         <fieldset>
           <legend>Кадры</legend>
-          <label>
-            Добавить фото
-            <input type="file" id="photo-file" accept="image/jpeg,image/png,image/webp" multiple>
-          </label>
+          <div class="row-actions">
+            <button type="button" id="add-photo">Добавить фото</button>
+          </div>
+          <input type="file" id="photo-file" accept="image/jpeg,image/png,image/webp" multiple hidden>
           <div id="photos"></div>
         </fieldset>
 

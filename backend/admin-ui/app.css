@@ -181,6 +181,12 @@ fieldset .check:last-child { margin-bottom: 0; }
 
 .spec { grid-template-columns: 1fr 1.4fr auto; }
 
+.photo-head {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
 .photo img,
 #cover-preview {
   width: 160px;
@@ -189,6 +195,8 @@ fieldset .check:last-child { margin-bottom: 0; }
   border-radius: 8px;
   background: #1b1e1f;
 }
+
+#remove-cover { margin: 0 0 14px; }
 
 @media (max-width: 800px) {
   .layout { grid-template-columns: 1fr; }

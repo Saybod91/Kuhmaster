@@ -87,6 +87,8 @@ test('страница /admin отдаёт форму входа', async () => {
     assert.match(html, /показывать на сайте/);
     assert.match(html, /На главной/);
     assert.match(html, /На странице направления/);
+    assert.match(html, /Убрать обложку/);
+    assert.match(html, /Добавить фото/);
     assert.match(html, /Статьи/);
     assert.match(html, /Введите название/);
     assert.match(html, /Введите описание/);
@@ -153,6 +155,51 @@ test('после входа проект сохраняется с параме�
     assert.equal(project.specs[0].name, 'Раковина');
     assert.match(project.cover, /\/sourses\/img\/works\/tumba-s-rakovinoi\//);
     assert.equal(project.cover.includes('посёлок') || project.title.includes('Анапа'), false);
+
+    const frameUpload = await fetch(`http://127.0.0.1:${port}/api/admin/uploads`, {
+      method: 'POST',
+      headers: { 'Content-Type': `multipart/form-data; boundary=${boundary}`, Cookie: cookie },
+      body,
+    });
+    assert.equal(frameUpload.status, 201);
+    const frame = await frameUpload.json();
+    const withPhoto = await fetch(`http://127.0.0.1:${port}/api/admin/projects/${project.slug}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', Cookie: cookie },
+      body: JSON.stringify({
+        category: 'bathrooms',
+        title: 'Тумба с раковиной',
+        lead: 'Влагостойкий корпус',
+        cover: project.cover,
+        coverAlt: 'Тумба',
+        specs: [{ name: 'Раковина', value: 'Накладная' }],
+        photos: [{ src: frame.src, alt: 'Фасад', caption: '' }],
+        placement: 'featured',
+        showOnHome: true,
+        showOnDirection: true,
+      }),
+    });
+    assert.equal(withPhoto.status, 200);
+    const savedPhoto = (await withPhoto.json()).project;
+    assert.equal(savedPhoto.photos.length, 1);
+    assert.match(savedPhoto.photos[0].src, /\/sourses\/img\/works\/tumba-s-rakovinoi\//);
+
+    const withoutPhoto = await fetch(`http://127.0.0.1:${port}/api/admin/projects/${project.slug}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', Cookie: cookie },
+      body: JSON.stringify({
+        category: 'bathrooms',
+        title: 'Тумба с раковиной',
+        cover: project.cover,
+        specs: [{ name: 'Раковина', value: 'Накладная' }],
+        photos: [],
+        placement: 'featured',
+        showOnHome: true,
+        showOnDirection: true,
+      }),
+    });
+    assert.equal(withoutPhoto.status, 200);
+    assert.equal((await withoutPhoto.json()).project.photos.length, 0);
 
     const furniture = await fetch(`http://127.0.0.1:${port}/api/admin/projects`, {
       method: 'POST',
