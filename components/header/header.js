@@ -49,16 +49,23 @@ function isNavPage(file, page) {
 
 /**
  * Подсвечивает пункт текущей внутренней страницы (без якоря).
- * На `staging.html` держит активным «Услуги» (`index.html#services`).
+ * На страницах направлений держит активным «Услуги» (`index.html#services`).
  * @param {HTMLElement} header - Корневой `.header`.
  * @returns {void}
  */
 function markCurrentPage(header) {
   const page = currentPage();
+  const servicePages = new Set([
+    'staging.html',
+    'furniture.html',
+    'cabinets.html',
+    'bathroom.html',
+    'wardrobe.html',
+  ]);
   header.querySelectorAll('.header__nav a[href]').forEach((link) => {
     const raw = link.getAttribute('href') || '';
     if (!raw || raw === '#') return;
-    if (page === 'staging.html' && raw.includes('#services')) {
+    if (servicePages.has(page) && raw.includes('#services')) {
       link.classList.add('is-active');
       return;
     }

@@ -1,3 +1,12 @@
+import {
+  clearFormError,
+  collectLead,
+  ensureHoneypot,
+  sendLead,
+  setFormBusy,
+  showFormError,
+} from '../../sourses/js/lead.js';
+
 const TOTAL_STEPS = 5;
 
 /** Подписи менеджера и прогресса для каждого шага квиза. */
@@ -107,6 +116,7 @@ function validateContacts(form) {
  * @returns {void}
  */
 function showStep(form, step) {
+  clearFormError(form);
   const done = step > TOTAL_STEPS;
   form.dataset.quizStep = String(step);
 
@@ -197,7 +207,11 @@ function resetQuiz(form) {
  * @returns {void}
  */
 function bindQuiz(form) {
+  if (form.dataset.quizBound === '1') return;
+  form.dataset.quizBound = '1';
+  ensureHoneypot(form);
   let step = 1;
+  let sending = false;
   showStep(form, step);
 
   form.addEventListener('click', (event) => {
@@ -228,8 +242,9 @@ function bindQuiz(form) {
     }
   });
 
-  form.addEventListener('submit', (event) => {
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (sending) return;
     if (step < 5) {
       step = goNext(form, step);
       return;
@@ -239,8 +254,19 @@ function bindQuiz(form) {
       return;
     }
     getStep(form, 5)?.classList.remove('is-invalid');
-    step = 6;
-    showStep(form, step);
+    clearFormError(form);
+    sending = true;
+    setFormBusy(form, true);
+    try {
+      await sendLead(collectLead(form, 'quiz'));
+      step = 6;
+      showStep(form, step);
+    } catch (error) {
+      showFormError(form, error instanceof Error ? error.message : 'Не получилось отправить. Позвоните +7 900 006-80-90');
+    } finally {
+      sending = false;
+      setFormBusy(form, false);
+    }
   });
 }
 

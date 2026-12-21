@@ -1,4 +1,8 @@
 node_modules/
+.env
+backend/data/
+sourses/img/works/_incoming/
+sourses/img/blog/_incoming/
 dist/
 demo/
 *.zip

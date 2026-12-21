@@ -8,7 +8,9 @@
     "dev": "vite",
     "build": "vite build",
     "build:demo": "vite build && node scripts/pack-demo.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "api": "node backend/server.js",
+    "test:api": "node --test backend/lead.test.js backend/admin.test.js backend/max.test.js"
   },
   "repository": {
     "type": "git",

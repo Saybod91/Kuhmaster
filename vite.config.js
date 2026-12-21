@@ -2,6 +2,7 @@ import { defineConfig } from 'vite';
 import { viteSingleFile } from 'vite-plugin-singlefile';
 import injectHTML from 'vite-plugin-html-inject';
 import { fileURLToPath } from 'node:url';
+import { attachLeadApi, loadDotEnv } from './backend/http.js';
 
 export default defineConfig({
   // относительные пути, чтобы dist/index.html открывался с диска (file://)
@@ -15,6 +16,7 @@ export default defineConfig({
     },
   },
   plugins: [
+    leadApiPlugin(),
     // <load src="components/<name>/<name>.html" /> в index.html
     // непереданные аргументы <load> → пробел (пустую строку плагин игнорирует)
     injectHTML({ replace: { undefined: ' ' } }),
@@ -34,6 +36,10 @@ export default defineConfig({
         payment: fileURLToPath(new URL('./payment.html', import.meta.url)),
         calc: fileURLToPath(new URL('./calc.html', import.meta.url)),
         staging: fileURLToPath(new URL('./staging.html', import.meta.url)),
+        furniture: fileURLToPath(new URL('./furniture.html', import.meta.url)),
+        cabinets: fileURLToPath(new URL('./cabinets.html', import.meta.url)),
+        bathroom: fileURLToPath(new URL('./bathroom.html', import.meta.url)),
+        wardrobe: fileURLToPath(new URL('./wardrobe.html', import.meta.url)),
         privacy: fileURLToPath(new URL('./privacy.html', import.meta.url)),
         sitemap: fileURLToPath(new URL('./sitemap.html', import.meta.url)),
       },
@@ -54,3 +60,17 @@ export default defineConfig({
     },
   },
 });
+
+/**
+ * На dev-сервере принимает POST /api/lead тем же кодом, что `backend/server.js`.
+ * @returns {import('vite').Plugin} Плагин Vite.
+ */
+function leadApiPlugin() {
+  return {
+    name: 'kuhmaster-lead-api',
+    configureServer(server) {
+      loadDotEnv(fileURLToPath(new URL('./.env', import.meta.url)));
+      attachLeadApi(server.middlewares);
+    },
+  };
+}

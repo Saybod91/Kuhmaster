@@ -1,3 +1,5 @@
+import { bindLeadSubmit, clearFormError } from '../../sourses/js/lead.js';
+
 /**
  * Открывает диалог заявки. Можно вызвать из любой кнопки или скрипта.
  * @param {HTMLDialogElement} dialog - Корневой `<dialog data-feedback>`.
@@ -75,7 +77,7 @@ function showForm(dialog) {
 }
 
 /**
- * Показывает экран благодарности после клиентской отправки (бэкенда нет).
+ * Показывает экран благодарности после ответа сервера.
  * @param {HTMLDialogElement} dialog - Корневой диалог.
  * @returns {void}
  */
@@ -111,6 +113,9 @@ function onBackdropClick(dialog, event) {
  * @returns {void}
  */
 function bindFeedback(dialog) {
+  if (dialog.dataset.feedbackBound === '1') return;
+  dialog.dataset.feedbackBound = '1';
+
   document.addEventListener('click', (event) => {
     const opener = event.target.closest('[data-feedback-open]');
     if (!opener) return;
@@ -130,7 +135,10 @@ function bindFeedback(dialog) {
   dialog.addEventListener('close', () => {
     unlockPageScroll();
     const form = dialog.querySelector('[data-feedback-form]');
-    if (form instanceof HTMLFormElement) form.reset();
+    if (form instanceof HTMLFormElement) {
+      clearFormError(form);
+      form.reset();
+    }
     showForm(dialog);
   });
 
@@ -139,15 +147,13 @@ function bindFeedback(dialog) {
   document.addEventListener('touchmove', (event) => stopBackgroundScroll(dialog, event), scrollOpts);
 
   const form = dialog.querySelector('[data-feedback-form]');
-  form?.addEventListener('submit', (event) => {
-    event.preventDefault();
-    if (!(form instanceof HTMLFormElement)) return;
-    if (!form.checkValidity()) {
-      form.reportValidity();
-      return;
-    }
-    showSuccess(dialog);
-  });
+  if (form instanceof HTMLFormElement) {
+    bindLeadSubmit(form, 'feedback', {
+      onSuccess() {
+        showSuccess(dialog);
+      },
+    });
+  }
 }
 
 /**

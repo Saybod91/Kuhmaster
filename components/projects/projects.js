@@ -1,6 +1,6 @@
 import Swiper from 'swiper';
 import 'swiper/css';
-import { openProjectDossier, openProjectGallery } from '../works/works.js';
+import { openProjectGallery } from '../works/works.js';
 
 /**
  * Создаёт горизонтальный слайдер карточек проектов внутри панели.
@@ -45,34 +45,25 @@ function activateTab(root, name, sliders) {
 }
 
 /**
- * Клик по карточке: чип «Параметры» открывает паспорт, остальное — галерею.
+ * Клик по карточке или чипу «Параметры» открывает галерею с параметрами сбоку.
  * Тот же диалог, что у блока «Избранные работы».
  * @param {MouseEvent} event - Клик внутри секции.
  * @returns {void}
  */
 function onProjectClick(event) {
-  const params = event.target.closest('[data-open-passport]');
-  if (params instanceof HTMLElement) {
-    const id = (params.dataset.openPassport || '').trim();
-    if (id) {
-      event.preventDefault();
-      event.stopPropagation();
-      openProjectDossier(id);
-    }
-    return;
-  }
+  const opener = event.target.closest('[data-open-gallery], .project-card__link');
+  if (!(opener instanceof HTMLElement)) return;
 
-  const link = event.target.closest('[data-open-gallery], .project-card__link');
-  if (!(link instanceof HTMLAnchorElement)) return;
-
-  const projectId = (link.dataset.openGallery || '').trim();
+  const projectId = (opener.dataset.openGallery || '').trim();
   if (projectId) {
     event.preventDefault();
     openProjectGallery(projectId);
     return;
   }
 
-  if (link.getAttribute('href') === '#') event.preventDefault();
+  if (opener instanceof HTMLAnchorElement && opener.getAttribute('href') === '#') {
+    event.preventDefault();
+  }
 }
 
 /**

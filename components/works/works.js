@@ -1,13 +1,15 @@
 const EMPTY = {
   bath: 'В этом разделе пока нет проектов.',
   cabinets: 'В этом разделе пока нет проектов.',
+  furniture: 'В этом разделе пока нет проектов.',
+  staging: 'В этом разделе пока нет проектов.',
+  kids: 'В этом разделе пока нет проектов.',
+  wardrobe: 'В этом разделе пока нет проектов.',
+  kitchen: 'В этом разделе пока нет проектов.',
 };
 
 /** Диалог галереи после `initWorks`. Нужен, чтобы блок «Проекты» открывал те же кадры. */
 let galleryDialog = null;
-
-/** Диалог паспорта проекта (параметры кухни / изделия). */
-let dossierDialog = null;
 
 /** Позиция скролла страницы на момент открытия галереи. */
 let lockedScrollY = 0;
@@ -79,6 +81,35 @@ function photosFromArticle(article) {
       caption,
     };
   });
+}
+
+/**
+ * Категория блока: `all` на главной, иначе ключ направления без фильтра.
+ * @param {HTMLElement} root - Секция `[data-works]`.
+ * @returns {string} `all` или `kitchen` / `wardrobe` / `bath` / `cabinets` / …
+ */
+function lockedCat(root) {
+  const cat = (root.dataset.cat || '').trim();
+  if (!cat || cat === 'all') return 'all';
+  return cat;
+}
+
+/**
+ * Прячет чипы фильтра и ссылку в каталог кухонь на страницах направления.
+ * @param {HTMLElement} root - Секция `[data-works]`.
+ * @param {string} cat - Результат `lockedCat`.
+ * @returns {void}
+ */
+function syncLockedChrome(root, cat) {
+  const locked = cat !== 'all';
+  root.classList.toggle('works--locked', locked);
+  const filters = root.querySelector('[data-filters]');
+  if (filters) {
+    filters.hidden = locked;
+    filters.setAttribute('aria-hidden', String(locked));
+  }
+  const allLink = root.querySelector('[data-works-all]');
+  if (allLink) allLink.hidden = locked;
 }
 
 /**
@@ -180,76 +211,6 @@ function renderThumbs(dialog, photos) {
 }
 
 /**
- * Собирает окно паспорта из HTML статьи: заголовок, лид, dl параметров.
- * Клон без `itemprop`, чтобы микроразметка осталась только в документе.
- * @param {HTMLDialogElement} dialog - Диалог `[data-dossier]`.
- * @param {HTMLElement} article - Статья проекта.
- * @returns {void}
- */
-function fillDossier(dialog, article) {
-  /**
-   * Пишет текст в узел диалога, если он есть.
-   * @param {string} selector - Селектор поля.
-   * @param {string} text - Текст.
-   * @returns {void}
-   */
-  function setText(selector, text) {
-    const node = dialog.querySelector(selector);
-    if (node) node.textContent = text;
-  }
-
-  setText('[data-dossier-kicker]', `${article.dataset.num || ''} / ${article.dataset.type || ''}`.replace(/^ \/ /, ''));
-  setText('[data-dossier-title]', article.querySelector('[data-project-title]')?.textContent?.trim() || article.id);
-  setText('[data-dossier-place]', article.querySelector('[data-project-place]')?.textContent?.trim() || '');
-  setText('[data-dossier-lead]', article.querySelector('.works__passport-lead')?.textContent?.replace(/\s+/g, ' ').trim() || '');
-  setText('[data-dossier-label]', article.querySelector('[data-project-specs-label]')?.textContent?.trim() || 'Параметры');
-
-  const target = dialog.querySelector('[data-dossier-specs]');
-  const source = article.querySelector('[data-project-specs]');
-  if (target && source) {
-    const clone = source.cloneNode(true);
-    if (clone instanceof HTMLElement) {
-      clone.removeAttribute('data-project-specs');
-      clone.querySelectorAll('[itemprop]').forEach((node) => node.removeAttribute('itemprop'));
-    }
-    target.replaceChildren(clone);
-  }
-
-  dialog.dataset.projectId = article.id;
-}
-
-/**
- * Открывает паспорт проекта отдельным окном. HTML статьи не трогает.
- * @param {HTMLDialogElement} dialog - Диалог `[data-dossier]`.
- * @param {string} projectId - Id статьи.
- * @returns {void}
- */
-function openDossier(dialog, projectId) {
-  const article = findArticle(projectId);
-  if (!article) return;
-
-  if (galleryDialog instanceof HTMLDialogElement && galleryDialog.open) {
-    closeGallery(galleryDialog);
-  }
-
-  fillDossier(dialog, article);
-
-  if (typeof dialog.showModal === 'function' && !dialog.open) {
-    lockPageScroll();
-    dialog.showModal();
-  }
-}
-
-/**
- * Закрывает паспорт.
- * @param {HTMLDialogElement} dialog - Диалог паспорта.
- * @returns {void}
- */
-function closeDossier(dialog) {
-  if (dialog.open) dialog.close();
-}
-
-/**
  * Копирует паспорт (dl параметров) из статьи в боковую колонку галереи.
  * Исходный HTML в документе не удаляется — индексируется как есть.
  * @param {HTMLDialogElement} dialog - Диалог галереи.
@@ -284,10 +245,6 @@ function openGallery(dialog, projectId, index = 0) {
 
   const photos = photosFromArticle(article);
   if (!photos.length) return;
-
-  if (dossierDialog instanceof HTMLDialogElement && dossierDialog.open) {
-    closeDossier(dossierDialog);
-  }
 
   dialog.dataset.projectId = projectId;
   const kicker = dialog.querySelector('[data-gallery-kicker]');
@@ -384,13 +341,12 @@ function bindSwipe(dialog) {
 }
 
 /**
- * Навешивает фильтры, галерею и окно паспорта.
+ * Навешивает фильтры и галерею. Чип «Параметры» и карточка открывают одно окно.
  * @param {HTMLElement} root - Секция `[data-works]`.
  * @param {HTMLDialogElement} dialog - Диалог галереи.
- * @param {HTMLDialogElement} dossier - Диалог паспорта.
  * @returns {void}
  */
-function bindWorks(root, dialog, dossier) {
+function bindWorks(root, dialog) {
   root.querySelector('[data-filters]')?.addEventListener('click', (event) => {
     const btn = event.target.closest('[data-filter]');
     if (!btn) return;
@@ -398,11 +354,6 @@ function bindWorks(root, dialog, dossier) {
   });
 
   root.querySelector('[data-grid]')?.addEventListener('click', (event) => {
-    const params = event.target.closest('[data-open-passport]');
-    if (params) {
-      openDossier(dossier, params.dataset.openPassport || '');
-      return;
-    }
     const card = event.target.closest('[data-open]');
     if (!card) return;
     openGallery(dialog, card.dataset.open || '');
@@ -443,47 +394,27 @@ function bindWorks(root, dialog, dossier) {
   });
 
   dialog.addEventListener('close', () => {
-    if (!dossier.open) unlockPageScroll();
+    unlockPageScroll();
   });
   bindSwipe(dialog);
-
-  dossier.addEventListener('click', (event) => {
-    if (event.target.closest('[data-dossier-close]') || event.target === dossier) {
-      closeDossier(dossier);
-      return;
-    }
-    if (event.target.closest('[data-dossier-photos]')) {
-      const id = dossier.dataset.projectId || '';
-      closeDossier(dossier);
-      openGallery(dialog, id);
-    }
-  });
-
-  dossier.addEventListener('keydown', (event) => {
-    if (!dossier.open) return;
-    if (event.key === 'Escape') closeDossier(dossier);
-  });
-
-  dossier.addEventListener('close', () => {
-    if (!dialog.open) unlockPageScroll();
-  });
 }
 
 /**
  * Инициализирует блок «Избранные работы»: фильтры и галерею. Паспорта уже в HTML.
+ * На страницах направления (`data-cat` ≠ `all`) фильтр скрыт, в сетке только эта категория.
  * @param {ParentNode} [scope=document] - Где искать секцию и диалог.
  * @returns {void}
  */
 export function initWorks(scope = document) {
   const root = scope.querySelector('[data-works]');
   const dialog = scope.querySelector('[data-gallery]');
-  const dossier = scope.querySelector('[data-dossier]');
-  if (!root || !(dialog instanceof HTMLDialogElement) || !(dossier instanceof HTMLDialogElement)) return;
+  if (!root || !(dialog instanceof HTMLDialogElement)) return;
 
   galleryDialog = dialog;
-  dossierDialog = dossier;
+  const cat = lockedCat(root);
+  syncLockedChrome(root, cat);
   applyFilter(root, 'all');
-  bindWorks(root, dialog, dossier);
+  bindWorks(root, dialog);
 }
 
 /**
@@ -497,18 +428,5 @@ export function openProjectGallery(projectId, index = 0) {
   if (!(galleryDialog instanceof HTMLDialogElement)) return false;
   if (!findArticle(projectId)) return false;
   openGallery(galleryDialog, projectId, index);
-  return true;
-}
-
-/**
- * Открывает паспорт проекта из другого блока (слайдер «Проекты»).
- * Вызывать после `initWorks`.
- * @param {string} projectId - Id статьи в документе.
- * @returns {boolean} `true`, если статья найдена и диалог открыт.
- */
-export function openProjectDossier(projectId) {
-  if (!(dossierDialog instanceof HTMLDialogElement)) return false;
-  if (!findArticle(projectId)) return false;
-  openDossier(dossierDialog, projectId);
   return true;
 }

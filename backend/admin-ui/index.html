@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Проекты — админка</title>
+  <link rel="stylesheet" href="/admin/app.css">
+</head>
+<body>
+  <main id="login" class="login">
+    <form id="login-form" class="panel">
+      <p class="eyebrow">Кухмастер</p>
+      <h1>Админка</h1>
+      <p class="note">Пароль из <code>ADMIN_PASSWORD</code> в файле <code>.env</code>.</p>
+      <label>
+        Пароль
+        <input type="password" name="password" autocomplete="current-password" required>
+      </label>
+      <p id="login-error" class="error" role="alert" hidden></p>
+      <button type="submit">Войти</button>
+    </form>
+  </main>
+
+  <div id="app" class="app" hidden>
+    <header class="top">
+      <div>
+        <p class="eyebrow">Кухмастер</p>
+        <h1 id="screen-title">Проекты</h1>
+        <nav class="nav" aria-label="Разделы админки">
+          <button type="button" id="nav-projects" class="ghost" aria-current="page">Проекты</button>
+          <button type="button" id="nav-articles" class="ghost">Статьи</button>
+        </nav>
+      </div>
+      <button type="button" id="logout" class="ghost">Выйти</button>
+    </header>
+
+    <div id="projects-view">
+    <div class="layout">
+      <aside class="list-pane">
+        <button type="button" id="create" class="wide">Новый проект</button>
+        <button type="button" id="show-deleted" class="ghost wide">Удалённые</button>
+        <ul id="list" class="list"></ul>
+      </aside>
+
+      <form id="form" class="panel form">
+        <p class="note">Каталог на главной пока из вёрстки. Запись хранится здесь и слайдер не подменяет.</p>
+        <p id="form-error" class="error" role="alert" hidden></p>
+        <p id="form-ok" class="ok" role="status" hidden></p>
+
+        <label>
+          Где показать
+          <select name="placement" required>
+            <option value="works">Работы</option>
+            <option value="featured">Избранные работы</option>
+          </select>
+        </label>
+        <p class="note">Карточка попадёт в этот блок, когда главная начнёт читать базу. Сейчас оба блока из вёрстки.</p>
+
+        <fieldset>
+          <legend>Показывать</legend>
+          <label class="check">
+            <input type="checkbox" name="showOnHome">
+            На главной
+          </label>
+          <label class="check">
+            <input type="checkbox" name="showOnDirection">
+            На странице направления
+          </label>
+        </fieldset>
+
+        <label>
+          Категория
+          <select name="category" required>
+            <option value="kitchens">Кухни</option>
+            <option value="kids">Детские</option>
+            <option value="wardrobes">Гардеробные</option>
+            <option value="bathrooms">Ванные</option>
+            <option value="closets">Шкафы</option>
+            <option value="furniture">Корпусная мебель</option>
+          </select>
+        </label>
+
+        <label>
+          Название изделия
+          <input type="text" name="title" required maxlength="160" placeholder="Введите название">
+        </label>
+
+        <label>
+          Описание
+          <textarea name="lead" rows="4" maxlength="4000" placeholder="Введите описание"></textarea>
+        </label>
+
+        <fieldset>
+          <legend>Обложка</legend>
+          <label>
+            Файл
+            <input type="file" id="cover-file" accept="image/jpeg,image/png,image/webp">
+          </label>
+          <img id="cover-preview" alt="" hidden>
+          <label>
+            Подпись к обложке
+            <input type="text" name="coverAlt" maxlength="200" placeholder="Введите подпись">
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Параметры</legend>
+          <div class="row-actions">
+            <button type="button" id="fill-specs" class="ghost">Подставить параметры категории</button>
+            <button type="button" id="add-spec" class="ghost">Ещё параметр</button>
+          </div>
+          <div id="specs"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Кадры</legend>
+          <label>
+            Добавить фото
+            <input type="file" id="photo-file" accept="image/jpeg,image/png,image/webp" multiple>
+          </label>
+          <div id="photos"></div>
+        </fieldset>
+
+        <div class="split">
+          <label>
+            Порядок
+            <input type="number" name="sort" value="0" step="1">
+          </label>
+          <label class="check">
+            <input type="checkbox" name="published">
+            показывать на сайте
+          </label>
+        </div>
+
+        <div class="row-actions">
+          <button type="submit" id="save">Добавить проект</button>
+          <button type="button" id="remove" class="danger" hidden>Удалить</button>
+          <button type="button" id="restore" class="ghost" hidden>Восстановить</button>
+        </div>
+      </form>
+    </div>
+    </div>
+
+    <div id="articles-view" hidden>
+      <div class="layout">
+        <aside class="list-pane">
+          <button type="button" id="article-create" class="wide">Новая статья</button>
+          <button type="button" id="article-show-deleted" class="ghost wide">Удалённые</button>
+          <ul id="article-list" class="list"></ul>
+        </aside>
+
+        <form id="article-form" class="panel form">
+          <p class="note">Лента блога пока из вёрстки. Запись хранится здесь и страницу не подменяет.</p>
+          <p id="article-error" class="error" role="alert" hidden></p>
+          <p id="article-ok" class="ok" role="status" hidden></p>
+
+          <label>
+            Название
+            <input type="text" name="title" required maxlength="180" placeholder="Введите название">
+          </label>
+
+          <label>
+            Лид для карточки
+            <textarea name="lead" rows="3" maxlength="2000" placeholder="Введите лид"></textarea>
+          </label>
+
+          <label>
+            Текст
+            <textarea name="body" class="article-body" maxlength="40000" placeholder="Введите текст"></textarea>
+          </label>
+          <p class="note">Абзацы разделяй пустой строкой. Строка, которая начинается с ##, станет заголовком раздела.</p>
+
+          <fieldset>
+            <legend>Обложка</legend>
+            <label>
+              Файл
+              <input type="file" id="article-cover" accept="image/jpeg,image/png,image/webp">
+            </label>
+            <img id="article-cover-preview" alt="" hidden>
+            <label>
+              Подпись к обложке
+              <input type="text" name="coverAlt" maxlength="200" placeholder="Введите подпись">
+            </label>
+          </fieldset>
+
+          <div class="split">
+            <label>
+              Дата
+              <input type="date" name="publishedOn" required>
+            </label>
+            <label class="check">
+              <input type="checkbox" name="published">
+              Показать, когда блог начнёт читать базу
+            </label>
+          </div>
+
+          <div class="row-actions">
+            <button type="submit" id="article-save">Добавить статью</button>
+            <button type="button" id="article-remove" class="danger" hidden>Удалить</button>
+            <button type="button" id="article-restore" class="ghost" hidden>Восстановить</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/admin/app.js"></script>
+</body>
+</html>
