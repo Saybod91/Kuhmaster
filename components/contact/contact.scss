@@ -116,7 +116,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 32% 50%;
+      object-position: 50% 42%;
       border-radius: inherit;
     }
   }
@@ -171,7 +171,7 @@
 
     &__banner {
       flex: 0 0 auto;
-      aspect-ratio: 1024 / 576;
+      aspect-ratio: 1024 / 768;
       max-height: 280px;
     }
   }
