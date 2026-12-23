@@ -61,6 +61,7 @@ function markCurrentPage(header) {
     'cabinets.html',
     'bathroom.html',
     'wardrobe.html',
+    'kids.html',
   ]);
   header.querySelectorAll('.header__nav a[href]').forEach((link) => {
     const raw = link.getAttribute('href') || '';

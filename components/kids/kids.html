@@ -1,0 +1,37 @@
+<!-- Раскладка как у хоумстейджинга: классы `.staging-*`. -->
+<section class="staging-hero" data-reveal>
+  <div class="container">
+    <nav class="staging-hero__crumbs" aria-label="Навигация">
+      <a href="index.html">Главная</a>
+      <span class="staging-hero__crumbs-sep" aria-hidden="true">→</span>
+      <a href="index.html#services">Услуги</a>
+      <span class="staging-hero__crumbs-sep" aria-hidden="true">→</span>
+      <span aria-current="page">Детская</span>
+    </nav>
+
+    <div class="staging-hero__grid">
+      <div class="staging-hero__copy">
+        <p class="staging-hero__kicker">Изготовление детской мебели на заказ</p>
+        <h1 class="staging-hero__title">Детская на заказ</h1>
+        <p class="staging-hero__lead">Детские на заказ — проект комнаты под вашего ребёнка. Сделать детскую на заказ — от планировки до мебели по индивидуальным размерам.</p>
+        <div class="staging-hero__actions">
+          <load src="components/button/button.html" label="Обсудить проект" href="#feedback" variant="light" attrs="data-feedback-open" />
+          <load src="components/button/button.html" label="Смотреть примеры" href="#works" variant="outline" />
+        </div>
+      </div>
+      <figure class="staging-hero__media">
+        <img src="/sourses/img/works/kids/cover.webp" alt="Стена шкафов в детской, ЖК Анаполис, село Варваровка" width="1200" height="800">
+      </figure>
+    </div>
+
+  </div>
+</section>
+
+<load src="components/works/head.html"
+  cat="kids"
+  eyebrow="Портфолио"
+  title="Детские на заказ"
+  lead="Детская на заказ — закрытая стена хранения, фасады и наполнение под комнату ребёнка."
+/>
+<load src="components/works/by-cat/kids.html" />
+<load src="components/works/foot.html" cta="Обсудить проект" allhref="index.html#projects" />

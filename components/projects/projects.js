@@ -68,6 +68,7 @@ function onProjectClick(event) {
 
 /**
  * Инициализирует секцию «Проекты»: слайдеры во всех панелях и переключение табов.
+ * Вкладки направлений со своей страницей — обычные ссылки, без `data-tab`.
  * @param {ParentNode} [scope=document] - Где искать секцию.
  * @returns {void}
  */
@@ -82,7 +83,7 @@ export function initProjects(scope = document) {
   });
 
   root.querySelectorAll('[data-tab]').forEach((tab) => {
-    tab.addEventListener('click', () => activateTab(root, tab.dataset.tab, sliders));
+    tab.addEventListener('click', () => activateTab(root, tab.dataset.tab || '', sliders));
   });
 
   root.addEventListener('click', onProjectClick);

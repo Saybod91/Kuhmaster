@@ -14,6 +14,7 @@
       </button>
       <figure class="gallery__figure">
         <img data-gallery-img alt="" draggable="false">
+        <img data-gallery-img-next alt="" draggable="false" hidden>
         <figcaption class="gallery__caption" data-gallery-caption></figcaption>
       </figure>
       <button class="gallery__nav gallery__nav--next" type="button" data-gallery-next aria-label="Следующий кадр">
@@ -24,6 +25,8 @@
     <aside class="gallery__aside" aria-label="Параметры проекта">
       <h4 class="gallery__aside-title" data-gallery-specs-title>Параметры</h4>
       <div class="gallery__specs" data-gallery-specs></div>
+      <div class="gallery__pitch" data-gallery-pitch hidden></div>
+      <load src="components/button/button.html" label="{=$cta}" href="#feedback" variant="light" class="gallery__cta" attrs="data-feedback-open" />
     </aside>
   </div>
 

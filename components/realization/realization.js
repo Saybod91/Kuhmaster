@@ -5,7 +5,7 @@ const ITEMS = [
     after: '/sourses/img/realization/ready.webp',
     beforeAlt: '3D-проект: образцы фасадов, мойки и смесителя',
     afterAlt: 'Готовая кухня в посёлке Супсех',
-    caption: 'Кухня · Посёлок Супсех',
+    caption: 'Кухни на любой заказ',
   },
 ];
 

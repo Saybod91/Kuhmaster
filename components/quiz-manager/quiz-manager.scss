@@ -44,4 +44,22 @@
     font-size: 13px;
     line-height: 1.55;
   }
+
+  @include mobile {
+    &__person {
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-left: 0;
+    }
+
+    &__avatar {
+      width: 40px;
+      height: 40px;
+    }
+
+    &__hint {
+      padding: 12px 14px;
+      font-size: 12px;
+    }
+  }
 }

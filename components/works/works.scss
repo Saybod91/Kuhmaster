@@ -57,7 +57,8 @@ html:has(.gallery[open]) body {
       @include caps(11px, 0.04em);
     }
 
-    button {
+    button,
+    a {
       color: $color-muted;
       transition: color $transition;
 
@@ -424,6 +425,10 @@ html:has(.gallery[open]) body {
     overscroll-behavior: contain;
     scrollbar-width: thin;
 
+    &[hidden] {
+      display: none !important;
+    }
+
     .works__specs {
       display: grid;
       grid-template-columns: 1fr;
@@ -443,6 +448,7 @@ html:has(.gallery[open]) body {
       color: $color-muted;
       font-size: 10px;
       letter-spacing: 0.02em;
+      overflow-wrap: anywhere;
     }
 
     .works__specs dd {
@@ -450,7 +456,50 @@ html:has(.gallery[open]) body {
       color: $color-title;
       font-size: 12px;
       line-height: 1.4;
+      overflow-wrap: anywhere;
     }
+  }
+
+  &__pitch {
+    flex-shrink: 0;
+    margin-top: 8px;
+    padding: 10px 4px 4px 12px;
+    border-top: 1px solid $color-line;
+
+    &[hidden] {
+      display: none !important;
+    }
+
+    .works__specs--pitch {
+      display: block;
+      grid-template-columns: minmax(0, 1fr);
+      margin: 0;
+    }
+
+    .works__specs-pitch {
+      display: block;
+      grid-template-columns: minmax(0, 1fr);
+      padding: 0;
+      border: 0;
+    }
+
+    .works__specs-pitch dd {
+      margin: 0;
+      color: $color-text;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+  }
+
+  &__cta.btn {
+    flex-shrink: 0;
+    width: 100%;
+    height: 48px;
+    margin-top: 12px;
+    padding: 0 12px 0 20px;
+    justify-content: space-between;
+    background: $color-cream;
+    @include caps(11px, 0.04em);
   }
 
   &__kicker {
@@ -463,12 +512,16 @@ html:has(.gallery[open]) body {
     color: $color-title;
     font-size: clamp(18px, 2vw, 22px);
     font-weight: 600;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
   }
 
   &__place {
     margin-top: 4px;
     color: $color-muted;
     font-size: 13px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
   }
 
   &__stage {
@@ -507,6 +560,37 @@ html:has(.gallery[open]) body {
       justify-self: stretch;
       align-self: stretch;
     }
+
+    img[data-gallery-img-next] {
+      display: none;
+    }
+
+    &.is-sliding {
+      img[data-gallery-img],
+      img[data-gallery-img-next] {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        will-change: transform;
+      }
+
+      .gallery__caption {
+        opacity: 0;
+      }
+    }
+
+    &.is-sliding-anim {
+      img[data-gallery-img],
+      img[data-gallery-img-next] {
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .gallery__caption {
+        transition: opacity 0.2s ease;
+      }
+    }
   }
 
   &__caption {
@@ -514,11 +598,14 @@ html:has(.gallery[open]) body {
     left: 12px;
     bottom: 12px;
     z-index: 1;
+    max-width: calc(100% - 24px);
     padding: 4px 10px;
     border-radius: 999px;
     background: rgba(#000, 0.5);
     color: rgba(#fff, 0.9);
     font-size: 11px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
     pointer-events: none;
   }
 
@@ -637,8 +724,13 @@ html:has(.gallery[open]) body {
     }
 
     &__aside-title,
-    &__specs {
+    &__specs,
+    &__pitch {
       padding-left: 0;
+    }
+
+    &__pitch {
+      padding-right: 0;
     }
 
     &__specs .works__specs {
@@ -689,47 +781,128 @@ html:has(.gallery[open]) body {
     }
 
     &__nav {
-      width: 44px;
-      height: 44px;
-
-      &--prev { left: 6px; }
-      &--next { right: 6px; }
+      display: none;
     }
 
     &__specs .works__specs {
       grid-template-columns: 1fr;
     }
 
+    &__body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: hidden;
+      padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+    }
+
     &__stage {
-      flex: 0 1 34%;
-      min-height: 180px;
-      max-height: 40%;
+      flex: 1 1 auto;
+      grid-template-columns: minmax(0, 1fr);
+      width: 100%;
+      min-height: 160px;
+      max-height: none;
+      height: auto;
+      touch-action: pan-y;
+      cursor: grab;
+
+      &:active {
+        cursor: grabbing;
+      }
+    }
+
+    &__figure img {
+      touch-action: pan-y;
+      pointer-events: auto;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &__figure.is-sliding-anim {
+        img[data-gallery-img],
+        img[data-gallery-img-next] {
+          transition: none;
+        }
+      }
     }
 
     &__aside {
-      flex: 1 1 0;
+      flex: 0 1 auto;
+      min-height: 0;
+      max-height: 46%;
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding-bottom: 12px;
+      scroll-padding-bottom: 12px;
+    }
+
+    &__aside:has(.gallery__specs[hidden]) {
+      .gallery__aside-title {
+        display: none;
+      }
+
+      .gallery__pitch {
+        margin-top: 0;
+        padding-top: 0;
+        border-top: 0;
+      }
+    }
+
+    &__specs {
+      flex: 0 0 auto;
+      min-height: 0;
+      padding-bottom: 4px;
+      overflow: visible;
+    }
+
+    &__specs .works__specs dt {
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
+    &__specs .works__specs dd {
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    &__pitch {
+      display: block;
+      flex-shrink: 0;
       max-height: none;
+      overflow: visible;
+      padding: 10px 0 4px;
+    }
+
+    &__pitch .works__specs-pitch dd {
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    &__cta.btn {
+      position: fixed;
+      z-index: 4;
+      left: 12px;
+      right: 12px;
+      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      width: auto;
+      height: 48px;
+      margin: 0;
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.35);
     }
 
     &__foot {
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    &__thumb {
-      flex-basis: 64px;
-      width: 64px;
-      height: 46px;
+      display: none;
     }
   }
 
   @include small {
     &__title {
       font-size: 17px;
+      line-height: 1.28;
     }
 
     &__place {
       font-size: 12px;
+      line-height: 1.4;
     }
   }
 }

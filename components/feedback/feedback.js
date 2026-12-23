@@ -120,6 +120,8 @@ function bindFeedback(dialog) {
     const opener = event.target.closest('[data-feedback-open]');
     if (!opener) return;
     event.preventDefault();
+    const gallery = document.querySelector('dialog[data-gallery][open]');
+    if (gallery instanceof HTMLDialogElement) gallery.close();
     openFeedback(dialog);
   });
 

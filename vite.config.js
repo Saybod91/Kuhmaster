@@ -40,6 +40,7 @@ export default defineConfig({
         cabinets: fileURLToPath(new URL('./cabinets.html', import.meta.url)),
         bathroom: fileURLToPath(new URL('./bathroom.html', import.meta.url)),
         wardrobe: fileURLToPath(new URL('./wardrobe.html', import.meta.url)),
+        kids: fileURLToPath(new URL('./kids.html', import.meta.url)),
         privacy: fileURLToPath(new URL('./privacy.html', import.meta.url)),
         sitemap: fileURLToPath(new URL('./sitemap.html', import.meta.url)),
       },

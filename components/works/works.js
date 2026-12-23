@@ -14,6 +14,12 @@ let galleryDialog = null;
 /** Позиция скролла страницы на момент открытия галереи. */
 let lockedScrollY = 0;
 
+/** Длительность доводки слайда на мобилке, мс. */
+const SLIDE_MS = 280;
+
+/** Минимальный сдвиг, после которого жест считается горизонтальным, px. */
+const SLIDE_AXIS_LOCK = 10;
+
 /**
  * Фиксирует `body`, чтобы фон не уезжал под галереей.
  * @returns {void}
@@ -157,6 +163,7 @@ function preloadAround(srcs, index) {
 
 /**
  * Показывает кадр `index` открытого проекта в галерее.
+ * После смены `src` сбрасывает слой слайда, чтобы мобильный свайп не оставлял transform.
  * @param {HTMLDialogElement} dialog - Диалог галереи.
  * @param {number} index - Индекс кадра.
  * @returns {void}
@@ -179,6 +186,7 @@ function showFrame(dialog, index) {
     img.src = frame.src;
     img.alt = frame.alt;
   }
+  resetGallerySlide(dialog);
   if (caption) caption.textContent = frame.caption || '';
   if (counter) counter.textContent = `${safe + 1} / ${total}`;
 
@@ -192,6 +200,121 @@ function showFrame(dialog, index) {
   }
 
   preloadAround(photos.map((item) => item.src), safe);
+}
+
+/**
+ * Мобильный брейкпоинт галереи: fullscreen и свайп вместо стрелок.
+ * @returns {boolean} `true`, если ширина окна ≤ 768px.
+ */
+function isMobileGallery() {
+  return window.matchMedia('(max-width: 768px)').matches;
+}
+
+/**
+ * Системная настройка «уменьшить движение».
+ * @returns {boolean} `true`, если анимации нужно отключить.
+ */
+function prefersReducedMotion() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+/**
+ * Кадры текущего проекта в открытой галерее.
+ * @param {HTMLDialogElement} dialog - Диалог галереи.
+ * @returns {{src: string, alt: string, caption: string}[]} Кадры или пустой массив.
+ */
+function galleryPhotos(dialog) {
+  const article = findArticle(dialog.dataset.projectId || '');
+  return article ? photosFromArticle(article) : [];
+}
+
+/**
+ * Сбрасывает слой входящего кадра и transform после свайпа.
+ * @param {HTMLDialogElement} dialog - Диалог галереи.
+ * @returns {void}
+ */
+function resetGallerySlide(dialog) {
+  const figure = dialog.querySelector('.gallery__figure');
+  const current = dialog.querySelector('[data-gallery-img]');
+  const incoming = dialog.querySelector('[data-gallery-img-next]');
+  figure?.classList.remove('is-sliding', 'is-sliding-anim');
+  if (current instanceof HTMLElement) current.style.transform = '';
+  if (incoming instanceof HTMLImageElement) {
+    incoming.style.transform = '';
+    incoming.hidden = true;
+    incoming.removeAttribute('src');
+  }
+  delete dialog.dataset.slideBusy;
+}
+
+/**
+ * Готовит соседний кадр для слайда: +1 следующий, −1 предыдущий.
+ * @param {HTMLDialogElement} dialog - Диалог галереи.
+ * @param {number} step - Направление листания.
+ * @returns {boolean} `true`, если входящий кадр подготовлен.
+ */
+function prepareIncomingSlide(dialog, step) {
+  const photos = galleryPhotos(dialog);
+  const incoming = dialog.querySelector('[data-gallery-img-next]');
+  const figure = dialog.querySelector('.gallery__figure');
+  if (!photos.length || !(incoming instanceof HTMLImageElement) || !(figure instanceof HTMLElement)) {
+    return false;
+  }
+
+  const current = Number(dialog.dataset.index || 0);
+  const next = ((current + step) % photos.length + photos.length) % photos.length;
+  const frame = photos[next];
+  incoming.src = frame.src;
+  incoming.alt = frame.alt;
+  incoming.hidden = false;
+  figure.classList.add('is-sliding');
+  return true;
+}
+
+/**
+ * Сдвигает текущий и входящий кадры на `dx` пикселей.
+ * @param {HTMLDialogElement} dialog - Диалог галереи.
+ * @param {number} dx - Смещение пальца по X.
+ * @param {number} step - −1 или 1: с какой стороны стоит входящий кадр.
+ * @returns {void}
+ */
+function setSlideOffset(dialog, dx, step) {
+  const figure = dialog.querySelector('.gallery__figure');
+  const current = dialog.querySelector('[data-gallery-img]');
+  const incoming = dialog.querySelector('[data-gallery-img-next]');
+  if (!(figure instanceof HTMLElement) || !(current instanceof HTMLElement) || !(incoming instanceof HTMLElement)) {
+    return;
+  }
+
+  const width = figure.clientWidth || 1;
+  const incomingBase = step > 0 ? width : -width;
+  current.style.transform = `translate3d(${dx}px, 0, 0)`;
+  incoming.style.transform = `translate3d(${incomingBase + dx}px, 0, 0)`;
+}
+
+/**
+ * Доводит слайд до конца или возвращает кадр на место.
+ * @param {HTMLDialogElement} dialog - Диалог галереи.
+ * @param {number} dx - Целевое смещение текущего кадра.
+ * @param {number} step - Направление входящего кадра.
+ * @param {() => void} onDone - Колбэк после transition.
+ * @returns {void}
+ */
+function animateSlide(dialog, dx, step, onDone) {
+  const figure = dialog.querySelector('.gallery__figure');
+  if (!(figure instanceof HTMLElement)) {
+    onDone();
+    return;
+  }
+
+  dialog.dataset.slideBusy = '1';
+  figure.classList.add('is-sliding-anim');
+  setSlideOffset(dialog, dx, step);
+
+  window.setTimeout(() => {
+    figure.classList.remove('is-sliding-anim');
+    onDone();
+  }, prefersReducedMotion() ? 0 : SLIDE_MS);
 }
 
 /**
@@ -211,25 +334,60 @@ function renderThumbs(dialog, photos) {
 }
 
 /**
- * Копирует паспорт (dl параметров) из статьи в боковую колонку галереи.
- * Исходный HTML в документе не удаляется — индексируется как есть.
+ * Копирует паспорт (dl параметров) в галерею: строки с `dt` — в блок параметров,
+ * продающие абзацы (только `dd`) — отдельно ниже.
  * @param {HTMLDialogElement} dialog - Диалог галереи.
  * @param {HTMLElement} article - Статья проекта.
  * @returns {void}
  */
 function fillSpecs(dialog, article) {
   const target = dialog.querySelector('[data-gallery-specs]');
+  const pitchTarget = dialog.querySelector('[data-gallery-pitch]');
   const source = article.querySelector('[data-project-specs]');
   const titleEl = dialog.querySelector('[data-gallery-specs-title]');
   const label = article.querySelector('[data-project-specs-label]')?.textContent?.trim();
   if (titleEl && label) titleEl.textContent = label;
   if (!target || !source) return;
+
   const clone = source.cloneNode(true);
-  if (clone instanceof HTMLElement) {
-    clone.removeAttribute('data-project-specs');
-    clone.querySelectorAll('[itemprop]').forEach((node) => node.removeAttribute('itemprop'));
+  if (!(clone instanceof HTMLElement)) return;
+  clone.removeAttribute('data-project-specs');
+  clone.querySelectorAll('[itemprop]').forEach((node) => node.removeAttribute('itemprop'));
+
+  const pitchRows = [];
+  clone.querySelectorAll(':scope > div').forEach((row) => {
+    if (!(row instanceof HTMLElement)) return;
+    if (!row.querySelector('dt')) pitchRows.push(row);
+  });
+  pitchRows.forEach((row) => row.remove());
+
+  const specsDl = document.createElement('dl');
+  specsDl.className = 'works__specs';
+  while (clone.firstChild) specsDl.append(clone.firstChild);
+
+  if (specsDl.childElementCount > 0) {
+    target.hidden = false;
+    target.replaceChildren(specsDl);
+  } else {
+    target.replaceChildren();
+    target.hidden = true;
   }
-  target.replaceChildren(clone);
+
+  if (!(pitchTarget instanceof HTMLElement)) return;
+  if (!pitchRows.length) {
+    pitchTarget.replaceChildren();
+    pitchTarget.hidden = true;
+    return;
+  }
+
+  const pitchDl = document.createElement('dl');
+  pitchDl.className = 'works__specs works__specs--pitch';
+  pitchRows.forEach((row) => {
+    row.classList.add('works__specs-pitch');
+    pitchDl.append(row);
+  });
+  pitchTarget.replaceChildren(pitchDl);
+  pitchTarget.hidden = false;
 }
 
 /**
@@ -272,6 +430,7 @@ function openGallery(dialog, projectId, index = 0) {
  * @returns {void}
  */
 function closeGallery(dialog) {
+  resetGallerySlide(dialog);
   if (dialog.open) dialog.close();
 }
 
@@ -299,45 +458,152 @@ function onBackdropClick(dialog, event) {
 
 /**
  * Навешивает свайп влево/вправо по кадру.
+ * На мобилке кадр едет за пальцем и доводится слайдом; на десктопе листает сразу.
  * @param {HTMLDialogElement} dialog - Диалог галереи.
  * @returns {void}
  */
 function bindSwipe(dialog) {
   const stage = dialog.querySelector('[data-gallery-stage]');
-  if (!stage) return;
+  if (!(stage instanceof HTMLElement)) return;
 
   let startX = 0;
+  let startY = 0;
+  let lastDx = 0;
   let tracking = false;
+  let activePointer = null;
+  let axis = null;
+  let slideStep = 0;
 
   /**
-   * Запоминает старт жеста, если палец/мышь на кадре.
+   * Сбрасывает отслеживание жеста и отпускает pointer capture.
+   * @param {number|null} pointerId - Id указателя.
+   * @returns {void}
+   */
+  function resetGesture(pointerId = activePointer) {
+    tracking = false;
+    axis = null;
+    slideStep = 0;
+    lastDx = 0;
+    if (pointerId != null && stage.hasPointerCapture?.(pointerId)) {
+      try {
+        stage.releasePointerCapture(pointerId);
+      } catch {
+        // release может бросить, если capture уже снят
+      }
+    }
+    activePointer = null;
+  }
+
+  /**
+   * Запоминает старт жеста, если палец/мышь на кадре (не по кнопке навигации).
    * @param {PointerEvent} event - pointerdown.
    * @returns {void}
    */
   function onDown(event) {
+    if (dialog.dataset.slideBusy) return;
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
     if (event.target.closest('button')) return;
     tracking = true;
+    axis = null;
+    slideStep = 0;
+    lastDx = 0;
+    activePointer = event.pointerId;
     startX = event.clientX;
+    startY = event.clientY;
+    try {
+      stage.setPointerCapture(event.pointerId);
+    } catch {
+      // setPointerCapture не обязателен для свайпа
+    }
   }
 
   /**
-   * По отпусканию листает, если сдвиг больше 48px.
-   * @param {PointerEvent} event - pointerup.
+   * На мобилке ведёт кадр за пальцем, когда жест горизонтальный.
+   * @param {PointerEvent} event - pointermove.
    * @returns {void}
    */
-  function onUp(event) {
+  function onMove(event) {
     if (!tracking) return;
-    tracking = false;
+    if (activePointer != null && event.pointerId !== activePointer) return;
+    if (!isMobileGallery() || prefersReducedMotion()) return;
+
     const dx = event.clientX - startX;
-    if (Math.abs(dx) < 48) return;
-    stepFrame(dialog, dx < 0 ? 1 : -1);
+    const dy = event.clientY - startY;
+    if (!axis) {
+      if (Math.abs(dx) < SLIDE_AXIS_LOCK && Math.abs(dy) < SLIDE_AXIS_LOCK) return;
+      axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+    }
+    if (axis !== 'x') return;
+
+    event.preventDefault();
+    lastDx = dx;
+    const step = dx < 0 ? 1 : -1;
+    if (slideStep !== step) {
+      slideStep = step;
+      prepareIncomingSlide(dialog, step);
+    }
+    setSlideOffset(dialog, dx, slideStep);
+  }
+
+  /**
+   * Завершает жест: на мобилке доводит слайд, иначе мгновенно листает кадр.
+   * @param {PointerEvent} event - pointerup / pointercancel.
+   * @returns {void}
+   */
+  function onEnd(event) {
+    if (!tracking) return;
+    if (activePointer != null && event.pointerId !== activePointer) return;
+    const dx = lastDx || (event.clientX - startX);
+    const dy = event.clientY - startY;
+    const mobileSlide = isMobileGallery() && !prefersReducedMotion() && axis === 'x';
+    const figure = dialog.querySelector('.gallery__figure');
+    const width = figure instanceof HTMLElement ? figure.clientWidth : 320;
+    resetGesture(event.pointerId);
+
+    if (!mobileSlide) {
+      if (Math.abs(dx) < 48) return;
+      if (Math.abs(dx) < Math.abs(dy)) return;
+      stepFrame(dialog, dx < 0 ? 1 : -1);
+      return;
+    }
+
+    const step = dx < 0 ? 1 : -1;
+    const passed = Math.abs(dx) > Math.max(48, width * 0.18);
+    if (!passed) {
+      if (!dialog.querySelector('.gallery__figure.is-sliding')) return;
+      prepareIncomingSlide(dialog, step);
+      animateSlide(dialog, 0, step, () => resetGallerySlide(dialog));
+      return;
+    }
+
+    prepareIncomingSlide(dialog, step);
+    const target = step > 0 ? -width : width;
+    animateSlide(dialog, target, step, () => {
+      const current = Number(dialog.dataset.index || 0);
+      showFrame(dialog, current + step);
+    });
+  }
+
+  /**
+   * Отменяет слайд, если браузер забрал жест.
+   * @param {PointerEvent} event - pointercancel.
+   * @returns {void}
+   */
+  function onCancel(event) {
+    if (!tracking) return;
+    if (activePointer != null && event.pointerId !== activePointer) return;
+    const step = slideStep;
+    const dragged = axis === 'x';
+    resetGesture(event.pointerId);
+    if (dragged && step) {
+      animateSlide(dialog, 0, step, () => resetGallerySlide(dialog));
+    }
   }
 
   stage.addEventListener('pointerdown', onDown);
-  stage.addEventListener('pointerup', onUp);
-  stage.addEventListener('pointercancel', () => {
-    tracking = false;
-  });
+  stage.addEventListener('pointermove', onMove, { passive: false });
+  stage.addEventListener('pointerup', onEnd);
+  stage.addEventListener('pointercancel', onCancel);
 }
 
 /**
@@ -401,6 +667,7 @@ function bindWorks(root, dialog) {
 
 /**
  * Инициализирует блок «Избранные работы»: фильтры и галерею. Паспорта уже в HTML.
+ * На главной в сетке кухни; детские, шкафы, гардеробные и ванные — ссылки на свои страницы.
  * На страницах направления (`data-cat` ≠ `all`) фильтр скрыт, в сетке только эта категория.
  * @param {ParentNode} [scope=document] - Где искать секцию и диалог.
  * @returns {void}
