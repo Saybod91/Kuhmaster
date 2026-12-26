@@ -1,0 +1,6 @@
+# config.php с паролями напрямую не отдаём. Точка входа — php/public/index.php.
+<Files "config.php">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+</Files>

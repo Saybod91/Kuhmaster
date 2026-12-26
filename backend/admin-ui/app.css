@@ -84,6 +84,49 @@ button.danger { color: #f0b4b4; }
 
 .login .panel { width: min(420px, 100%); padding: 28px; }
 
+.login h1 {
+  margin: 0 0 20px;
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.login-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  color: #f4f2ec;
+  line-height: 1;
+}
+
+.login-logo__mark {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.login-logo__type {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 5px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.login-logo__kuh { color: #f50304; }
+
+.login-logo__master { color: #f4f2ec; }
+
+.login-logo__rule {
+  position: absolute;
+  left: 0;
+  right: 2px;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #f50304 38%, #f4f2ec 38%);
+}
+
 label { display: grid; gap: 6px; margin-bottom: 14px; }
 
 input,

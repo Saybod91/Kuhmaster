@@ -1,12 +1,6 @@
-node_modules/
+php/config.php
 .env
-backend/data/
-sourses/img/works/_incoming/
-sourses/img/blog/_incoming/
-dist/
-demo/
-*.zip
-downloads/
-kuhmaster.html
-.DS_Store
-Thumbs.db
+.env.*
+php/storage/*
+!php/storage/.gitkeep
+!php/storage/.htaccess

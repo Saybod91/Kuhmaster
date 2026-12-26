@@ -9,9 +9,26 @@
 <body>
   <main id="login" class="login">
     <form id="login-form" class="panel">
-      <p class="eyebrow">Кухмастер</p>
-      <h1>Админка</h1>
-      <p class="note">Пароль из <code>ADMIN_PASSWORD</code> в файле <code>.env</code>.</p>
+      <div class="login-logo" aria-label="KuhMaster">
+        <svg class="login-logo__mark" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="36" height="36"/>
+          <path d="M14 3 V36 M25 3 V36"/>
+          <rect x="42.5" y="1.5" width="36" height="36"/>
+          <rect x="49" y="8" width="9" height="9" rx="3"/>
+          <rect x="63" y="8" width="9" height="9" rx="3"/>
+          <rect x="49" y="22" width="9" height="9" rx="3"/>
+          <rect x="63" y="22" width="9" height="9" rx="3"/>
+          <rect x="1.5" y="42.5" width="36" height="36"/>
+          <rect x="7" y="48" width="25" height="25"/>
+          <rect x="42.5" y="42.5" width="36" height="36"/>
+          <path d="M44 55 H77 M44 66 H77"/>
+        </svg>
+        <span class="login-logo__type">
+          <span class="login-logo__kuh">Kuh</span><span class="login-logo__master">Master</span>
+          <span class="login-logo__rule" aria-hidden="true"></span>
+        </span>
+      </div>
+      <h1>Вход в панель администратора</h1>
       <label>
         Пароль
         <input type="password" name="password" autocomplete="current-password" required>
@@ -43,7 +60,6 @@
       </aside>
 
       <form id="form" class="panel form">
-        <p class="note">Каталог на главной пока из вёрстки. Запись хранится здесь и слайдер не подменяет.</p>
         <p id="form-error" class="error" role="alert" hidden></p>
         <p id="form-ok" class="ok" role="status" hidden></p>
 
@@ -54,7 +70,6 @@
             <option value="featured">Избранные работы</option>
           </select>
         </label>
-        <p class="note">Карточка попадёт в этот блок, когда главная начнёт читать базу. Сейчас оба блока из вёрстки.</p>
 
         <fieldset>
           <legend>Показывать</legend>
@@ -191,7 +206,7 @@
             </label>
             <label class="check">
               <input type="checkbox" name="published">
-              Показать, когда блог начнёт читать базу
+              Показывать на сайте
             </label>
           </div>
 

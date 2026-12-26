@@ -1,0 +1,23 @@
+DirectoryIndex index.html
+RewriteEngine On
+
+# PHP: заявки, лента MAX, админка. Работает и в корне домена, и в подпапке.
+RewriteRule ^api/ php/public/index.php [L,QSA]
+RewriteRule ^admin/?$ php/public/index.php [L,QSA]
+RewriteRule ^admin/ php/public/index.php [L,QSA]
+RewriteRule ^sql/ - [F]
+RewriteRule ^php/config\.php$ - [F]
+RewriteRule ^php/lib/ - [F]
+RewriteRule ^php/storage/ - [F]
+RewriteRule ^backend/ - [F]
+
+RewriteRule ^kuhni-na-zakaz-anapa/?$ index.html [L]
+RewriteRule ^raschet-stoimosti-kuhni-anapa/?$ raschet-stoimosti-kuhni-anapa.html [L]
+RewriteRule ^uslugi-houmsteydzhinga-remont-pod-sdachu-v-arendu-anapa/?$ uslugi-houmsteydzhinga-remont-pod-sdachu-v-arendu-anapa.html [L]
+RewriteRule ^korpysnaya-mebel-na-zakaz-anapa/?$ korpysnaya-mebel-na-zakaz-anapa.html [L]
+RewriteRule ^izgotovlenie-shkafov-na-zakaz-anapa/?$ izgotovlenie-shkafov-na-zakaz-anapa.html [L]
+RewriteRule ^mebel-dlya-vannoy-na-zakaz-anapa/?$ mebel-dlya-vannoy-na-zakaz-anapa.html [L]
+RewriteRule ^garderobnaya-na-zakaz-anapa/?$ garderobnaya-na-zakaz-anapa.html [L]
+RewriteRule ^detskaya-mebel-na-zakaz-anapa/?$ detskaya-mebel-na-zakaz-anapa.html [L]
+RewriteRule ^oplata-i-dostavka-kuhmaster-anapa/?$ oplata-i-dostavka-kuhmaster-anapa.html [L]
+RewriteRule ^kuhmaster-anapa-kontakti/?$ kuhmaster-anapa-kontakti.html [L]
